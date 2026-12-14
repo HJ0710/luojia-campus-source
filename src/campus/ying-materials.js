@@ -63,22 +63,23 @@ function masonry(seed, size, cols, rows, kind, base) {
     const k=(a|0)%cols+row*cols;
     const edge = cols ? Math.min((.5-Math.abs(fract(a)-.5))*size/cols,
       (.5-Math.abs(fract(b)-.5))*size/rows) : 2;
-    const joint = !cols || stucco ? 0 : clamp((brick ? 1.04 : paving ? 1.10 : stone ? .58 : .76)-edge);
+    const joint = !cols || stucco ? 0 : clamp((brick ? 1.04 : paving ? 1.10 : stone ? 1.12 : .76)-edge);
     const lip = !cols ? 0 : clamp((brick ? 1.55 : 1.24)-edge);
     const pits = r()**19;
-    const weather = 14*cloud + 9*rain + 17*f + (brick ? 18 : 10)*grain - 26*pits;
+    const runoff = (brick || stone) ? Math.max(0,rain-.15)*Math.max(0,cloud+.36)*62 : 0;
+    const weather = 14*cloud + 9*rain + 17*f + (brick ? 18 : 12)*grain - 26*pits - runoff;
     const unit = cols ? levels[k] : 0, tone = cols ? tones[k] : 0;
     const warmth = brick ? 25*tone + 11*cloud + 7*f : tone*(stone ? 8 : 10) + cloud*7;
-    const q = weather + unit*(brick ? 38 : paving ? 17 : stone ? 12 : 10) + (lip-joint)*(brick ? 3 : 2);
-    const jointTone = brick ? base[0] + 22 + weather*.30 : base[0] + weather*.35 - (paving ? 66 : stone ? 12 : 38);
+    const q = weather + unit*(brick ? 38 : paving ? 17 : stone ? 19 : 10) + (lip-joint)*(brick ? 3 : 2);
+    const jointTone = brick ? base[0] + 22 + weather*.30 : base[0] + weather*.35 - (paving ? 66 : stone ? 67 : 38);
     rgb[4*i] = byte((base[0]+q+warmth)*(1-joint) + jointTone*joint);
     rgb[4*i+1] = byte((base[1]+q+warmth*.29)*(1-joint)+(jointTone-10)*joint);
     rgb[4*i+2] = byte((base[2]+q-warmth*.59)*(1-joint)+(jointTone-25)*joint);
     rgb[4*i+3] = 255;
     depth[i] = unit*(brick ? .18 : .16) + .075*f + .052*grain - .11*pits
-      - (brick ? .30 : stone ? .20 : .36)*joint - .065*lip;
+      - (brick ? .30 : stone ? .29 : .36)*joint - .065*lip;
   }
-  const reliefScale = brick ? .62 : stone ? .36 : paving ? .40 : .22;
+  const reliefScale = brick ? .62 : stone ? .53 : paving ? .40 : .22;
   return finish(rgb,depth,size,size,reliefScale);
 }
 
@@ -94,10 +95,10 @@ function glaze() {
     const rise=barrel ? .36+.64*Math.sqrt(Math.max(0,1-(a/.248)**2)) : .08+4.1*(.5-t)**2;
     const seam=clamp(1-b*11), dirtLine=clamp(1-Math.abs(t-.248)*26);
     const pigment=vari((Math.floor(u*12+(barrel?.5:0))+.32)/12,(Math.floor(v*9+(barrel?0:.48))+.36)/9);
-    const light=rise*23-15-28*seam-23*dirtLine+34*pigment+15*dirt(u,v)+(r()-.5)*15;
+    const light=rise*38-20-31*seam-33*dirtLine+39*pigment+15*dirt(u,v)+(r()-.5)*15;
     const cool=colours(u,v)*22;
-    rgb[4*j]=byte(52+light+cool*.37);rgb[4*j+1]=byte(133+light+cool*.45);
-    rgb[4*j+2]=byte(127+light+cool);rgb[4*j+3]=255;
+    rgb[4*j]=byte(65+light+cool*.37);rgb[4*j+1]=byte(138+light+cool*.45);
+    rgb[4*j+2]=byte(135+light+cool);rgb[4*j+3]=255;
     depth[j]=rise+.20*(1-b)-.09*seam+.0016*light;
   }
   return finish(rgb,depth,w,h,4.65);
@@ -120,7 +121,8 @@ function sash(academy) {
       46*reflection + line*8 + (u>.5 ? 0 : -5) - 17*clamp(1-d*25));
     const base=frame?(academy ? [76,62,53] : [116,49,43]) : [38,42,41];
     for(let k=0;k<3;k++)rgb[4*i+k]=byte(base[k]+value+(!frame?k*4*reflection:0));
-    rgb[4*i+3]=255;depth[i]=clamp(-65*d);
+    // Store the pane mask in alpha. The opaque shader uses it only for reflections.
+    rgb[4*i+3]=frame?0:255;depth[i]=clamp(-65*d);
   }
   return finish(rgb,depth,w,h,.53);
 }
@@ -202,7 +204,7 @@ function makeSurfaces() {
   return {
     brick:masonry(306,768,30,108,'brick',[150,137,116]),
     stone:masonry(126,384,0,0,'stucco',[183,180,169]),
-    library:masonry(271,768,12,22,'ashlar',[168,161,148]),
+    library:masonry(271,768,8,15,'ashlar',[175,165,148]),
     lintel:masonry(916,256,0,0,'granite',[186,167,144]),
     pave:masonry(886,384,7,9,'paver',[168,160,148]),
     roof:glaze(),window:sash(false),academyWindow:sash(true),
@@ -227,9 +229,10 @@ export function localMaterials(grain) {
     plaque:layer('plaque',0xc6af8d),rosette:layer('rosette',0xbba785),
     trim:stone(0xd2cabb),shade:stone(0xa89e8e),curb:stone(0xb6afa2),pave:layer('pave',0xa8a094),
     timber:colored(0x572c25,{roughness:.68}), red:colored(0x7e352e,{roughness:.53}),
-    glass:colored(0x3e4342,{roughness:.29,metalness:.045}),
-    window:layer('window',0x493d38,{roughness:.39}),academyWindow:layer('academyWindow',0x45505a,{roughness:.38}),
-    bracket:stone(0x6a5341),roof:layer('roof',0x358982,{roughness:.41,side:T.DoubleSide}),
+    glass:colored(0x464742,{name:'Ying clear glass',roughness:.285,metalness:.045,envMapIntensity:.42}),
+    window:layer('window',0x493d38,{name:'Ying casement',roughness:.42}),academyWindow:layer('academyWindow',0x45505a,{name:'Ying casement',roughness:.38}),
+    joinery:colored(0xffffff,{map:grain??null,roughness:.69,name:'Carved eave support'}),
+    bracket:stone(0x6a5341),roof:layer('roof',0x358982,{roughness:.38,side:T.FrontSide,shadowSide:T.DoubleSide}),
     roofEdge,roofUnder:colored(0x49372a,{roughness:.93,side:T.FrontSide}),ridge:stone(0x988b72),earth:stone(0x687641),
     metal:colored(0x897043,{metalness:.16,roughness:.52}),bronze:colored(0x685139,{metalness:.22,roughness:.56}),
   };

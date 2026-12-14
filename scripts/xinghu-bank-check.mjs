@@ -78,7 +78,47 @@ for(const near of [true,false]){
   assert(lake.parent.geometry.groups.every(g=>g.materialIndex!==xinghu.kind));
   assert.equal(stream.xinghu,lake);
 }
-stream.dispose();assert.equal(group.children.length,0);
+// Exercise the actual offline water binding, geometry and resource eviction
+// without creating a WebGL context. Rendering is covered by tests/detail.mjs.
+const mobile=process.argv.includes('--mobile'),lite=process.argv.includes('--lite');
+globalThis.location={search:lite?'?mode=lite':''};globalThis.matchMedia=()=>({matches:mobile});
+globalThis.innerWidth=390;globalThis.innerHeight=844;
+globalThis.window={__STOCK:{'survey/xinghu.bin':read('public/survey/xinghu.bin')}};
+const {installXinghuWater}=await import('../src/campus/xinghu-water.js');
+const clock={value:0};
+installXinghuWater(lake,world,{sunDir:{value:new T.Vector3(0,1,0)},hour:{value:0}},clock);
+mat.dispose();
+const updateWater=world.visualUpdates.at(-1),uniforms=lake.material.uniforms;
+const approach=()=>{camera.position.set(106.92,33.82,577.28);updateWater(camera)};
+const leave=()=>{camera.position.set(0,70,-980);updateWater(camera)};
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+leave();assert.equal(world.lakeStats().petals,0);
+approach();leave();await settle();assert.equal(world.lakeStats().wind,0,'late resource revived after leaving');
+approach();await settle();assert.equal(world.lakeStats().wind,1);
+const drift=lake.children.find(o=>o.isInstancedMesh),petals=world.lakeStats().petals;
+assert.equal(lake.children.length,1);assert.equal(drift.count,petals);
+assert(petals>=(lite?420:840)&&petals<=(lite?625:1250));
+assert(petals*drift.geometry.index.count/3<=10000);
+assert(drift.instanceMatrix.array.byteLength+drift.instanceColor.array.byteLength<96000);
+assert.equal(uniforms.shelterMap.value.image.width,mobile?384:512);
+const matrix=new T.Matrix4();
+for(let i=0;i<petals;i++){
+  drift.getMatrixAt(i,matrix);assert(matrix.elements.every(Number.isFinite));
+  const [x,y,z]=matrix.elements.slice(12,15);assert(Math.abs(y-WATER-.004)<1e-5);
+  assert.equal(world.elevation(x,z),WATER,'petal at a bridge landing');
+  for(const dx of [-.052,.052])for(const dz of [-.039,.039])assert.equal(sample(x+dx,z+dz),WATER,'petal drift crossed the quay');
+}
+const shader={uniforms:{},vertexShader:T.ShaderLib.lambert.vertexShader};drift.material.onBeforeCompile(shader);
+assert.equal(shader.uniforms.lakeTime,clock);assert(shader.vertexShader.includes('vec2 drift='));
+const released=[];
+for(const obj of [drift,drift.geometry,drift.material,uniforms.slopes.value,uniforms.shelterMap.value])
+  obj.addEventListener('dispose',()=>released.push(obj));
+leave();assert.equal(new Set(released).size,5);assert.equal(lake.children.length,0);
+assert.equal(world.lakeStats().petals,0);assert.equal(world.lakeStats().wind,0);
+approach();await settle();assert.equal(world.lakeStats().petals,petals);
+assert.deepEqual(lake.children[0].instanceMatrix.array,drift.instanceMatrix.array,'windrows changed after reloading');
+stream.dispose();assert.equal(group.children.length,0);assert.equal(world.lakeStats().petals,0);
+console.log({mobile,lite,petals,petalTriangles:petals*drift.geometry.index.count/3,released:released.length});
 const scene=new T.Group(),root=xinghuBank(scene,world),ray=new T.Raycaster();
 assert.equal(root.children.length,2);root.updateMatrixWorld();
 const seams=[];

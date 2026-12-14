@@ -12,13 +12,15 @@ RELEASE_INDEX = 'reports/release-index.json'
 LEGACY_REPORT = 'reports/distribution-checks.json'
 INDEX_NOTE = ('本索引仅记录本次交付的文件及其 SHA-256。各项测试可能在不同阶段或版本完成，'
               '测试时间、版本和范围以各报告及验收记录为准。')
-DOCS = ("README.md", "DATA.md", "REFERENCES.md", "ACCEPTANCE.md")
-GIS = ("explore.py", "overpass.json", "north.osm", "south.osm", "lake.osm",
+# The hall and gym notes also link to the reconstruction notes and the OSM extract.
+SITE_RESEARCH = ("research/ying/oldlibrary-photos.md", "research/ying/oldhall-photos.md",
+                 "research/ying/songqing-photos.md", "research/ying/spring-methods.md",
+                 "research/ying/sources.md", "research/gis/north.osm")
+DOCS = ("README.md", "DATA.md", "REFERENCES.md", "ACCEPTANCE.md", *SITE_RESEARCH)
+GIS = ("explore.py", "overpass.json", "south.osm", "lake.osm",
        "gedtm.npz", "cnbh.npz", "canopy.npz")
 HPC = ("prepare.py", "bake.py", "finish.py", "light.sbatch", "Invoke-LuojiaBake.ps1", "README.md")
-RESEARCH = ("admin/inscription.json", "admin/REFERENCES.md", "info/README.md",
-            "ying/sources.md", "ying/landmarks.md", "ying/oldlibrary-photos.md",
-            "ying/oldhall-photos.md", "ying/songqing-photos.md")
+RESEARCH = ("admin/inscription.json", "admin/REFERENCES.md", "info/README.md", "ying/landmarks.md")
 PLACES = {name + ".jpg" for name in re.findall(r"add\('([^']+)'", (ROOT / "src/views.js").read_text(encoding="utf-8"))}
 if len(PLACES) != 25:
     raise ValueError("Review the release place list before packaging")
@@ -196,5 +198,6 @@ if __name__ == "__main__":
     src = bundle(TITLE + "-源码.zip", {**source(), **reports}, source=True)
     if sha(offline.read_bytes()) != offline_sha:
         raise ValueError('Offline HTML changed while packaging. Retry with a stable build.')
+    (ROOT / RELEASE_INDEX).write_bytes(reports[RELEASE_INDEX])
     lines = [f"{offline_sha}  {offline.name}"] + [f"{sha(p.read_bytes())}  {p.name}" for p in (web, src)]
     (ROOT / "DELIVERY-SHA256.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")

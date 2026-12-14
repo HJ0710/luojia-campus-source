@@ -1,6 +1,7 @@
+import {isGuiyuanStand,guiyuanAxis,guiyuanWall} from './guiyuan.js';
 import {localPoint} from './coordinates.js';
 import {views} from './views.js';
-import {LIMITS} from './geo.js';
+import {LIMITS,uvToWorld} from './geo.js';
 import {lite} from './quality.js';
 
 const {min,max,hypot,abs,PI,round,cos,sin}=Math,TAU=PI*2;
@@ -119,7 +120,12 @@ function drawBackdrop(world){
   for(const [,,w,minor,,l] of a.roads)line(l,minor?'#73877c':'#445f57',w+3);
   for(const [,,w,minor,,l] of a.roads)line(l,minor?'#8b9b90':'#d0ccad',minor?max(3,w):max(6,w));
   for(const [,,pts] of a.bridge)line(pts.flatMap(q=>q.slice(0,2)),'#e5d9af',3);
-  for(const [id,type,,,,,,rings] of a.buildings)polygon(rings,type===5?'#719084':'#788f87','#35514e',1.25);
+  const {u,foot,end}=guiyuanWall;
+  line([...uvToWorld(guiyuanAxis,u,foot),...uvToWorld(guiyuanAxis,u,end)],'#dfc9a6',.85);
+  for(const [id,type,,,,,,rings] of a.buildings){
+    if(isGuiyuanStand(id))polygon(rings,'#aaa48c','#6c786e',.65);
+    else polygon(rings,type===5?'#719084':'#788f87','#35514e',1.25);
+  }
   for(const [id,rings] of a.custom)polygon(rings,'#bbbfaa','#425d55',1.3);
   polygon(a.gate,'#cbb894');
   const [x,z,r,b]=LIMITS;

@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-14",
+  "timeZone": "Asia/Shanghai",
+  "startedAt": "2026-12-14T12:37:31.067Z",
+  "finishedAt": "2026-12-14T12:37:56.628Z",
+  "passed": true,
+  "total": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "command": "node scripts/avenue-floor-check.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": [
+        {
+          "small": false,
+          "pits": 25,
+          "vertices": 5929,
+          "petals": 3837,
+          "released": 6
+        },
+        {
+          "small": true,
+          "pits": 25,
+          "vertices": 5929,
+          "petals": 2048,
+          "released": 6
+        }
+      ]
+    },
+    {
+      "command": "node scripts/ying-check.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "鸣岗门 {\n  samples: 4041,\n  routeMetres: 67.0936,\n  maxSlope: 0.4213,\n  blockedSamples: 0,\n  firstBlocked: undefined\n}\n志德门 {\n  samples: 4752,\n  routeMetres: 75.9217,\n  maxSlope: 0.5342,\n  blockedSamples: 0,\n  firstBlocked: undefined\n}\n如丰门 {\n  samples: 3786,\n  routeMetres: 63.3927,\n  maxSlope: 0.4183,\n  blockedSamples: 0,\n  firstBlocked: undefined\n}\nlow {\n  triangles: 191350,\n  libraryTriangles: 58214,\n  meshes: 183,\n  treads: 330,\n  misses: 0,\n  worstTreadError: 0,\n  entranceMismatches: 0\n}\nhigh {\n  triangles: 344698,\n  libraryTriangles: 96922,\n  meshes: 226,\n  treads: 330,\n  misses: 0,\n  worstTreadError: 0,\n  entranceMismatches: 0\n}\nYing geometry, navigation and worker checks passed."
+    },
+    {
+      "command": "node scripts/ying-garden-check.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "Ying garden checks passed {\n  mode: 'balanced',\n  trees: 34,\n  pits: 14,\n  shrubs: 507,\n  flowering: 4,\n  flowerHeads: 360,\n  blocks: 36,\n  edgeSamples: 6734,\n  openSamples: 2853,\n  sightlines: 20,\n  routes: 13\n}"
+    },
+    {
+      "command": "node scripts/ying-garden-check.mjs --lite",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "Ying garden checks passed {\n  mode: 'lite',\n  trees: 34,\n  pits: 14,\n  shrubs: 507,\n  flowering: 4,\n  flowerHeads: 360,\n  blocks: 36,\n  edgeSamples: 6734,\n  openSamples: 2853,\n  sightlines: 20,\n  routes: 13\n}"
+    },
+    {
+      "command": "node scripts/cherry-check.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "{\n  small: false,\n  mobile: false,\n  counts: {\n    canopy: { sprigs: 64, tipsInFrame: 55, triangles: 494926 },\n    dorm: { sprigs: 24, tipsInFrame: 21, triangles: 497918 },\n    avenue: { sprigs: 0, tipsInFrame: 0, triangles: 494504 },\n    gate: { sprigs: 4, tipsInFrame: 1, triangles: 534860 },\n    overlook: { sprigs: 0, tipsInFrame: 0, triangles: 245424 }\n  }\n}"
+    },
+    {
+      "command": "node scripts/cherry-check.mjs --mobile",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "{\n  small: false,\n  mobile: true,\n  counts: {\n    canopy: { sprigs: 36, tipsInFrame: 20, triangles: 489998 },\n    dorm: { sprigs: 20, tipsInFrame: 9, triangles: 497214 },\n    avenue: { sprigs: 0, tipsInFrame: 0, triangles: 494504 },\n    gate: { sprigs: 0, tipsInFrame: 0, triangles: 534156 },\n    overlook: { sprigs: 0, tipsInFrame: 0, triangles: 245424 }\n  }\n}"
+    },
+    {
+      "command": "node scripts/cherry-check.mjs --lite",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "{\n  small: true,\n  mobile: false,\n  counts: {\n    canopy: { sprigs: 20, tipsInFrame: 18, triangles: 187302 },\n    dorm: { sprigs: 1, tipsInFrame: 0, triangles: 197750 },\n    avenue: { sprigs: 0, tipsInFrame: 0, triangles: 188058 },\n    gate: { sprigs: 0, tipsInFrame: 0, triangles: 226526 },\n    overlook: { sprigs: 0, tipsInFrame: 0, triangles: 82908 }\n  }\n}"
+    },
+    {
+      "command": "node scripts/cherry-check.mjs --mobile --lite",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "{\n  small: true,\n  mobile: true,\n  counts: {\n    canopy: { sprigs: 20, tipsInFrame: 10, triangles: 187302 },\n    dorm: { sprigs: 0, tipsInFrame: 0, triangles: 197574 },\n    avenue: { sprigs: 0, tipsInFrame: 0, triangles: 188058 },\n    gate: { sprigs: 0, tipsInFrame: 0, triangles: 226526 },\n    overlook: { sprigs: 0, tipsInFrame: 0, triangles: 82908 }\n  }\n}"
+    },
+    {
+      "command": "node scripts/xinghu-bank-check.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "{\n  mobile: false,\n  lite: false,\n  petals: 1164,\n  petalTriangles: 9312,\n  released: 5\n}\n{\n  length: 235.78007752466547,\n  samples: 2395,\n  blocked: 39,\n  changed: 1247,\n  maxSlope: 0.7147176321844075,\n  seams: [ 49, 60 ],\n  routes: [ 33, 16, 20 ],\n  waterFaces: 173\n}"
+    },
+    {
+      "command": "node scripts/xinghu-bank-check.mjs --mobile",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "{\n  mobile: true,\n  lite: false,\n  petals: 1164,\n  petalTriangles: 9312,\n  released: 5\n}\n{\n  length: 235.78007752466547,\n  samples: 2395,\n  blocked: 39,\n  changed: 1247,\n  maxSlope: 0.7147176321844075,\n  seams: [ 49, 60 ],\n  routes: [ 33, 16, 20 ],\n  waterFaces: 173\n}"
+    },
+    {
+      "command": "node scripts/xinghu-bank-check.mjs --lite",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "{\n  mobile: false,\n  lite: true,\n  petals: 585,\n  petalTriangles: 4680,\n  released: 5\n}\n{\n  length: 235.78007752466547,\n  samples: 2395,\n  blocked: 39,\n  changed: 1247,\n  maxSlope: 0.7147176321844075,\n  seams: [ 49, 60 ],\n  routes: [ 33, 16, 20 ],\n  waterFaces: 173\n}"
+    },
+    {
+      "command": "node scripts/xinghu-bank-check.mjs --mobile --lite",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "{\n  mobile: true,\n  lite: true,\n  petals: 585,\n  petalTriangles: 4680,\n  released: 5\n}\n{\n  length: 235.78007752466547,\n  samples: 2395,\n  blocked: 39,\n  changed: 1247,\n  maxSlope: 0.7147176321844075,\n  seams: [ 49, 60 ],\n  routes: [ 33, 16, 20 ],\n  waterFaces: 173\n}"
+    },
+    {
+      "command": "node scripts/guiyuan-check.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": {
+        "courts": 6,
+        "samples": 98826,
+        "originalReliefM": [
+          3.577,
+          2.921,
+          2.177,
+          1.705,
+          2.487,
+          3.084
+        ],
+        "maxShiftM": 0.3739827953189878,
+        "datum": 30.450000762939453,
+        "posts": 12,
+        "modified": 657,
+        "farFaces": 458,
+        "maxSlope": 0.8992559404088012,
+        "gymDelta": -0.023700714111328125,
+        "roof": 41.52000045776367,
+        "bankFaces": 717,
+        "treads": 560,
+        "treadSamples": 103196,
+        "clearance": 0.040779313356352986,
+        "maxStep": 0.3024999523162841,
+        "maxDrop": 0.2369549272691316,
+        "crossings": 10,
+        "stairs": 51,
+        "stairClearance": 0.17777773539225095,
+        "bankClearance": 0.03247672447790961,
+        "detours": 10,
+        "routeSamples": 13435,
+        "routeRise": 0.3650193407362039
+      }
+    },
+    {
+      "command": "node scripts/terrain-check.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": {
+        "ms": 489.7736,
+        "nearFaces": 859930,
+        "farFaces": 218572,
+        "seams": 7665,
+        "nearBytes": 15698484,
+        "farBytes": 3443388,
+        "final": {
+          "backend": "node",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            15,
+            16,
+            17,
+            23,
+            21,
+            22
+          ],
+          "pending": 0,
+          "created": 136,
+          "evicted": 130,
+          "steps": 60,
+          "activeBytes": 4029870,
+          "peakBytes": 6851028,
+          "overviewBytes": 3447354,
+          "triangles": 399426
+        },
+        "probes": [
+          {
+            "view": "stadium",
+            "tiles": 9,
+            "nearBytes": 6222060,
+            "faces": 490496
+          },
+          {
+            "view": "admin",
+            "tiles": 8,
+            "nearBytes": 5744334,
+            "faces": 471414
+          },
+          {
+            "view": "gate",
+            "tiles": 6,
+            "nearBytes": 4308972,
+            "faces": 401378
+          },
+          {
+            "view": "info",
+            "tiles": 8,
+            "nearBytes": 5299926,
+            "faces": 442712
+          }
+        ]
+      }
+    },
+    {
+      "command": "node scripts/xinghu-check.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": {
+        "shore": 69,
+        "waterFaces": 173,
+        "deck": 32.12,
+        "water": 30.65,
+        "samples": 2730,
+        "raySamples": 1731,
+        "maxSurfaceErrorMm": 16,
+        "routes": [
+          54.91,
+          24.79,
+          54.91,
+          30.34,
+          24.79,
+          30.34
+        ],
+        "low": {
+          "meshes": 6,
+          "triangles": 1752,
+          "bytes": 165312,
+          "keptRoofFaces": 120
+        },
+        "fallback": {
+          "meshes": 8,
+          "triangles": 10656,
+          "bytes": 997056
+        }
+      }
+    }
+  ]
+}

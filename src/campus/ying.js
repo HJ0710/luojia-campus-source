@@ -2,9 +2,11 @@ import * as T from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lcg } from '../core.js';
 import { localMaterials } from './ying-materials.js';
+import bracketMesh from './ying-bracket.json' with { type: 'json' };
 
 export const YING_SITE = Object.freeze({
   x: 514.70,
+  y: 55.81,
   z: -750.50,
   yaw: 0.23121563595305708,
   avenueHeight: -2.31,
@@ -87,7 +89,8 @@ const libraryFootprint = [
   [-26.02, -90.00], [-12.02, -90.00], [-12.02, -80.51], [-18.71, -80.51],
 ];
 
-const grassBorders = [
+export const yingBedTop = libraryCourt + .145;
+export const yingGardenBeds = [
   [[-51.10, -47.13], [-3.20, -46.45], [-2.86, -51.04], [-50.08, -51.84]],
   [[3.05, -46.38], [51.10, -45.78], [53.80, -50.23], [3.25, -51.04]],
   [[-23.30, -64.17], [-9.30, -61.69], [-9.30, -63.02], [-17.98, -65.60],
@@ -173,6 +176,7 @@ class Stonework {
     this.mat = materials;
     this.frame = new T.Matrix4();
     this.batches = new Map();
+    this.brackets = [];
   }
 
   at(x, y, z, yaw = 0) {
@@ -187,7 +191,6 @@ class Stonework {
         : material === this.mat.brick || material === this.mat.library ? 7.2 : 4.8;
       addUV(geometry, size);
     }
-    geometry.applyMatrix4(this.frame);
     geometry.clearGroups();
     const count = geometry.attributes.position.count;
     const values = new Float32Array(count * 3);
@@ -195,6 +198,8 @@ class Stonework {
     else {
       for (let i = 0; i < count; i++) values.set(shade, i * 3);
     }
+    if (this.inPortico) shadePortico(geometry.attributes.position, values);
+    geometry.applyMatrix4(this.frame);
     geometry.setAttribute('color', new T.BufferAttribute(values, 3));
     const key = `${material.uuid}:${cast}`;
     if (!this.batches.has(key)) this.batches.set(key, { material, cast, geometries: [] });
@@ -203,7 +208,10 @@ class Stonework {
 
   box(material, x, y, z, width, height, depth, settings) {
     if (width <= 0 || height <= 0 || depth <= 0) return;
-    this.add(new T.BoxGeometry(width, height, depth).translate(x, y, z), material, settings);
+    // Sample the falloff across large recessed surfaces, including the ceiling.
+    const segments = length => this.inPortico ? Math.ceil(length / .86) : 1;
+    this.add(new T.BoxGeometry(width, height, depth, segments(width), segments(height), segments(depth))
+      .translate(x, y, z), material, settings);
   }
 
   rod(material, a, b, radius, settings = {}, segments = 6) {
@@ -245,6 +253,14 @@ class Stonework {
       for (const g of new Set([...geometries, ...indexed])) if (g !== merged) g.dispose();
     }
     this.batches.clear();
+    if (this.brackets.length) {
+      const supports = new T.InstancedMesh(bracketGeometry(), this.mat.joinery, this.brackets.length);
+      supports.name = '老图书馆檐下斗拱';
+      this.brackets.forEach((m, i) => supports.setMatrixAt(i, m));
+      supports.computeBoundingSphere();
+      supports.receiveShadow = true;
+      this.group.add(supports);
+    }
   }
 }
 
@@ -256,15 +272,6 @@ function sampleSurface(work, material, sample, metersWide, metersLong, low, opti
   const uv = [];
   const index = [];
   const soffitIndex = [];
-  const soffitTriangle = (a, b, c) => {
-    const ax = soffitPositions[a * 3], az = soffitPositions[a * 3 + 2];
-    const bx = soffitPositions[b * 3], bz = soffitPositions[b * 3 + 2];
-    const cx = soffitPositions[c * 3], cz = soffitPositions[c * 3 + 2];
-    const normalY = (bz - az) * (cx - ax) - (bx - ax) * (cz - az);
-    if (normalY < 0) soffitIndex.push(a, b, c);
-    else soffitIndex.push(a, c, b);
-  };
-
   for (let j = 0; j <= rows; j++) {
     for (let i = 0; i <= columns; i++) {
       const u = i / columns;
@@ -272,16 +279,18 @@ function sampleSurface(work, material, sample, metersWide, metersLong, low, opti
       const point = sample(u, s);
       positions.push(point.x, point.y, point.z);
       soffitPositions.push(point.x, point.y - .072, point.z);
-      uv.push(u * metersWide / 3.05, s * metersLong / 2.9);
+      const tileX = options.straightTiles ? point.x - .60 : u * metersWide;
+      uv.push(tileX / 3.05, s * metersLong / 2.9);
       if (i < columns && j < rows) {
         const row = columns + 1;
         const a = j * row + i;
         const b = a + row;
         if (options.flip) index.push(a, b, a + 1, a + 1, b, b + 1);
         else index.push(a, a + 1, b, a + 1, b + 1, b);
-        // Orient each underside face downwards even when local roof winding changes.
-        soffitTriangle(a, a + 1, b);
-        soffitTriangle(a + 1, b + 1, b);
+        // The top already accounts for mirrored hips. Reverse its winding
+        // directly, without reading vertices from the next, unbuilt row.
+        const k = index.length - 6;
+        soffitIndex.push(index[k], index[k+2], index[k+1], index[k+3], index[k+5], index[k+4]);
       }
     }
   }
@@ -300,19 +309,19 @@ function sampleSurface(work, material, sample, metersWide, metersLong, low, opti
 }
 
 function eaveLine(work, sample, width, low, shade = 1) {
-  const { roofEdge, bracket, timber } = work.mat;
+  const { roofEdge, bracket } = work.mat;
   const points = Array.from({ length: 15 }, (_, i) => sample(i / 14, 0));
   work.path(bracket, points.map(p => p.clone().add(v(0, -.08, 0))), .13, { shade });
   work.path(roofEdge, points, .102, { shade });
   // Closely spaced exposed rafter tails meet the eaves, matching the dark timber
   // visible beneath the photographed copper-tile roof.
-  const spacing = low ? 1.85 : .68;
+  const spacing = low ? 1.22 : .355;
   const count = Math.max(2, Math.ceil(width / spacing));
   for (let i = 0; i <= count; i++) {
     const p = sample(i / count, 0).add(v(0, -.108, 0));
     const q = sample(i / count, .105).add(v(0, -.108, 0));
-    if (low) work.rod(timber, p, q, .052, { shade: .79, cast: false }, 4);
-    else work.beam(timber, p, q, .075, .068, { shade: .72 + (i % 3) * .035, cast: false });
+    if (low) work.rod(bracket, p, q, .052, { shade: .90, cast: false }, 4);
+    else work.beam(bracket, p, q, .104, .119, { shade: 1.03 + (i % 3) * .093, cast: false });
   }
 }
 
@@ -330,7 +339,7 @@ function roofFinial(work, center, dir, low) {
   work.path(ridge, points, .14, { shade: .92 }, low ? 5 : 8);
   work.box(ridge, center.x, center.y + .077, center.z, .35, .16, .33);
 }
-function hipGable(work, { x = 0, z = 0, y, width, depth, rise, ridgeWidth, lift = .65, low }) {
+function hipGable(work, { x = 0, z = 0, y, width, depth, rise, ridgeWidth, lift = .65, low, ridgeShift = 0 }) {
   const hw = width / 2;
   const hd = depth / 2;
   const hr = ridgeWidth / 2;
@@ -341,9 +350,9 @@ function hipGable(work, { x = 0, z = 0, y, width, depth, rise, ridgeWidth, lift 
 
   for (const side of [-1, 1]) {
     const sample = (u, s) => v(x + (u * 2 - 1) * xAt(s), yAt(s) + sweep(u, s),
-      z + side * hd * (1 - s));
+      z + (side * hd - ridgeShift) * (1 - s));
     sampleSurface(work, work.mat.roof, sample, width, Math.hypot(hd, rise), low,
-      { flip: side < 0, shade: side > 0 ? .99 : .91 });
+      { flip: side < 0, shade: side > 0 ? .99 : .91, straightTiles: ridgeShift > 0 && side > 0 });
     fascia(work, sample, low);
     eaveLine(work, sample, width, low);
   }
@@ -352,7 +361,7 @@ function hipGable(work, { x = 0, z = 0, y, width, depth, rise, ridgeWidth, lift 
     const hip = (u, s) => {
       const t = s * shoulder;
       return v(x + side * xAt(t), yAt(t) + lift * Math.abs(2 * u - 1) ** 7 * (1 - t) ** 2,
-        z - (2 * u - 1) * hd * (1 - t));
+        z - ((2 * u - 1) * hd + ridgeShift) * (1 - t));
     };
     sampleSurface(work, work.mat.roof, hip, depth, Math.hypot(hw - hr, rise * .55), low,
       { flip: side < 0, shade: side < 0 ? .93 : .97 });
@@ -361,16 +370,16 @@ function hipGable(work, { x = 0, z = 0, y, width, depth, rise, ridgeWidth, lift 
     const gableBase = yAt(shoulder) + lift * (1 - shoulder) ** 2;
     const gableDepth = hd * (1 - shoulder) * 2;
     const gableShape = new T.Shape([
-      new T.Vector2(-gableDepth / 2, 0), new T.Vector2(0, rise + y - gableBase),
+      new T.Vector2(-gableDepth / 2, 0), new T.Vector2(-side * ridgeShift * (1 - shoulder), rise + y - gableBase),
       new T.Vector2(gableDepth / 2, 0),
     ]);
     const gable = new T.ExtrudeGeometry(gableShape, { depth: .15, bevelEnabled: false });
     const gableFrame = new T.Matrix4().makeRotationY(side * Math.PI / 2)
-      .setPosition(x + side * (hr - .20), gableBase, z);
+      .setPosition(x + side * (hr - .20), gableBase, z - ridgeShift * (1 - shoulder));
     work.add(gable, work.mat.trim, { transform: gableFrame, shade: .96 });
     const shoulderToRidge = (front, s) => {
       const p = T.MathUtils.lerp(shoulder, 1, s);
-      return v(x + side * hr, yAt(p) + sweep(side > 0 ? 1 : 0, p), z + front * hd * (1 - p));
+      return v(x + side * hr, yAt(p) + sweep(side > 0 ? 1 : 0, p), z + (front * hd - ridgeShift) * (1 - p));
     };
     for (const front of [-1, 1]) {
       const edge = Array.from({ length: 8 }, (_, i) => shoulderToRidge(front, i / 7));
@@ -1108,9 +1117,9 @@ function avenueToLibrary(work, low) {
   // Two landings are built as thick slabs so the elevated path does not expose underside gaps.
   work.slab(pave, lowerPatio, dormitoryTerrace, .87);
   work.slab(pave, upperPatio, libraryCourt, 1.89);
-  for (const border of grassBorders) {
+  for (const border of yingGardenBeds) {
     work.slab(shade, border, libraryCourt - .035, 1.95);
-    work.slab(earth, border, libraryCourt + .145, .17, { shade: 1.08, cast: false });
+    work.slab(earth, border, yingBedTop, .17, { shade: 1.08, cast: false });
     for (let i = 0; i < border.length; i++) {
       const [x, z] = border[i];
       const [nx, nz] = border[(i + 1) % border.length];
@@ -1259,33 +1268,60 @@ function libraryPier(work, x, z, low) {
   }
   work.box(lintel, x, foot + .30, z, .723, .263, .795);
   work.box(lintel, x, 9.806, z + .057, .766, .168, .87, { shade: .89 });
-  work.box(trim, x, 9.862, z + .068, .851, .104, .942, { shade: .84 });
+  work.box(trim, x, 9.846, z + .045, .851, .102, .881, { shade: .84 });
 }
 
-function libraryBrackets(work, center, width, y, z, count, low) {
-  const { bracket, shade, trim } = work.mat;
+// One Blender profile is reused on each bay and each face of the octagon.
+// Keep the polygon corners split at hard edges and at changes of baked AO.
+function bracketGeometry() {
+  const { mm, tri, palette, tone, ao } = bracketMesh;
+  const paint = palette.map(([r,g,b]) => new T.Color().setRGB(r/255,g/255,b/255,T.SRGBColorSpace));
+  const position = [], colors = [];
+  for (let k = 0; k < tri.length; k++) {
+    const i = tri[k] * 3, color = paint[tone[Math.floor(k / 3)]];
+    position.push(mm[i] / 1000, mm[i+1] / 1000, mm[i+2] / 1000);
+    const visibility = ao[k] / 255;
+    colors.push(color.r * visibility, color.g * visibility, color.b * visibility);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(position,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(tri.length*2),2));
+  g.computeVertexNormals();
+  addUV(g,1.66);
+  return mergeVertices(g);
+}
+
+function libraryBrackets(work, center, width, y, z, count, low, plaque = false) {
+  const { bracket, shade } = work.mat;
   const pitch = width / count;
   work.box(bracket, center, y + .785, z + .46, width, .17, .267, { shade: .89 });
+  if (plaque) {
+    const half = (width - 1.062) / 2;
+    for (const sign of [-1, 1]) {
+      work.box(bracket, center + sign * (width - half) / 2, y + .995, z + 1.04,
+        half, .171, .208, { shade: .78 });
+    }
+    work.box(bracket, center, y + .995, z + .343, 1.064, .174, .229, { shade: .83 });
+  } else {
+    work.box(bracket, center, y + .995, z + 1.04, width, .171, .208, { shade: .78 });
+  }
   for (let i = 0; i < count; i++) {
-    const x = center + (i - (count - 1) / 2) * pitch;
+    const offset = i - (count - 1) / 2;
+    // A carved arm extends 470 mm on either side before scaling. The two
+    // inner supports must clear both the writing and the entire stone frame.
+    const x = center + offset * pitch + (plaque && Math.abs(offset) < 1 ? Math.sign(offset) * .30 : 0);
+    if (!low) {
+      const placement = new T.Matrix4().makeScale(Math.min(1.13,pitch*.89),.90,1);
+      work.brackets.push(placement.setPosition(x,y,z).premultiply(work.frame));
+      continue;
+    }
     const half = Math.min(.40, pitch * .28);
     work.box(bracket, x, y + .10, z, .33, .217, .49, { shade: .86 });
     work.box(shade, x, y + .255, z + .166, .219, .158, .89, { shade: .73 });
     work.box(bracket, x, y + .414, z + .35, half * 2, .18, .378, { shade: 1.14 });
     work.box(shade, x, y + .615, z + .431, .16, .228, .843, { shade: .74 });
-    if (low) continue;
-    for (const side of [-1, 1]) {
-      work.rod(bracket, v(x + side * (half - .063), y + .28, z + .10),
-        v(x + side * (half - .063), y + .64, z + .54), .066, { shade: .80, cast: false }, 4);
-      work.box(bracket, x + side * (half - .063), y + .535, z + .409,
-        .174, .204, .516, { shade: .93, cast: false });
-      work.box(shade, x + side * (half - .063), y + .686, z + .52,
-        .23, .12, .609, { shade: .71, cast: false });
-      work.box(trim, x + side * (half - .063), y + .734, z + .855,
-        .153, .139, .121, { shade: .69, cast: false });
-    }
-    work.box(bracket, x, y + .748, z + .776, .19, .115, .699, { cast: false });
-    work.box(trim, x, y + .629, z + .842, .134, .161, .084, { shade: .68, cast: false });
+    work.box(bracket, x, y + .809, z + .794, .20, .209, .63, { shade: 1.09 });
   }
 }
 
@@ -1453,7 +1489,7 @@ function libraryTransom(work, x, z, span, low, center, wing) {
   if (!wing) {
     for (const side of [-1, 1]) porchSpandrel(work, x + side * span / 2, 6.562, z, -side, low);
   }
-  libraryBrackets(work, x, span, 8.688, z - .164, center ? 4 : 3, low);
+  libraryBrackets(work, x, span, 8.688, z - .164, center ? 4 : 3, low, center);
 }
 
 function libraryBayWindow(work, x, z, low) {
@@ -1488,7 +1524,27 @@ function libraryBayWindow(work, x, z, low) {
   }
 }
 
+// Approximate skylight visibility in the three deep entrance bays. Vertex
+// colours stay in local metres, so day and dusk still use the scene lights.
+function shadePortico(position, colors) {
+  const smooth = T.MathUtils.smoothstep;
+  for (let i = 0; i < position.count; i++) {
+    const x = Math.abs(position.getX(i) - .60), y = position.getY(i), z = position.getZ(i);
+    if (z >= -.18 || x > 11.04 || y > 8.15) continue;
+    const depth = smooth(-z, .18, 3.82);
+    const recess = (1 - smooth(y, 6.60, 8.15)) * (1 - smooth(x, 10.42, 11.04));
+    const contact = .28 * (1 - smooth(y, 1.48, 2.25)) + .23 * smooth(y, 5.67, 6.55)
+      + .21 * smooth(x, 9.07, 10.43);
+    const ambient = 1 - recess * (.63 * depth + (.084 + .25 * contact) * smooth(-z, .18, 1.4));
+    const bounce = depth * recess * smooth(y, 2.3, 6.38);
+    colors[i*3] *= ambient * (1 + bounce * .33);
+    colors[i*3+1] *= ambient * (1 + bounce * .033);
+    colors[i*3+2] *= ambient * (1 - bounce * .16);
+  }
+}
+
 function libraryPorch(work, low) {
+  work.inPortico = true;
   const { trim, shade, library, pave, bronze, glass, bracket, lintel = trim } = work.mat;
   const x = .60;
   const landing = 1.485;
@@ -1496,7 +1552,8 @@ function libraryPorch(work, low) {
   work.box(library, x, 4.029, -3.881, 21.94, 5.23, .503, { shade: .67 });
   work.box(trim, x, 7.502, -1.998, 22.04, 1.93, 3.37, { shade: .74 });
   work.box(shade, x, 9.139, -.774, 21.91, 1.486, .855, { shade: .57 });
-  work.box(bracket, x, 9.719, -.247, 22.07, .386, 1.185, { shade: .76 });
+  work.box(bracket, x, 9.726, -.185, 22.07, .442, 1.247, { shade: .84 });
+  work.box(bracket, x, 9.907, .514, 22.14, .156, .339, { shade: 1.09 });
   libraryDoor(work, x, -3.619, low);
   for (const side of [-1, 1]) {
     const mid = x + side * 7.61;
@@ -1540,9 +1597,13 @@ function libraryPorch(work, low) {
   }
   libraryTransom(work, x, .058, 6.191, low, true, false);
   work.box(shade, x, 9, .565, .942, 1.576, .399, { shade: .94 });
-  engravedPanel(work, work.mat.plaque, x, 9, .78, .93, 1.57, 1.08);
+  engravedPanel(work, work.mat.plaque, x, 9, .78, .93, 1.57, 1.14);
+  work.inPortico = false;
 }
 
+// Bring the front ridge clear of the tower and retain both original eave
+// lines. The parapet scrolls follow the same ridge in plan and elevation.
+const ridgeForward = 1.315, ridgeUp = .59;
 function libraryRoofs(work, low) {
   const { trim, glass, ridge, shade, bronze, lintel = trim } = work.mat;
   const frame = work.frame.clone();
@@ -1550,12 +1611,15 @@ function libraryRoofs(work, low) {
   // transverse roofs of the two lower pavilions present gables to the court.
   hipGable(work, { x: .44, z: -30.56, y: 11.49, width: 55.65, depth: 17.16,
     rise: 3.92, ridgeWidth: 44.92, lift: .86, low });
-  hipGable(work, { x: .60, z: -6.66, y: 9.876, width: 42.47, depth: 17.26,
-    rise: 4.63, ridgeWidth: 34.17, lift: .76, low });
+  hipGable(work, { x: .60, z: -6.66 + ridgeForward, y: 9.876, width: 42.47, depth: 17.26,
+    rise: 4.63 + ridgeUp, ridgeWidth: 34.17, lift: .76, ridgeShift: ridgeForward, low });
+  const parapet = frame.clone().multiply(new T.Matrix4().makeTranslation(0, ridgeUp, ridgeForward));
+  work.frame.copy(parapet);
   work.box(lintel, .60, 14.714, -6.626, 32.42, .673, .647, { shade: .84 });
   work.box(trim, .60, 15.026, -6.624, 32.61, .11, .703, { shade: .91 });
   work.box(trim, .60, 14.736, -6.243, 3.14, .691, .159, { shade: .94 });
   for (const side of [-1, 1]) {
+    work.frame.copy(parapet);
     for (const dx of [1.986, 14.669, 15.475]) {
       const xx = .60 + side * dx;
       work.box(shade, xx, 14.735, -6.287, .817, .763, .303);
@@ -1700,7 +1764,7 @@ function libraryTurret(work, low) {
       }
     }
     libraryBrackets(work, 0, span, 20.505, .316, count + 1, low);
-    if (i === 0 || i === 4) {
+    if (i === 4) {
       for (const x of [-3.97, 0, 3.97]) {
         work.box(shade, x, 15.56, .06, .936, .636, .142, { shade: .63 });
         for (const j of [-1, 0, 1]) work.box(lintel, x, 15.57 + j * .168, .134, .972, .074, .12);
@@ -1709,7 +1773,7 @@ function libraryTurret(work, low) {
   }
   work.frame.copy(origin);
   libraryCrown(work, low);
-  work.frame.copy(frame);
+  work.frame.copy(frame).multiply(new T.Matrix4().makeTranslation(0, ridgeUp, ridgeForward));
   for (const side of [-1, 1]) {
     const x = .60 + side * 9.552;
     const z = -6.551;
@@ -1738,7 +1802,7 @@ function oldLibrary(work, low) {
   // forecourt stair is built by avenueToLibrary and is intentionally shared.
   work.at(0, libraryCourt, 0);
   work.slab(library, libraryFootprint, 1.45, 2.95);
-  work.slab(trim, libraryFootprint, 1.53, .24, { shade: .98 });
+  work.slab(trim, libraryFootprint, 1.474, .20, { shade: .98 });
 
   work.at(0, libraryCourt, -66.69);
   work.box(library, 1.10, 5.82, -8.88, 39.55, 8.80, 9.69);
@@ -1748,9 +1812,11 @@ function oldLibrary(work, low) {
   work.box(trim, .44, 1.64, -30.98, 53.08, .34, 14.05);
   work.box(trim, .44, 11.39, -30.98, 52.95, .25, 14.05, { shade: .87 });
 
-  for (const x of [-13.65, 15.72]) {
-    work.box(library, x, 5.69, -2.13, 9.56, 8.36, 5.49);
-    work.box(trim, x, 1.63, .54, 9.66, .37, .45);
+  // Align the solid cores with the outer colonnades. An oversized mass
+  // would protrude through the shaded return walls of the central portico.
+  for (const x of [-14.96, 16.16]) {
+    work.box(library, x, 5.69, -2.13, 8.76, 8.36, 5.49);
+    work.box(trim, x, 1.63, .54, 8.86, .37, .45);
     for (const dx of [-3.71, 3.71]) {
       work.box(trim, x + dx, 5.87, .73, .51, 8.18, .46, { shade: .96 });
       work.box(shade, x + dx, 2.11, .93, .74, .86, .49, { shade: .94 });

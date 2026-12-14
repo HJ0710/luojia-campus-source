@@ -1,0 +1,33 @@
+{
+  "courts": 6,
+  "samples": 98826,
+  "originalReliefM": [
+    3.577,
+    2.921,
+    2.177,
+    1.705,
+    2.487,
+    3.084
+  ],
+  "maxShiftM": 0.3739827953189878,
+  "datum": 30.450000762939453,
+  "posts": 12,
+  "modified": 657,
+  "farFaces": 458,
+  "maxSlope": 0.8992559404088012,
+  "gymDelta": -0.023700714111328125,
+  "roof": 41.52000045776367,
+  "bankFaces": 717,
+  "treads": 560,
+  "treadSamples": 103196,
+  "clearance": 0.040779313356352986,
+  "maxStep": 0.3024999523162841,
+  "maxDrop": 0.2369549272691316,
+  "crossings": 10,
+  "stairs": 51,
+  "stairClearance": 0.17777773539225095,
+  "bankClearance": 0.03247672447790961,
+  "detours": 10,
+  "routeSamples": 13435,
+  "routeRise": 0.3650193407362039
+}

@@ -24,7 +24,7 @@ function encode(root){
       if(value?.isTexture)maps[k]=texture(value);
       if(value?.isColor||value?.isVector2)vectors[k]=value.toArray();
     }
-    for(const k of ['roughness','metalness','flatShading','fog','emissiveIntensity','side','shadowSide','opacity','transparent','vertexColors','bumpScale','normalMapType','alphaTest','depthTest','depthWrite','colorWrite','polygonOffset','polygonOffsetFactor','polygonOffsetUnits','toneMapped','envMapIntensity','reflectivity','forceSinglePass','dithering','blending','premultipliedAlpha'])if(k in m)props[k]=m[k];
+    for(const k of ['name','roughness','metalness','flatShading','fog','emissiveIntensity','side','shadowSide','opacity','transparent','vertexColors','bumpScale','normalMapType','alphaTest','depthTest','depthWrite','colorWrite','polygonOffset','polygonOffsetFactor','polygonOffsetUnits','toneMapped','envMapIntensity','reflectivity','forceSinglePass','dithering','blending','premultipliedAlpha'])if(k in m)props[k]=m[k];
     const key=materials.push({type:m.type,props,maps,vectors})-1;ids.set(m,key);return key;
   }
   function geometry(g){

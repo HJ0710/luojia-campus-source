@@ -21,7 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / 'shots' / 'rebuild.json'
 TITLE = '珞珈漫游·校园版3.0'
 OFFLINE, WEB, SOURCE = (TITLE + suffix for suffix in ('.html', '-网站.zip', '-源码.zip'))
-BUNDLE_DOCS = {'README.md', 'ACCEPTANCE.md', 'DEVELOPMENT.md', 'tools/hpc/README.md'}
+BUNDLE_DOCS = {'README.md', 'ACCEPTANCE.md', 'DEVELOPMENT.md', 'tools/hpc/README.md',
+               'research/ying/oldlibrary-photos.md', 'research/ying/oldhall-photos.md',
+               'research/ying/songqing-photos.md', 'research/ying/spring-methods.md',
+               'research/ying/sources.md', 'research/gis/north.osm'}
 BUILT_DOCS = {'LICENSES.txt', 'DATA.md', 'REFERENCES.md'}
 PREFIX = 'luojia-rebuild-'
 

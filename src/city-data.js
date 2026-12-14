@@ -1,4 +1,5 @@
 // No renderer, scene graph or geography loader is needed for these operations.
+import {isGuiyuanStand} from './guiyuan.js';
 // The worker and the synchronous compatibility path share this exact code.
 const {min,max,abs,round,floor}=Math;
 function lcg(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
@@ -116,9 +117,15 @@ export function cityBlocks({buildings,roofs,palette},T){
   for(const model of buildings){
     const id=model[0];
     if(id===127025729||id===1444077815||id===1495928504)continue;
+    // Consume each tint in survey order, including stands now drawn by sports.js.
+    const tint=.78+.24*r();
+    if(isGuiyuanStand(id))continue;
     const [x,z]=model[7][0][0],key=floor((x+960)/310)+16*floor((z+1920)/310);
     if(!districts.has(key))districts.set(key,[]);
-    districts.get(key).push([model,.78+.24*r()]);
+    // The OSM amenity=toilets footprint was assigned six storeys by the
+    // neighboring height raster. Keep the surveyed outline and use one storey.
+    const building=id===1445854278?[id,6,3.15,1,model[4],model[5],0,model[7]]:model;
+    districts.get(key).push([building,tint]);
   }
   const blocks=[];
   for(const [key,models] of districts){
@@ -137,13 +144,9 @@ export function cityBlocks({buildings,roofs,palette},T){
         const j=p.length/3;
         pt(...a);pt(...b);pt(...d);pt(...e);ix.push(j,j+1,j+2,j,j+2,j+3)
       }
-      // The small east-bank building has one row of windows. The low
-      // survey point continues below the quay and belongs to the plinth.
-      const shoreHouse=id===1444077816;
-      const floorHeight=(top-base)/max(1,storeys),wallBottom=type===5?top-.19:shoreHouse?base+.12:low;
-      // These two walls face the cut below Songqing. Continue the exposed
-      // footing in stone, preserving the existing window and roof heights.
-      const courtFooting=id===1445854275||id===1445854277;
+      // Use stone below the inhabited storey at both sloping sites.
+      const plinth=id===1444077816?30.54:id===1445854278?low:null;
+      const floorHeight=(top-base)/max(1,storeys),wallBottom=type===5?top-.19:plinth!=null?base+.12:low;
       const cap=roof===1?9:roof===2?10:8;
       let bx=Infinity,bz=Infinity,ex=-Infinity,ez=-Infinity;
       const threeRings=outline.map(o=>o.map(a=>new T.Vector2(...a)));
@@ -171,8 +174,8 @@ export function cityBlocks({buildings,roofs,palette},T){
           const u0=(wallBottom-base)/floorHeight*.25,u1=storeys*.25;
           const dark=type===5?.75:.56;
           quad([x,wallBottom,z,left,u0,style,dark],[xx,wallBottom,zz,right,u0,style,dark],[xx,top,zz,right,u1,style,1],[x,top,z,left,u1,style,1]);
-          if(courtFooting||shoreHouse){
-            const bottom=shoreHouse?30.54:30.25,t=len/8,v=(wallBottom-bottom)/8;
+          if(plinth!=null){
+            const bottom=plinth,t=len/8,v=(wallBottom-bottom)/8;
             quad([x,bottom,z,0,0,11,.55],[xx,bottom,zz,t,0,11,.55],
               [xx,wallBottom,zz,t,v,11,.89],[x,wallBottom,z,0,v,11,.89]);
           }

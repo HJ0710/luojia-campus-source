@@ -18,6 +18,15 @@ INDEX_NOTE = ('本索引仅记录本次交付的文件及其 SHA-256。各项测
               '测试时间、版本和范围以各报告及验收记录为准。')
 DOCS = {'README.md', 'DATA.md', 'ACCEPTANCE.md', 'REFERENCES.md', 'DEVELOPMENT.md',
         'LICENSES.txt', 'tools/hpc/README.md'}
+SITE_RESEARCH = {'research/ying/oldlibrary-photos.md', 'research/ying/oldhall-photos.md',
+                 'research/ying/songqing-photos.md', 'research/ying/spring-methods.md',
+                 'research/ying/sources.md', 'research/gis/north.osm'}
+SPRING_MAPS = {'survey/cherry.webp', 'survey/ying-views.webp'}
+SPRING_INPUTS = {'tools/cherry.py', 'tools/ying-bracket.py', 'src/campus/ying-bracket.json',
+                 'src/campus/ying-glass.js', 'src/campus/guiyuan-green.js', 'scripts/cherry.mjs',
+                 'src/campus/avenue-floor.js', 'scripts/avenue-floor-check.mjs', 'scripts/spring-checks.mjs',
+                 'scripts/ying-views.mjs', 'scripts/cherry-check.mjs', 'scripts/ying-garden-check.mjs',
+                 'research/ying/spring-methods.md'} | {'public/' + name for name in SPRING_MAPS}
 WORKERS = {'src/terrain.worker.js', 'src/city.worker.js', 'src/landmark-worker.js', 'src/turf.worker.js'}
 IMPORT = re.compile(r'''\b(?:from\s*|import\s*\(?\s*)["'](\.[^"']+)["']''')
 
@@ -111,6 +120,9 @@ def source_inputs(z, names):
         'scripts/package.py', 'scripts/verify-release.py', 'scripts/build.mjs', 'tools/requirements.txt',
         'research/admin/inscription.json', 'research/admin/REFERENCES.md', 'research/info/README.md',
         'research/ying/sources.md', 'research/ying/landmarks.md', 'tests/canopy.html'}
+    if SPRING_INPUTS & names:
+        required.update(SITE_RESEARCH | SPRING_INPUTS | {'tests/detail.mjs', 'tests/canopy.mjs',
+                         'scripts/ying-check.mjs', 'scripts/xinghu-bank-check.mjs', 'scripts/guiyuan-check.mjs'})
     required.update('tools/hpc/' + x for x in ('prepare.py', 'bake.py', 'finish.py', 'light.sbatch', 'Invoke-LuojiaBake.ps1'))
     required.update('research/gis/' + x for x in ('explore.py', 'overpass.json', 'north.osm', 'south.osm',
                                                   'lake.osm', 'gedtm.npz', 'cnbh.npz', 'canopy.npz'))
@@ -148,11 +160,13 @@ def source_inputs(z, names):
     return places
 
 
-def resources(places):
+def resources(places, spring=True):
     materials = {f'materials/{m}-{k}.jpg' for m in ('asphalt', 'bark', 'granite', 'grass', 'gravel')
                  for k in ('color', 'normal')}
     first = materials | {'survey/ambient.jpg'}
     lite = first | {'survey/trees.webp', 'materials/sky-spring.jpg', 'materials/sky-spring-alternate.jpg'}
+    if spring:
+        lite.update(SPRING_MAPS)
     original = {f'places/{p}.jpg' for p in places} | {'props/campus-signs.png', 'props/motto-inscription.png',
                'terrain/overview.bin', 'terrain/relief.bin'}
     original.update(f'survey/{s}.bin' for s in ('atlas', 'groves', 'relief', 'skyline', 'walking', 'xinghu'))
@@ -282,6 +296,24 @@ def verify_reports(web, site, source, offline_sha):
     return reports
 
 
+def verify_reference_links(web, names):
+    for name in {'REFERENCES.md'} | SITE_RESEARCH:
+        if not name.endswith('.md'):
+            continue
+        text = web.read(name).decode('utf-8')
+        refs = set()
+        for url in re.findall(r'\]\(([^)]+)\)', text):
+            if url.startswith(('https://', 'http://', '#')):
+                continue
+            path = url.partition('#')[0].partition('?')[0]
+            dest = safe(posixpath.normpath(posixpath.join(posixpath.dirname(name), path)))
+            check(dest in names, f'Broken reference in {name}: {url}')
+            refs.add(dest)
+        if name == 'REFERENCES.md':
+            articles = {p for p in SITE_RESEARCH if p.endswith(('-photos.md', 'spring-methods.md'))}
+            check(articles <= refs, f'Missing article links {sorted(articles - refs)}')
+
+
 def verify(directory):
     delivery = manifest((directory / 'DELIVERY-SHA256.txt').read_bytes())
     same(set(delivery), {OFFLINE, WEB, SOURCE}, 'Delivery')
@@ -293,13 +325,18 @@ def verify(directory):
     with zipfile.ZipFile(directory / WEB) as web, zipfile.ZipFile(directory / SOURCE) as src:
         site, source = verify_zip(web), verify_zip(src)
         places = source_inputs(src, set(source))
-        original, lite, variants = resources(places)
+        # A pre-spring 3.0 archive has none of the new inputs. Partial sets fail source_inputs.
+        spring = bool(SPRING_INPUTS & source.keys())
+        docs = DOCS | SITE_RESEARCH if spring else DOCS
+        original, lite, variants = resources(places, spring)
         same({n for n in source if n.startswith('public/')}, {'public/' + n for n in original | lite}, 'Source resources')
         entry = website(web, set(site))
         reports = verify_reports(web, site, source, delivery[OFFLINE])
-        same(set(site), {'index.html'} | DOCS | reports | original | lite | variants |
+        same(set(site), {'index.html'} | docs | reports | original | lite | variants |
              {n for n in site if n.startswith('assets/')}, 'Website files')
-        for name in DOCS:
+        if spring:
+            verify_reference_links(web, site)
+        for name in docs:
             check(source[name] == site[name], f'Different documentation {name}')
         for name in original:
             check(source['public/' + name] == site[name], f'Different source asset {name}')

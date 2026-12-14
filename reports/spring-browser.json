@@ -1,0 +1,2330 @@
+{
+  "date": "2026-12-14",
+  "version": "3.0.0",
+  "edition": "spring",
+  "environment": "Desktop Chrome. Touch uses mobile device emulation on the same computer.",
+  "build": {
+    "珞珈漫游·校园版3.0.html": "39d1c8f9b7d7c7a01e1c284918a96ab6a14d2d65c9dd78042f22e929505cc1da",
+    "dist/index.html": "1c190e3fb1e360b08d482fdf68c52eb41c4726bddb92e7f2c0aa8ed1324a9e02",
+    "dist/assets/index-UeLNEuit.js": "ed8d13dfe35474b4449256b71782c808c3d7424944e1931074bce58a44506ed2"
+  },
+  "views": [
+    {
+      "mode": "balanced",
+      "mobile": false,
+      "results": [
+        {
+          "name": "roots",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 235,
+          "screenshotSha256": "d7fef16999a517b4e569f7a084c2fb8e60b734345060de2d47081f5d66c54868"
+        },
+        {
+          "name": "dorm",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 243,
+          "screenshotSha256": "11bc585136587806adb3b4e630230452e78100eb605e0d09d1c06f99197bc869"
+        },
+        {
+          "name": "avenue",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 269,
+          "screenshotSha256": "eb2471110e0839949440c4acefc3d12cf8e5b4847978db76e2847f5788210b7b"
+        },
+        {
+          "name": "sakura",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 279,
+          "screenshotSha256": "5acaeac61c857bdc43660a215f9716dc04813aa176a007ee5b636c9aecffec50"
+        },
+        {
+          "name": "canopy",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 285,
+          "screenshotSha256": "61ae1c859265296dee890e6bd3803035dd6e51165f7e05ebe8445ced27be85f0"
+        },
+        {
+          "name": "spring",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 298,
+          "screenshotSha256": "a353398400bc6ee208a75a3ffaa41e90172558df27c559503988132579530dec"
+        },
+        {
+          "name": "terrace",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 306,
+          "screenshotSha256": "43f29990a508ac899115ef6866cc5beca23fefc267653c862152a4df7e85faae"
+        },
+        {
+          "name": "courtyard",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 269,
+          "screenshotSha256": "bf2c3567ee1fd5ad82ecb0b51ef0289d1f8eda51192f8ad2712eca4c4886701d"
+        },
+        {
+          "name": "terraceSide",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 326,
+          "screenshotSha256": "0ad8297efd3ebed63236be7c0e151045dac3fc1b41d7fe09664f70d786dbbc04"
+        },
+        {
+          "name": "approach",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 239,
+          "screenshotSha256": "e8664bcf94fc236de8a0655a829004e6042a053a8cd70397ac51e4a01e6c77e3"
+        },
+        {
+          "name": "old",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 242,
+          "screenshotSha256": "3edb746b1f4ddce2b733215ea0f648b72e981db9b12d0c881daa077b9366d51d"
+        },
+        {
+          "name": "eaves",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 245,
+          "screenshotSha256": "e8fb533296846e61edfcbe289ae3a3d6d88361bc03a40fafd433bee0935a7c03"
+        },
+        {
+          "name": "portico",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 248,
+          "screenshotSha256": "cb701906bf561641fd611b3fe3659c4f82cbdf3868d95415858651ac37eade92"
+        },
+        {
+          "name": "colonnade",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 260,
+          "screenshotSha256": "0952e7ed1f0b3abff291c74c3119c262e5a84c05e3d310522c8f557d71e18a1d"
+        },
+        {
+          "name": "librarySide",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 249,
+          "screenshotSha256": "233d6170df7de5c2b6b6112c6ab4e0f001c17c5f69b9d3e4176515f7bf3bac8d"
+        },
+        {
+          "name": "oldDusk",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 255,
+          "screenshotSha256": "aa047858f908bd205bb8f4dfd30fdd01e4a44c003ab210690d0e871bfdd7c1bd"
+        },
+        {
+          "name": "wall",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 257,
+          "screenshotSha256": "10b06ac826c2c4cafb9bab5f71a28dca61a14edda4a4b526ceff7144fa63d167"
+        },
+        {
+          "name": "wallHigh",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 274,
+          "screenshotSha256": "10ed6148c008714181823e8b4b05e669be84a225d4466c309ef052898ea51636"
+        },
+        {
+          "name": "courts",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 261,
+          "screenshotSha256": "fdd740a05ce1dc15e981dfcc2b14db3a17b0366c51f388451bb0d9a02bc53a84"
+        },
+        {
+          "name": "steps",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 273,
+          "screenshotSha256": "5835cfdad819e30cf7e071d916b6a66b9865de365d8e60ffa26212515085709a"
+        },
+        {
+          "name": "stair",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 262,
+          "screenshotSha256": "8e7a49a66a19268d49a1398926d5dcdbf110264f761719f31124b02a6de8da36"
+        },
+        {
+          "name": "gym",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 257,
+          "screenshotSha256": "4ec181fc12f0911e9c3e0e2e81b3aded2b9123c9e790c4408cc83c5ddafb1ec6"
+        },
+        {
+          "name": "petals",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 5,
+            "calls": 78,
+            "triangles": 534483,
+            "size": [
+              1392,
+              794
+            ],
+            "wind": 1,
+            "petals": 1164
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 288,
+          "screenshotSha256": "93677e25c12b69186f91cf49d91bf502ddeeddf226fe75b6517f80ee0f471339"
+        },
+        {
+          "name": "pondEdge",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 7,
+            "calls": 75,
+            "triangles": 533423,
+            "size": [
+              1392,
+              794
+            ],
+            "wind": 1,
+            "petals": 1164
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 294,
+          "screenshotSha256": "903ddad2377b3f53d6078b3632f3e14da27b5925f20ddee3b4af790b9d749780"
+        },
+        {
+          "name": "lake",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 12,
+            "calls": 100,
+            "triangles": 624045,
+            "size": [
+              1392,
+              794
+            ],
+            "wind": 1,
+            "petals": 1164
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 289,
+          "screenshotSha256": "9a2b71d3613895e96c222328e6c66cf2a661bdc95eff1d8839883cb368eb5287"
+        },
+        {
+          "name": "bridge",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 17,
+            "calls": 58,
+            "triangles": 487389,
+            "size": [
+              1392,
+              794
+            ],
+            "wind": 1,
+            "petals": 1164
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 308,
+          "screenshotSha256": "0c1a1d54c4881fb81c40bb447f72f24616289646e8827bbef2b300caa47ea0ba"
+        },
+        {
+          "name": "sunset",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 21,
+            "calls": 100,
+            "triangles": 624045,
+            "size": [
+              1392,
+              794
+            ],
+            "wind": 1,
+            "petals": 1164
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 305,
+          "screenshotSha256": "62b857fe84d0f814ec83d51af964ab10fbb19254abb68f006aadc46d521489da"
+        },
+        {
+          "name": "osmanthus",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 22,
+            "calls": 100,
+            "triangles": 624045,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 254,
+          "screenshotSha256": "75cc2cdbb5cd5c1b39f3fcbd80da49f4e9912ec476aed3da5c79057788a50efc"
+        }
+      ],
+      "errors": [],
+      "note": "Earlier courtYard was renamed to terraceSide. The courtyard capture was restored from its separate check on Windows."
+    },
+    {
+      "mode": "balanced",
+      "mobile": true,
+      "results": [
+        {
+          "name": "roots",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 233,
+          "screenshotSha256": "481abef6ccf81164280af9f65c07ea5bbd098e583e6485d8a44667b2bcdecc66"
+        },
+        {
+          "name": "dorm",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 239,
+          "screenshotSha256": "de34be06dd80729e4c2e0bfc0dc241e249f69d8402ce8713baff4cb66b6ae434"
+        },
+        {
+          "name": "avenue",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 275,
+          "screenshotSha256": "59732599cda44758e07bf63290f98ef75b89fdc54a8f51b36d1c2975b3be5e6d"
+        },
+        {
+          "name": "sakura",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 256,
+          "screenshotSha256": "e1bb73dbbfcc29045590955811358635c093444fb930c55188d0a1e42b2c78c7"
+        },
+        {
+          "name": "canopy",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 267,
+          "screenshotSha256": "9228b6d68738e1e58b83db52b34095957b9e8c7db3c92c90a1fdb4b51e3d7278"
+        },
+        {
+          "name": "spring",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 299,
+          "screenshotSha256": "397ac3f608d7c3567ca9a1b1183203c67960f3539877321b350acf1814e70a77"
+        },
+        {
+          "name": "terrace",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 304,
+          "screenshotSha256": "9c41c8e0b220341d86c45985a5051b5be0a1539a9ae13b22db860224c00c2c24"
+        },
+        {
+          "name": "courtyard",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 300,
+          "screenshotSha256": "80da8701637215d1fb4c75e25a4087bcb0fda9d4f71fe8b4f160b3add7f9c557"
+        },
+        {
+          "name": "terraceSide",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 304,
+          "screenshotSha256": "128f25c8ca287ebc30cffe3dea535668cce2793284e1ac5c626476a07b24d91e"
+        },
+        {
+          "name": "approach",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 308,
+          "screenshotSha256": "0a982f88888b15ec35a6a976cc2627a3d9fef6a46ff8c54b7e6f106b0eb2c2f7"
+        },
+        {
+          "name": "old",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 311,
+          "screenshotSha256": "7c82724ec71a84062db426c4d801c42dca872e5cf014969567093a950d125399"
+        },
+        {
+          "name": "eaves",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 314,
+          "screenshotSha256": "33de53d8bd8eb58baeeb145b2ff8e22ca28df58aff92b8dca1fcb76658186729"
+        },
+        {
+          "name": "portico",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 316,
+          "screenshotSha256": "bf0914bd2fe80ac11305778c1d781689fbb84f57cef538ca8fd2c40ffe652708"
+        },
+        {
+          "name": "colonnade",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 308,
+          "screenshotSha256": "d647a96951fe97faad1caddeae71a777ee20a96f246aa6fe47314630bcd5e21d"
+        },
+        {
+          "name": "librarySide",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 312,
+          "screenshotSha256": "80bc6a1021acd74f45129ae3c6ee5c660c80cc0a163a1619d87a6a68aefed791"
+        },
+        {
+          "name": "oldDusk",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 3837,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 316,
+          "screenshotSha256": "f79cf14cbc8e7e7a9b22b6533c682d081b58d15a85a1b23649356354a8aebc52"
+        },
+        {
+          "name": "wall",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 339,
+          "screenshotSha256": "4953c9fc56c526666d5380e117963e188f839ba2da40893ce2daefde3bc6204c"
+        },
+        {
+          "name": "wallHigh",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 330,
+          "screenshotSha256": "992834e53226340523b2a0a6cc73375fbd4b79f57dfcdee40c7ce615daaadcd7"
+        },
+        {
+          "name": "courts",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 341,
+          "screenshotSha256": "6188e27dafbce70de10dd005e1fcbea7295c052f27366291097499960accad45"
+        },
+        {
+          "name": "steps",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 347,
+          "screenshotSha256": "f6c5db19f5d1a28cc0292e926302aff98460a9e76dff1877d0b859ca8dd1df0f"
+        },
+        {
+          "name": "stair",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 219,
+          "screenshotSha256": "b3ab3970cac8234ca2a28ab33f87d70908b6660efee6eb8aacee22aa4a6ceab5"
+        },
+        {
+          "name": "gym",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 226,
+          "screenshotSha256": "bbfe94b7ce181ae887e288feb7e8aa6647ef156d91f16756518feac3eca40c96"
+        },
+        {
+          "name": "petals",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 4,
+            "calls": 72,
+            "triangles": 473504,
+            "size": [
+              469,
+              1015
+            ],
+            "wind": 1,
+            "petals": 1164
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 239,
+          "screenshotSha256": "acb67b07bfc987ed92227851908ebd263c5c3389ac92cadb83a5fe742b196e5e"
+        },
+        {
+          "name": "pondEdge",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 6,
+            "calls": 56,
+            "triangles": 491719,
+            "size": [
+              469,
+              1015
+            ],
+            "wind": 1,
+            "petals": 1164
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 248,
+          "screenshotSha256": "7397bd46b81f54a6c3d4b402eb3c89ab4ba01f0548f5a99fda8a4bba3ec7f377"
+        },
+        {
+          "name": "lake",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 10,
+            "calls": 84,
+            "triangles": 602548,
+            "size": [
+              469,
+              1015
+            ],
+            "wind": 1,
+            "petals": 1164
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 239,
+          "screenshotSha256": "a5f0f1a000cfedf689a8740e439c431c97a8ed33c73e2ffa328730e3fdd170c0"
+        },
+        {
+          "name": "bridge",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 13,
+            "calls": 54,
+            "triangles": 480749,
+            "size": [
+              469,
+              1015
+            ],
+            "wind": 1,
+            "petals": 1164
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 245,
+          "screenshotSha256": "a93a57f689d0d30779c21dda86d4fadc28f55cde85f76ced07a33f91189e6cc0"
+        },
+        {
+          "name": "sunset",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 16,
+            "calls": 84,
+            "triangles": 602548,
+            "size": [
+              469,
+              1015
+            ],
+            "wind": 1,
+            "petals": 1164
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 259,
+          "screenshotSha256": "d7bbf1bb2fba3e7b56b4c3d6bd49b984b144d5e517066d7d13727ef0e334dd48"
+        },
+        {
+          "name": "osmanthus",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 16,
+            "calls": 84,
+            "triangles": 602548,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 234,
+          "screenshotSha256": "4f6e308e373628d31142828339a64a13992400f4a1c01377492b86db4d22ef9e"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mode": "lite",
+      "mobile": false,
+      "results": [
+        {
+          "name": "roots",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 221,
+          "screenshotSha256": "f0f8753c01a60690ccfcb15bdefda7dc022aeee67dd179a81b7bc59e3ddd1515"
+        },
+        {
+          "name": "dorm",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 228,
+          "screenshotSha256": "0765ec914c8267c4bf3fe6c94ef2255c3b30867ca14e4397e038cf14ba937329"
+        },
+        {
+          "name": "avenue",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 235,
+          "screenshotSha256": "cfa9a10d8a2691a60082e2c47ce7882549d6f63d2b9b96e8cfdd0f79ce3cc12e"
+        },
+        {
+          "name": "sakura",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 246,
+          "screenshotSha256": "3da5e08fffa9b9b308b57ea8c8e7c5ee965d39c77fd692382bcdffbacb89b353"
+        },
+        {
+          "name": "canopy",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 251,
+          "screenshotSha256": "893556b17327ac604dfde1b64287a7884d876b20ca845e6d504b6fe94e93b577"
+        },
+        {
+          "name": "spring",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 248,
+          "screenshotSha256": "f64e146780dc4ac4a94b95d08dec80289d323bdcf268347815212708b3ad9409"
+        },
+        {
+          "name": "terrace",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 255,
+          "screenshotSha256": "11285eead830c5c45c0fc97427341f334db038efe7bb180f62604ff41ff6efb6"
+        },
+        {
+          "name": "courtyard",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 255,
+          "screenshotSha256": "f90621f9be5d119aa1eb41b3e5bf45509897ddff1966b14e70ebc4d82fb0cfa9"
+        },
+        {
+          "name": "terraceSide",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 263,
+          "screenshotSha256": "bf643cb5a0b7923c9e75950d7e813ca998e820649ba8bfbc6de82763ae2e7380"
+        },
+        {
+          "name": "approach",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 270,
+          "screenshotSha256": "9423c15375a7a0ced1aa75cad1190605eb61133d0aac61b5de5fd2ce5108556a"
+        },
+        {
+          "name": "old",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 273,
+          "screenshotSha256": "20165cfb33d402e00cedc7883b6168a06ec4024d2b15042b0d3aebe9883b82ce"
+        },
+        {
+          "name": "eaves",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 275,
+          "screenshotSha256": "2833786601d65bf2bb60977699378730e1103bdd038302b4cf51640b08419345"
+        },
+        {
+          "name": "portico",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 201,
+          "screenshotSha256": "e9a43b13e7e5a9f569ee8b577f7b731f7ccc6b2cd534b6ecd897c414c3c201ae"
+        },
+        {
+          "name": "colonnade",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 209,
+          "screenshotSha256": "16332eb323ea80f8328c39e79aaa9d9307385be62244d25cbf7587cdd009f807"
+        },
+        {
+          "name": "librarySide",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 221,
+          "screenshotSha256": "8e494bf5e9eb41ede95b341f7c8da7227be5a2eef354fac98412b7be5aba2f65"
+        },
+        {
+          "name": "oldDusk",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 228,
+          "screenshotSha256": "f81f561a39baf61fc212835f5ed9cec2ff45172232730f5bd1ca914a4f7708da"
+        },
+        {
+          "name": "wall",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 233,
+          "screenshotSha256": "fef01ec28c4f34a8d67dbe1e4009044bea469bddaef3e72fe9f4eaf70cc8f800"
+        },
+        {
+          "name": "wallHigh",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 246,
+          "screenshotSha256": "62745f8b09009c1d2ca54feba4d5b7540d8f742e1f2d2c129ca4faf03126e551"
+        },
+        {
+          "name": "courts",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 231,
+          "screenshotSha256": "f021b094718547b093536eadc42c122eaa4eec8123aaebc9215eab0b691ba8bc"
+        },
+        {
+          "name": "steps",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 243,
+          "screenshotSha256": "5d3bd0263c8f0c4115b1f1213b2fc71e169cdbcdcc4c52f59ca18d71941afadd"
+        },
+        {
+          "name": "stair",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 228,
+          "screenshotSha256": "9cf3eb58cba9c99b233355513b0a5bed192a27be7bb30bd7e25469c5212a9049"
+        },
+        {
+          "name": "gym",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 246,
+          "screenshotSha256": "a8755023146b595766f7542a0e8ce0b5d8d51a0d989c78d6107fb02f595b58af"
+        },
+        {
+          "name": "petals",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 7,
+            "calls": 76,
+            "triangles": 299253,
+            "size": [
+              1112,
+              634
+            ],
+            "wind": 1,
+            "petals": 585
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 256,
+          "screenshotSha256": "0aabb8ba8da164e889fd43ac695a880e2563a1cb14918ed943823bf00547f63b"
+        },
+        {
+          "name": "pondEdge",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 9,
+            "calls": 75,
+            "triangles": 299409,
+            "size": [
+              1112,
+              634
+            ],
+            "wind": 1,
+            "petals": 585
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 262,
+          "screenshotSha256": "166f5a66f1e54208d27a0dd46ddabcb8472a70f49244e883d042d05955eb24a4"
+        },
+        {
+          "name": "lake",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 14,
+            "calls": 92,
+            "triangles": 304333,
+            "size": [
+              1112,
+              634
+            ],
+            "wind": 1,
+            "petals": 585
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 255,
+          "screenshotSha256": "eb567e7c1b5226b66c2099fcb6cff9f2d39bdbfd441c216ed67c6fc039009da8"
+        },
+        {
+          "name": "bridge",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 18,
+            "calls": 56,
+            "triangles": 252005,
+            "size": [
+              1112,
+              634
+            ],
+            "wind": 1,
+            "petals": 585
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 268,
+          "screenshotSha256": "f89d57420620b0443c3a2159e079ba67d4a7796127d9fff6b57256702fcec5aa"
+        },
+        {
+          "name": "sunset",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 24,
+            "calls": 92,
+            "triangles": 304333,
+            "size": [
+              1112,
+              634
+            ],
+            "wind": 1,
+            "petals": 585
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 263,
+          "screenshotSha256": "b5b31ecc2dfe621cf78a9ab6e0f8171a5fa7516b185d268cf4520874ce1f71e5"
+        },
+        {
+          "name": "osmanthus",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 24,
+            "calls": 92,
+            "triangles": 304333,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 225,
+          "screenshotSha256": "60b9ea667a4675d51a0fa50354f2009c917dc0b33f4714cd10a2c0e8e1260bfc"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mode": "lite",
+      "mobile": true,
+      "results": [
+        {
+          "name": "roots",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 229,
+          "screenshotSha256": "3fac6b745d9d4d5e0e9864fe5e7e9ef3d0f61c1a8a3695143f1f3f8ed54964bd"
+        },
+        {
+          "name": "dorm",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 212,
+          "screenshotSha256": "f4d688e9b717641495a0a3431e4da1d2db1dc778dc16a6dad2ddc2444e1ba87a"
+        },
+        {
+          "name": "avenue",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 234,
+          "screenshotSha256": "1da1089c3beeb8f9d38a33f2cf43eeead98711242e7213b3a18cac5c46136f79"
+        },
+        {
+          "name": "sakura",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 240,
+          "screenshotSha256": "5c2d5d4a46b3df5ee39d9865ba6f260d7d275d6862fa4868bd1906d1b60ef5a5"
+        },
+        {
+          "name": "canopy",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 249,
+          "screenshotSha256": "dbed2616ae857d8a0184619906daf9c1608794cc0fd72ed0407a3b543c2c7ab0"
+        },
+        {
+          "name": "spring",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 244,
+          "screenshotSha256": "0d9a36f4468ef06a246622b3ff6a6f0f4c873ad3547cd1271b9072702da85e34"
+        },
+        {
+          "name": "terrace",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 248,
+          "screenshotSha256": "d7bab28a23eec22a2739048040cd548746e29f3a8c2c0ac5eaffd18989d97a12"
+        },
+        {
+          "name": "courtyard",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 265,
+          "screenshotSha256": "8fa5809c93c2c700a657f5177baf3231294f0ce93dca40bd28b852bc31ef52cf"
+        },
+        {
+          "name": "terraceSide",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 268,
+          "screenshotSha256": "17a7e988a5f4df154458abac7d608745660c725c08dea48b4048b41256911014"
+        },
+        {
+          "name": "approach",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 207,
+          "screenshotSha256": "8c0413d95bd36a4f6ed09accdb064d35c5491932ac9c37962ca170e73aea9dc9"
+        },
+        {
+          "name": "old",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 210,
+          "screenshotSha256": "645a6e17685ec2e7af50428ac3c6891032bf28a15fbb87ee70720d71ecae8171"
+        },
+        {
+          "name": "eaves",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 213,
+          "screenshotSha256": "2675ae86f2805a59c123dc085a854bb5f7b78bb0d3758aff0633f3d7cb48d207"
+        },
+        {
+          "name": "portico",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 216,
+          "screenshotSha256": "06d8ebaa73a5c1fbd9e6494c094eb064b64a76b443533324fb507997d708bc88"
+        },
+        {
+          "name": "colonnade",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 227,
+          "screenshotSha256": "90b21d9fe47c88090646131f43c080028a0c6be55e23870fa26021a02e6c1d16"
+        },
+        {
+          "name": "librarySide",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 230,
+          "screenshotSha256": "d83024fa6bdc4663807d2d4ec8d65dde241ef10d20ea6a60f652bd52adfc1a40"
+        },
+        {
+          "name": "oldDusk",
+          "gl": 0,
+          "pits": 25,
+          "scatter": 2048,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 233,
+          "screenshotSha256": "0c700b68dd1ab582b7d9d94d25e88331870fac80c39e8b4b7704c5f47700558b"
+        },
+        {
+          "name": "wall",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 226,
+          "screenshotSha256": "6bbdde9928ad94f8a4e84869e6fc0ad07226b62789471b2527497833f5cf1627"
+        },
+        {
+          "name": "wallHigh",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 238,
+          "screenshotSha256": "696fdf9c619ea2bc4fd25966589c179b85e7577d7418c7da95e5fa567d831853"
+        },
+        {
+          "name": "courts",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 246,
+          "screenshotSha256": "0867a46930d939b2119bbc8d7919b4c47584dd16488126740d956a2529395f6c"
+        },
+        {
+          "name": "steps",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 252,
+          "screenshotSha256": "d2e530f548e589b0da3bcf76a1707fe4b934d979b96936ab62646c63588bba00"
+        },
+        {
+          "name": "stair",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 203,
+          "screenshotSha256": "ce37178903409e632ec21823cb43e6d66c59813ed5bdf4a93c639c335088824e"
+        },
+        {
+          "name": "gym",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 0,
+            "calls": 0,
+            "triangles": 0,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 209,
+          "screenshotSha256": "2999e98ddf2d533e2ce459045ed9868a25e77d49c23c928198ea58bf929aff9c"
+        },
+        {
+          "name": "petals",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 5,
+            "calls": 70,
+            "triangles": 238274,
+            "size": [
+              468,
+              1016
+            ],
+            "wind": 1,
+            "petals": 585
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 229,
+          "screenshotSha256": "70205f3167d4081dae37cdb1572330196b9aa3d92ddb8fa11762ebeee688ac9f"
+        },
+        {
+          "name": "pondEdge",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 8,
+            "calls": 56,
+            "triangles": 271505,
+            "size": [
+              468,
+              1016
+            ],
+            "wind": 1,
+            "petals": 585
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 238,
+          "screenshotSha256": "109a7ee63b038bfc68916eb61d0905af1c29997b298dbf9bd41c5c4cb1d6a92e"
+        },
+        {
+          "name": "lake",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 11,
+            "calls": 77,
+            "triangles": 301232,
+            "size": [
+              468,
+              1016
+            ],
+            "wind": 1,
+            "petals": 585
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 226,
+          "screenshotSha256": "5ff64e2a92cc9fea015640a337cfd04f46f848924b3a9784188c02859974d7d5"
+        },
+        {
+          "name": "bridge",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 14,
+            "calls": 52,
+            "triangles": 249421,
+            "size": [
+              468,
+              1016
+            ],
+            "wind": 1,
+            "petals": 585
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 232,
+          "screenshotSha256": "b2050367d89814edfc1ecd1ef07915ac5a13bebb77f55967de18b76d049aff6d"
+        },
+        {
+          "name": "sunset",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 16,
+            "calls": 77,
+            "triangles": 301232,
+            "size": [
+              468,
+              1016
+            ],
+            "wind": 1,
+            "petals": 585
+          },
+          "high": true,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 242,
+          "screenshotSha256": "ad668ca062eabbf0d76622a85b80273624e4608536f2b800363a1360b9db51c9"
+        },
+        {
+          "name": "osmanthus",
+          "gl": 0,
+          "pits": 0,
+          "scatter": 0,
+          "lake": {
+            "passes": 17,
+            "calls": 77,
+            "triangles": 301232,
+            "size": null,
+            "wind": 0,
+            "petals": 0
+          },
+          "high": false,
+          "fallbacks": 0,
+          "err": 0,
+          "heap": 277,
+          "screenshotSha256": "019090d2620e3bd2f456b2fb98b8dd71f0ed8666c680214bc5604b0cf39f1176"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "interfaces": [
+    {
+      "browser": "159.0.8154.58",
+      "source": "file",
+      "rows": [
+        {
+          "device": "desktop",
+          "viewport": [
+            1440,
+            855
+          ],
+          "passed": true,
+          "readyObservedMs": 5141,
+          "backing": [
+            1440,
+            855
+          ],
+          "scripts": 1,
+          "mode": "balanced",
+          "heapMiB": 307,
+          "surveyBytes": 5974615,
+          "photoBytes": 2389775,
+          "httpRequests": 0,
+          "liteRequests": 0
+        },
+        {
+          "device": "touch",
+          "viewport": [
+            393,
+            852
+          ],
+          "passed": true,
+          "readyObservedMs": 3454,
+          "backing": [
+            707,
+            1533
+          ],
+          "scripts": 1,
+          "mode": "balanced",
+          "heapMiB": 290,
+          "landscape": [
+            1533,
+            707
+          ],
+          "httpRequests": 0,
+          "liteRequests": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "browser": "159.0.8154.58",
+      "source": "http",
+      "rows": [
+        {
+          "device": "desktop",
+          "viewport": [
+            1440,
+            855
+          ],
+          "passed": true,
+          "readyObservedMs": 4672,
+          "backing": [
+            1440,
+            855
+          ],
+          "scripts": 2,
+          "mode": "balanced",
+          "heapMiB": 254,
+          "surveyBytes": 5974615,
+          "photoBytes": 2389859,
+          "httpRequests": 70,
+          "liteRequests": 0
+        },
+        {
+          "device": "touch",
+          "viewport": [
+            393,
+            852
+          ],
+          "passed": true,
+          "readyObservedMs": 3079,
+          "backing": [
+            707,
+            1533
+          ],
+          "scripts": 2,
+          "mode": "balanced",
+          "heapMiB": 249,
+          "landscape": [
+            1533,
+            707
+          ],
+          "httpRequests": 62,
+          "liteRequests": 0
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

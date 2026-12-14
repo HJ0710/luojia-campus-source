@@ -1,7 +1,8 @@
-import {isGuiyuanCourt,normalizePitch} from './guiyuan.js';
+import {isGuiyuanCourt,normalizePitch,registerGuiyuan,guiyuanAxis,guiyuanFront,guiyuanFlights,guiyuanStairs,guiyuanWall,guiyuanLanding,guiyuanBank} from './guiyuan.js';
 import * as T from 'three';
 import {box,cyl,mesh,v,std,canvasTexture,group,lcg,flatten,copyMany,TAU} from './core.js';
 import {uvToWorld,localXY,orient} from './geo.js';
+import {guiyuanGreen,guiyuanFacing} from './campus/guiyuan-green.js';
 import {paintTurf,width as turfWidth,height as turfHeight} from './turf-paint.js';
 export {prepareTurf} from './turf.js';
 
@@ -217,7 +218,7 @@ function baskets(){
 function courts(scene,world,sm){
   const bmat=new Map(),hoop=baskets(),pole=std(0xcdd1c3),tops=std(0xf9f6f0),net=std(0x485859,{transparent:true,opacity:.39,side:T.DoubleSide,depthWrite:false});
   const blocks=new Map();
-  let weave;
+  let weave,guiyuanPost,guiyuanBand;
   for(const [id,sport,x,z,yaw,w,d] of world.pitches??world.atlas.pitches.map(normalizePitch)){
     const graded=isGuiyuanCourt(id);
     const surface=graded?'guiyuan':sport;
@@ -246,6 +247,8 @@ function courts(scene,world,sm){
       if(graded){
         const span=w+1,ht=2.43;
         if(!weave){
+          guiyuanPost=std(0x34433f,{metalness:.25,roughness:.68});
+          guiyuanBand=std(0xedeada,{roughness:.93});
           const cells=canvasTexture(64,64,c=>{
             c.fillStyle='#fff';
             for(let i=0;i<64;i+=16){c.fillRect(i,0,1,64);c.fillRect(0,i,64,1)}
@@ -253,10 +256,10 @@ function courts(scene,world,sm){
           cells.repeat.set(span/.4,1/.4);
           weave=new T.MeshLambertMaterial({map:cells,color:0x333937,transparent:true,side:T.DoubleSide,depthWrite:false});
         }
-        for(const s of [-1,1])cyl(a,pole,s*span/2,1.275,0,.047,2.55,8);
+        for(const s of [-1,1])cyl(a,guiyuanPost,s*span/2,1.275,0,.047,2.55,8);
         mesh(a,new T.PlaneGeometry(span,1),weave,0,ht-.5,0,false);
-        box(a,tops,0,ht-.035,0,span,.07,.022);
-        box(a,tops,0,ht-.975,0,span,.05,.019);
+        box(a,guiyuanBand,0,ht-.035,0,span,.07,.022);
+        box(a,guiyuanBand,0,ht-.975,0,span,.05,.019);
         continue;
       }
       const ht=sport==='volleyball'?2.39:sport==='tennis'?.94:1.53;
@@ -277,6 +280,7 @@ function courts(scene,world,sm){
 export function registerSports(world){
   // The minimap, surface paint and hardware all use the same placements.
   world.pitches=world.atlas.pitches.map(normalizePitch);
+  registerGuiyuan(world);
   for(const [x,z,yaw,y,L,R,lanes] of Object.values(world.fields)){
     const outside=R+1.22*lanes;
     world.place({x,z,yaw,y},[],(u,v)=>hypot(u,max(0,abs(v)-L))<outside+.53?.052:null,110);
@@ -327,9 +331,117 @@ function bleachers(scene,world){
       if(last)face(vert,C,B,q(bx,bz,i,base-.3),q(bx,bz,i+1,base-.3))
     }
   }
+  // The same tier profile drives both the near and distant scene. Reuse
+  // the two stadium batches instead of adding one draw per tread or aisle.
+  const datum=world.fields.osmanthus?.[3];
+  if(datum!=null)for(const [j,{v0,v1,y0,y1,count,run}] of guiyuanFlights.entries()){
+    function point(u,v,y){const [x,z]=uvToWorld(guiyuanAxis,u,v);return [x,y,z]}
+    for(let i=0;i<count;i++){
+      const u=guiyuanFront+i*run,end=i+1===count?guiyuanLanding:u+run;
+      const p=(v,y,k,x=u)=>point(x,v,datum+(y-datum)*k/count);
+      const a=p(v0,y0,i+1),b=p(v1,y1,i+1),c=p(v1,y1,i+1,end),d=p(v0,y0,i+1,end);
+      face(top,a,b,c,d);
+      face(vert,a,p(v0,y0,i),p(v1,y1,i),b);
+      if(i+1===count)face(vert,d,c,point(end,v1,datum-.25),point(end,v0,datum-.25));
+      // Between adjacent half-step aisles and seats only the lower half of
+      // each riser is exposed. Close the two outer ends down to the bank.
+      if(guiyuanFlights[j-1]?.v1!==v0)face(vert,a,d,point(end,v0,datum-.25),point(u,v0,datum-.25));
+      if(guiyuanFlights[j+1]?.v0!==v1)face(vert,c,b,point(u,v1,datum-.25),point(end,v1,datum-.25));
+      if(count===16){
+        const mid=u+run/2;
+        if(guiyuanFlights[j-1]?.v1===v0&&guiyuanFlights[j-1].count===32)face(vert,a,p(v0,y0,i+1,mid),p(v0,y0,i+.5,mid),p(v0,y0,i+.5));
+        if(guiyuanFlights[j+1]?.v0===v1&&guiyuanFlights[j+1].count===32)face(vert,b,p(v1,y1,i+.5),p(v1,y1,i+.5,mid),p(v1,y1,i+1,mid));
+      }
+    }
+  }
   for(const [arr,m] of [[vert,side],[top,seat]]){
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(arr,3));g.computeVertexNormals();
     mesh(root,g,m)
+  }
+}
+// The front wall and the two end stairs are separate from the seating.
+// Draw the stone, coping, rails and planting in one vertex-coloured batch.
+function guiyuanRetaining(scene,base,assets,world,small){
+  const w=guiyuanWall,root=orient(group(scene),{...guiyuanAxis,y:0});
+  const stone=0xa9a99c,cap=0xd5cebc,slab=0xc5bdab,rail=0x485953;
+  const positions=[],colors=[],steps=[],color=new T.Color();
+  function face(hex,...a){
+    if(hex!==null)color.setHex(hex);
+    for(const i of [0,1,2,0,2,3]){
+      if(hex===null)steps.push(...a[i]);
+      else{positions.push(...a[i]);colors.push(color.r,color.g,color.b)}
+    }
+  }
+  function plane(hex,u0,u1,v0,v1,y0,y1=y0){
+    face(hex,[u0,y0,v0],[u0,y0,v1],[u1,y1,v1],[u1,y1,v0]);
+  }
+  function side(hex,u,v0,v1,b0,h0,b1=b0,h1=h0){
+    face(hex,[u,b0,v0],[u,b1,v1],[u,h1,v1],[u,h0,v0]);
+  }
+  function end(hex,v,u0,u1,b,h0,h1=h0){
+    face(hex,[u0,b,v],[u0,h0,v],[u1,h1,v],[u1,b,v]);
+  }
+  function beam(hex,u0,u1,v0,v1,y0,y1,thickness){
+    for(const u of [u0,u1])side(hex,u,v0,v1,y0-thickness,y0,y1-thickness,y1);
+    end(hex,v0,u0,u1,y0-thickness,y0);end(hex,v1,u0,u1,y1-thickness,y1);
+    for(const dy of [0,-thickness])face(hex,[u0,y0+dy,v0],[u0,y1+dy,v1],[u1,y1+dy,v1],[u1,y0+dy,v0]);
+  }
+  function parapet(u,v0,v1,y0,y1){
+    const n=Math.ceil(abs(v1-v0)/1.9);
+    for(let i=0;i<=n;i++){
+      const v=v0+(v1-v0)*i/n,y=y0+(y1-y0)*i/n;
+      beam(rail,u-.032,u+.032,v-.032,v+.032,y+1.04,y+1.04,1.07);
+    }
+    for(const dh of [.40,.72,1.06])beam(rail,u-.031,u+.031,v0,v1,y0+dh,y1+dh,.054);
+  }
+  const {u,edge,foot,end:stop,north,south,walk,apron,bed,turn,lower,upper,rear}=w;
+  guiyuanFacing(root,base,small);
+  beam(cap,u-.065,edge,north,south,walk+.11,walk+.11,.16);
+  beam(0x414e37,u-.086,u+.04,foot,stop,base+.27,base+.27,.40);
+  parapet((u+edge)/2,north,south,walk+.11,walk+.11);
+  plane(slab,edge,bed,north,turn,walk);plane(slab,edge,lower,turn,south,walk);
+  for(let v=north+1.5;v<south;v+=1.5)plane(stone,edge,v<turn?bed:lower,v-.008,v+.008,walk+.005);
+  plane(slab,upper,rear,north,south,apron);
+  side(stone,rear,north,south,base,apron);
+  for(const v of [north,south]){
+    end(stone,v,upper,rear,base,apron);
+    end(stone,v,guiyuanFront,v===north?bed:lower,base,walk);
+  }
+  for(const {along,start,end:finish,lo,hi,count} of guiyuanStairs){
+    const bottom=along?base:walk,top=along?walk:apron,dy=(top-bottom)/count,run=(finish-start)/count;
+    for(let i=0;i<count;i++){
+      const a=start+run*i,b=a+run,y=bottom+dy*(i+1);
+      if(along){
+        plane(null,lo,hi,a,b,y);end(stone,a,lo,hi,y-dy,y);
+        side(stone,hi,a,b,base-.15,y);
+      }else{
+        plane(null,a,b,lo,hi,y);side(stone,a,lo,hi,y-dy,y);
+        end(stone,hi,a,b,base-.12,y);
+        end(stone,lo+.003,a,b,walk-.03,y);
+      }
+    }
+    if(!along)continue;
+    side(stone,u,start,finish,base-.15,bottom+.18,base-.15,top+.08);
+    side(stone,edge,start,finish,base-.15,bottom+.18,base-.15,top+.08);
+    end(stone,start,u,edge,base-.15,bottom+.18);
+    beam(cap,u-.065,edge,start,finish,bottom+.20,top+.11,.15);
+    beam(cap,hi-.04,hi+.08,start,finish,bottom+.19,top+.11,.17);
+    parapet((u+edge)/2,start,finish,bottom+.20,top+.11);
+  }
+  // The bank rises steeply through the middle, flattening below the back curb.
+  for(let i=1;i<guiyuanBank.length;i++){
+    const [a,y]=guiyuanBank[i-1],[b,h]=guiyuanBank[i];
+    for(const v of [north,turn])end(stone,v,a,b,base-.12,y,h);
+  }
+  side(stone,bed,north,turn,walk-.05,guiyuanBank[0][1]);
+  beam(cap,bed-.055,bed+.12,north,turn,walk+.21,walk+.21,.13);
+  beam(stone,upper-.24,upper,north,turn,apron+.18,apron+.18,.47);
+  beam(cap,upper-.27,upper+.025,north,turn,apron+.24,apron+.24,.09);
+  guiyuanGreen(root,assets,world,small);
+  for(const [arr,mat] of [[positions,std(0xffffff,{vertexColors:true,side:T.DoubleSide})],[steps,std(0xd8d0bc,{side:T.DoubleSide})]]){
+    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(arr,3));
+    if(arr===positions)geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+    geo.computeVertexNormals();mesh(root,geo,mat);
   }
 }
 export function sports(scene,assets,world,small,turf=null){
@@ -344,5 +456,6 @@ export function sports(scene,assets,world,small,turf=null){
     stripe:std(0xb0dada,{...offset(5)}),yellow:std(0xf2c064,{...offset(5)}),sand:rubber(0xfdf1c5,assets['gravel-color'],3),blue:std(0x447797,{...offset(3)}),goals:goalKit(),pad:std(0x4282a7)};
   for(const [name,f] of Object.entries(world.fields))stadium(scene,name,f,p,world);
   courts(scene,world,small);
-  bleachers(scene,world)
+  bleachers(scene,world);
+  if(world.fields.osmanthus)guiyuanRetaining(scene,world.fields.osmanthus[3],assets,world,small)
 }

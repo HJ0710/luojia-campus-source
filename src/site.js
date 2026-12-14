@@ -8,6 +8,7 @@ import {edging} from './campus/edging.js';
 import {parking} from './campus/parking.js';
 import {bridges} from './campus/crossings.js';
 import {streets} from './streets.js';
+import {avenueFloor} from './campus/avenue-floor.js';
 import {fallingCherry} from './campus/blossoms.js';
 import {runners} from './campus/runners.js';
 import {sports} from './sports.js';
@@ -30,7 +31,7 @@ export async function makeSite(scene,assets,time,geography,sky,progress,{camera,
   const guess=camera.clone(),[x,h,z]=entry.at;
   guess.position.set(x,entry.air?h:entry.aim[1]-4,entry.air?z:h);
   guess.lookAt(...entry.aim);guess.fov=entry.fov;
-  const structures=landmarkList(),opts={grain:stoneGrain(),assets,low:lite};
+  const structures=landmarkList(),opts={grain:stoneGrain(),assets,low:lite,sky};
   const stream=createStream(scene,structures,opts,skyline,pipe,renderer);
   stream.update(guess,true);
   const shaderStore=groundMaterials(assets,sky,time);
@@ -64,7 +65,7 @@ export async function makeSite(scene,assets,time,geography,sky,progress,{camera,
   batch('操场与桥梁',g=>{sports(g,assets,world,lite,fields);bridges(g,world,lite);runners(g,world,time,sky,lite)});
   await progress('生成行道树与珞珈山林',78);
   const types=await trees;
-  batch('山林',g=>{world.trees=plantCampus(g,assets,world,time,sky,lite,types);fallingCherry(g,world,time,lite)});
+  batch('山林',g=>{world.trees=plantCampus(g,assets,world,time,sky,lite,types);fallingCherry(g,world,time,lite);avenueFloor(g,world,lite)});
   batch('星湖沿岸',g=>{xinghuBank(g,world,assets);xinghuGarden(g,world,assets,time,types)});
   batch('樱顶庭院绿化',g=>{yingGarden(g,types,world)});
   await progress('布置沿街设施',85);

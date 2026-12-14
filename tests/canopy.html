@@ -1,4 +1,4 @@
-<!doctype html><meta charset="UTF-8"><style>body{background:#888}</style>
+<!doctype html><meta charset="UTF-8"><link rel="icon" href="data:,"><style>body{background:#888}</style>
 <script type="module">
 import * as T from 'three';
 import {nursery} from '../src/forest.js';
@@ -14,6 +14,9 @@ for(const k of ['bark-color','bark-normal']){
   const t=await loader.loadAsync('/materials/'+k+'.jpg');t.wrapS=t.wrapT=T.RepeatWrapping;
   if(!k.includes('normal'))t.colorSpace=T.SRGBColorSpace;assets[k]=t
 }
+assets.cherry=await loader.loadAsync('/survey/cherry.webp');
+assets.cherry.colorSpace=T.SRGBColorSpace;
+assets.cherry.anisotropy=4;
 const model=nursery(assets,{value:0});
 renderer.autoClear=false;renderer.clear(true,true,true);
 for(let i=0;i<8;i++){

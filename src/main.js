@@ -51,8 +51,8 @@ function loadMaps(small,getRenderer,reliefReady){
   const progressive=!small&&online;
   const surfaces=['granite','grass','asphalt','bark','gravel'].flatMap(k=>[k+'-color',k+'-normal']);
   const upgrades=['ambient',...surfaces];
-  const keys=['trees',...upgrades];
-  const url=(k,dir)=>import.meta.env.BASE_URL+dir+(k==='trees'?'survey/trees.webp':k==='ambient'?'survey/ambient.jpg':'materials/'+k+'.jpg');
+  const keys=['trees','cherry',...upgrades];
+  const url=(k,dir)=>import.meta.env.BASE_URL+dir+(k==='trees'||k==='cherry'?'survey/'+k+'.webp':k==='ambient'?'survey/ambient.jpg':'materials/'+k+'.jpg');
   // Stable texture identities allow shader compilation before the images arrive.
   function create(k){
     const t=new T.Texture();

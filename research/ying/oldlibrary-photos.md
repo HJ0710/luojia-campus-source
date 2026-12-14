@@ -9,7 +9,7 @@
 | [湖北省档案馆《武汉大学早期建筑图纸》](https://www.hbda.gov.cn/info/3540) · [原始正立面图](https://www.hbda.gov.cn/uploads/4/image/public/202101/20210112160436_pdv5oriccp.png) · [原始桁架图](https://www.hbda.gov.cn/uploads/4/image/public/202101/20210112160510_iewl5tauom.png) | 正立面用于核对门廊开间、双联柱、两翼窗格和塔身比例；桁架图用于了解屋面构造。绘制中仍按外部可见轮廓简化，不把构造图解读为现场尺寸。 |
 | [OpenStreetMap 老图书馆轮廓](https://www.openstreetmap.org/way/103753737) | 定位工字形主体与两侧翼部。平面边界按项目坐标转换后使用。 |
 | [Wikimedia Commons 老图实拍页面](https://commons.wikimedia.org/wiki/File:Wuhan_University_Old_Library.jpg) · [1280 像素照片](https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Wuhan_University_Old_Library.jpg/1280px-Wuhan_University_Old_Library.jpg) | 正面可见横向大屋面、两端翼屋顶、塔冠曲面和塔顶叠层通风构件。用于核对屋面层次和塔冠轮廓。 |
-| 项目已有实拍文件 `library-front.jpg`、`library-trip.jpg`、`aerial-front.jpg`、`detail-roof.jpg`、`historic-library.jpg`，存于 `E:\AIGC\luojia-campus\research\ying`；本次工作副本为 `E:\AIGC\luojia-blender-lab\ref-oldlibrary` | 正面照用于核对基座、两翼和中央门廊；门廊近照显示竖匾、梁枋、雀替、玻璃格窗与成组柱列；航拍辨出塔身正面五格、斜面两格及朝广场的两翼山花；旧照辅助辨认侧后立面的窗列。上述原图的网页出处在工作副本中没有记录，因此不对其另行推定来源。 |
+| 项目已有实拍文件 `library-front.jpg`、`library-trip.jpg`、`aerial-front.jpg`、`detail-roof.jpg`、`historic-library.jpg`，存于 `luojia-campus/research/ying`；本次工作副本为 `luojia-blender-lab/ref-oldlibrary` | 正面照用于核对基座、两翼和中央门廊；门廊近照显示竖匾、梁枋、雀替、玻璃格窗与成组柱列；航拍辨出塔身正面五格、斜面两格及朝广场的两翼山花；旧照辅助辨认侧后立面的窗列。上述原图的网页出处在工作副本中没有记录，因此不对其另行推定来源。 |
 | [博雅弘拓武大老图数字资产项目介绍](https://www.sohu.com/a/569984559_121069466) | 文章文字用于项目背景补充。文章中的图片未能从现有研究副本取得，没有据此推断具体构件尺寸。 |
 
 ## 建模取舍

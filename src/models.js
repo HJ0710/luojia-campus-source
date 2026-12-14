@@ -3,6 +3,7 @@ import Builder from './landmark-worker.js?worker&inline';
 import {buildLandmark} from './landmark-builders.js';
 import {loadXinghu,pavilionMesh} from './campus/xinghu-asset.js';
 import {printTexture} from './furnishings.js';
+import {installYingGlass,loadYingViews} from './campus/ying-glass.js';
 import {signRequests} from './sign-requests.js';
 
 const constructors={MeshBasicMaterial:T.MeshBasicMaterial,MeshLambertMaterial:T.MeshLambertMaterial,MeshStandardMaterial:T.MeshStandardMaterial};
@@ -71,6 +72,7 @@ export function modelFactory(opts){
         const asset=await loadXinghu();
         return closed?new T.Group():pavilionMesh(asset,opts.grain);
       }catch(e){console.warn('Using procedural pavilion',e);failures++}
+      const glass=name==='老斋舍与老图书馆'&&opts.sky ? loadYingViews(opts.low) : null;
       let root;
       if(enabled)try{
         const data=await run(name);
@@ -82,6 +84,10 @@ export function modelFactory(opts){
         console.warn('Landmark worker unavailable',name,e);worker?.terminate();worker=null;enabled=false;failures++;
       }
       root??=buildLandmark(name,opts);
+      if(glass){
+        const atlas=await glass;
+        if(atlas)installYingGlass(root,atlas,opts.sky.hour);
+      }
       if(name==='国立武汉大学牌楼')signs.attach(root);
       return root;
     },

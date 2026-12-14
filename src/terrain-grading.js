@@ -1,7 +1,7 @@
 // A narrow triangle can amplify a small height difference across a crease.
 // Project only movable bank corners towards the limiting plane gradient.
 // Court corners and the uncut survey stay fixed throughout the adjustment.
-export function smoothBanks({p,idx},faces,movable,level,limit=.9){
+export function smoothBanks({p,idx},faces,movable,level,limit=.9,passes=12){
   const banks=[];
   for(const j of faces){
     const a=idx[j]*3,b=idx[j+1]*3,d=idx[j+2]*3;
@@ -10,7 +10,7 @@ export function smoothBanks({p,idx},faces,movable,level,limit=.9){
     const ux=p[b]-p[a],uz=p[b+2]-p[a+2],vx=p[d]-p[a],vz=p[d+2]-p[a+2];
     banks.push({a,b,d,ma,mb,md,ux,uz,vx,vz,det:ux*vz-uz*vx});
   }
-  for(let pass=0;pass<12;pass++){
+  for(let pass=0;pass<passes;pass++){
     let adjusted=false;
     for(const {a,b,d,ma,mb,md,ux,uz,vx,vz,det} of banks){
       const dy=p[b+1]-p[a+1],ey=p[d+1]-p[a+1];

@@ -259,6 +259,19 @@ function facade(model,paths,main) {
   check(close(mark?.point.z,-65.91,.15) && close(mark?.uv.x,.5,.05) && close(mark?.uv.y,.5,.05),
     'Vertical plaque hidden or misaligned');
   check(front(.60,9.4)?.uv.y>front(.60,8.6)?.uv.y,'Plaque UVs inverted');
+  // Check the high corners and side borders too. An inner support used to
+  // pass through these points even though all three characters remained clear.
+  for (const dx of [-.44,-.36,.36,.44]) for (const h of [8.29,8.85,9.16,9.33,9.45,9.62]) {
+    // Start below the projecting fascia, then check again from pedestrian
+    // height. A horizontal ray from above the court can hit the outer roof.
+    const target=new T.Vector3(.60+dx,YING_SITE.libraryCourt+h,-65.91);
+    for(const eye of [target.clone().setZ(-65.27),new T.Vector3(.60,17.04,-55)]) {
+      ray.set(eye,target.clone().sub(eye).normalize());
+      ray.far=eye.distanceTo(target)+.01;
+      const hit=ray.intersectObject(model,true)[0];
+      check(hit?.object===mark?.object && close(hit?.point.z,-65.91,.003),`Plaque edge occluded at ${dx},${h}`);
+    }
+  }
   const door=front(.60,3.1);
   check(close(door?.point.z,-70.19,.31),'Entrance door is flush with the front wall');
   for (const x of [-3.93,-2.8,4,5.13]) check(close(front(x,3.9)?.point.z,-66.52,.2),`Missing paired pier ${x}`);
@@ -273,6 +286,12 @@ function facade(model,paths,main) {
   for (const {name,x,levels} of paths) {
     const group=main.getObjectByName(name);
     assert(group,`${name} missing`);
+    for (const side of [-1,1]) {
+      ray.set(new T.Vector3(x+side*7.49,15.85,levels[2]-.37),new T.Vector3(0,1,0));
+      ray.far=4;
+      const underside=ray.intersectObject(group,true).find(h=>h.object.material.color.getHexString()==='49372a');
+      check(underside?.face.normal.y<0,`${name} mirrored roof underside missing on side ${side}`);
+    }
     for (const dx of [-1,0,1]) {
       ray.set(new T.Vector3(x+dx,5.1,levels[2]+1),forward);
       ray.far=levels[2]-levels[3]+1.3;

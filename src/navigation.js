@@ -6,13 +6,14 @@ import {registerSports} from './sports.js';
 import {GATE,LIMITS,uvToWorld} from './geo.js';
 import {plazaBlocks} from './plaza.js';
 import {YING_SITE,yingBlocks,yingHeightAt} from './campus/ying.js';
+import {yingGardenBlocks} from './campus/ying-garden.js';
 import {adminBlocks,adminHeightAt,standRoutes} from './campus/admin.js';
 import * as I from './campus/info.js';
 import * as X from './campus/xinghu.js';
 import * as L from './campus/library.js';
 import * as S from './campus/science.js';
 import * as D from './campus/landmarks.js';
-export const YING={...YING_SITE,y:55.81},ADMIN={x:757.91846,y:53.10,z:-546.13609,yaw:-3.0324561};
+export const YING=YING_SITE,ADMIN={x:757.91846,y:53.10,z:-546.13609,yaw:-3.0324561};
 export const INFO={...I.infoPlacement,y:33.15},STAND={...I.infoGrandstandPlacement,y:32.60},GYM={...I.bambooGymPlacement,y:34.4};
 const {abs,max,sin,cos}=Math;
 const YING_LIBRARY_FRONT=[-18.69,20.91,-80.5,-66.72];
@@ -23,7 +24,7 @@ const YING_ENTRY_BLOCKS=Object.freeze(yingBlocks.flatMap(block=>
        [YING_ENTRY[1],block[1],block[2],block[3]],
        [YING_ENTRY[0],YING_ENTRY[1],block[2],-70.20]]
     : [block]
-));
+).concat(yingGardenBlocks));
 function yingNavigationHeightAt(x,z){
   if(x>=YING_ENTRY[0]&&x<=YING_ENTRY[1]&&z<-66.61&&z>-70.20)return 16.875;
   return yingHeightAt(x,z)
