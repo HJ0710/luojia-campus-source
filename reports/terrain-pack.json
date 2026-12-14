@@ -1,0 +1,23 @@
+{
+  "originalBytes": 4987262,
+  "packedBytes": 2907413,
+  "restoredBytes": 12911392,
+  "sha256": "77d29e252cf6fde0d8966cc61bfd196c67371869c581c3eef2e8a6efc0262a22",
+  "reduction": "41.70%",
+  "decodeMs": {
+    "original": [
+      80.1,
+      73.3,
+      96.7,
+      75,
+      75.9
+    ],
+    "packed": [
+      75.7,
+      65.7,
+      76.9,
+      100.1,
+      66.8
+    ]
+  }
+}

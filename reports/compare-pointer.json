@@ -1,0 +1,93 @@
+{
+  "endpoints": [
+    "http://127.0.0.1:4288/",
+    "http://127.0.0.1:4288/"
+  ],
+  "phone": true,
+  "size": {
+    "width": 393,
+    "height": 852
+  },
+  "pointerControl": true,
+  "mode": "balanced",
+  "method": "3.0 with a fine pointer followed by 3.0 with a coarse pointer. Same portrait viewport, DPR, mobile emulation and visual quality. Reduced motion with hidden UI. One independent page per view. RGB absolute errors in the 0–255 range across all pixels and central half-width, half-height crop. Changed fraction counts pixels where the largest channel delta exceeds 10. Inspect PNG pairs as well as reported numbers.",
+  "rows": [
+    {
+      "key": "gate",
+      "pixelSize": [
+        786,
+        1704
+      ],
+      "mae": 0.0025002289678130985,
+      "centerMae": 0.010000915871252394,
+      "max": 55,
+      "changedFraction": 0.00010004897920175847,
+      "rawSHA256": [
+        "84934763198ed013324e099e323fed291c254b3d70c9c3e6c75633d7dabbdfab",
+        "896ffe7027b640f4d8dfabcd53b7197275a3ff6657a70a65666295cfc939f74d"
+      ],
+      "images": [
+        "shots/compare-pointer/gate-fine.png",
+        "shots/compare-pointer/gate-coarse.png"
+      ]
+    },
+    {
+      "key": "info",
+      "pixelSize": [
+        786,
+        1704
+      ],
+      "mae": 0,
+      "centerMae": 0,
+      "max": 0,
+      "changedFraction": 0,
+      "rawSHA256": [
+        "efbb354679ea6c50b882c8eabac54b85ef4f74499c7ae234f8951b3bcfa3d3d3",
+        "efbb354679ea6c50b882c8eabac54b85ef4f74499c7ae234f8951b3bcfa3d3d3"
+      ],
+      "images": [
+        "shots/compare-pointer/info-fine.png",
+        "shots/compare-pointer/info-coarse.png"
+      ]
+    },
+    {
+      "key": "stadium",
+      "pixelSize": [
+        786,
+        1704
+      ],
+      "mae": 2.488780577158171e-7,
+      "centerMae": 0,
+      "max": 1,
+      "changedFraction": 0,
+      "rawSHA256": [
+        "1d849848ede1fdc6460276e8cb7a188a77dce085734e93d81fad5bc1cfe8a7c2",
+        "dbb6677153b1718dad7de11f0df5c475d4411f5a26c0b237a03c3c8df0dd5ce9"
+      ],
+      "images": [
+        "shots/compare-pointer/stadium-fine.png",
+        "shots/compare-pointer/stadium-coarse.png"
+      ]
+    },
+    {
+      "key": "bamboo",
+      "pixelSize": [
+        786,
+        1704
+      ],
+      "mae": 2.488780577158171e-7,
+      "centerMae": 0,
+      "max": 1,
+      "changedFraction": 0,
+      "rawSHA256": [
+        "0570a4817f3f00acb1f5816c0a751311c16c739aa953002a0c040a8b3513cf6d",
+        "9eab5228cc2ce86eae26871eb332a04b1b5b462fae75d200bedaff14b71c70eb"
+      ],
+      "images": [
+        "shots/compare-pointer/bamboo-fine.png",
+        "shots/compare-pointer/bamboo-coarse.png"
+      ]
+    }
+  ],
+  "chrome": "159.0.8154.58"
+}

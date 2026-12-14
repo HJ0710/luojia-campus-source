@@ -1,0 +1,49 @@
+{
+  "browser": "159.0.8154.58",
+  "source": "file",
+  "rows": [
+    {
+      "device": "desktop",
+      "viewport": [
+        1440,
+        855
+      ],
+      "passed": true,
+      "readyObservedMs": 3980,
+      "backing": [
+        1440,
+        855
+      ],
+      "scripts": 1,
+      "mode": "balanced",
+      "heapMiB": 273,
+      "surveyBytes": 5973597,
+      "photoBytes": 2391365,
+      "httpRequests": 0,
+      "liteRequests": 0
+    },
+    {
+      "device": "touch",
+      "viewport": [
+        393,
+        852
+      ],
+      "passed": true,
+      "readyObservedMs": 3207,
+      "backing": [
+        707,
+        1533
+      ],
+      "scripts": 1,
+      "mode": "balanced",
+      "heapMiB": 273,
+      "landscape": [
+        1533,
+        707
+      ],
+      "httpRequests": 0,
+      "liteRequests": 0
+    }
+  ],
+  "errors": []
+}

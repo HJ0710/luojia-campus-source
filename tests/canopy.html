@@ -1,0 +1,30 @@
+<!doctype html><meta charset="UTF-8"><style>body{background:#888}</style>
+<script type="module">
+import * as T from 'three';
+import {nursery} from '../src/forest.js';
+const n=384,renderer=new T.WebGLRenderer({alpha:true,preserveDrawingBuffer:true,antialias:true});
+renderer.setSize(n*8,n*3);renderer.setClearColor(0,0);
+document.body.append(renderer.domElement);
+const scene=new T.Scene(),eye=new T.OrthographicCamera(-6.6,6.6,6.6,-6.6,.1,70);
+const main=new T.DirectionalLight(0xfff4df,3.16);main.position.set(-.7,1,.67).multiplyScalar(22);
+const sky=new T.HemisphereLight(0xdcebff,0xe8dac6,1.78);
+scene.add(main,sky);
+const loader=new T.TextureLoader(),assets={};
+for(const k of ['bark-color','bark-normal']){
+  const t=await loader.loadAsync('/materials/'+k+'.jpg');t.wrapS=t.wrapT=T.RepeatWrapping;
+  if(!k.includes('normal'))t.colorSpace=T.SRGBColorSpace;assets[k]=t
+}
+const model=nursery(assets,{value:0});
+renderer.autoClear=false;renderer.clear(true,true,true);
+for(let i=0;i<8;i++){
+  const parts=model(i).map(q=>new T.Mesh(q.geometry,q.material));
+  for(const p of parts)scene.add(p);
+  for(let j=0;j<3;j++){
+    const tilt=[.025,.56,1.34][j];eye.position.set(0,5.65+Math.sin(tilt)*23,Math.cos(tilt)*23);
+    eye.lookAt(0,5.65,0);eye.updateMatrixWorld(true);
+    renderer.setViewport(i*n,(2-j)*n,n,n);renderer.render(scene,eye);
+  }
+  for(const p of parts)scene.remove(p)
+}
+window.atlas=renderer.domElement.toDataURL('image/webp',.93);
+</script>

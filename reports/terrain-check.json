@@ -1,0 +1,55 @@
+{
+  "ms": 621.3826999999999,
+  "nearFaces": 859930,
+  "farFaces": 215450,
+  "seams": 7665,
+  "nearBytes": 15698484,
+  "farBytes": 3396558,
+  "final": {
+    "backend": "node",
+    "decimated": true,
+    "tiles": 42,
+    "active": [
+      15,
+      16,
+      17,
+      23,
+      21,
+      22
+    ],
+    "pending": 0,
+    "created": 136,
+    "evicted": 130,
+    "steps": 62,
+    "activeBytes": 4029870,
+    "peakBytes": 6851028,
+    "overviewBytes": 3396558,
+    "triangles": 396304
+  },
+  "probes": [
+    {
+      "view": "stadium",
+      "tiles": 9,
+      "nearBytes": 6222060,
+      "faces": 489584
+    },
+    {
+      "view": "admin",
+      "tiles": 8,
+      "nearBytes": 5744334,
+      "faces": 470502
+    },
+    {
+      "view": "gate",
+      "tiles": 6,
+      "nearBytes": 4308972,
+      "faces": 400466
+    },
+    {
+      "view": "info",
+      "tiles": 8,
+      "nearBytes": 5299926,
+      "faces": 440502
+    }
+  ]
+}

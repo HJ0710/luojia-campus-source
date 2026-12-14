@@ -1,0 +1,3000 @@
+{
+  "device": "touch",
+  "minutes": 0,
+  "rounds": 3,
+  "viewport": [
+    393,
+    852
+  ],
+  "url": "http://127.0.0.1:5288/?review=1&view=stadium",
+  "chrome": "159.0.8154.58",
+  "start": "2026-12-13T10:01:27.641Z",
+  "method": "Vite development build. Chrome touch emulation on the host GPU when --phone is set. Frame intervals use rAF timestamps following WebGL clears, including transitions. Heap and Three.js geometry/texture counts are periodic samples. Delete counts are distinct GL handles passed to deleteBuffer/deleteTexture on the main scene context, not measured driver memory.",
+  "samples": [
+    {
+      "key": "start",
+      "sec": 1.12,
+      "settleMs": 885,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆",
+          "行政楼与九一二南看台",
+          "老理学院",
+          "人文馆"
+        ],
+        "created": 4,
+        "evicted": 0,
+        "discarded": 0,
+        "errors": 0,
+        "highWater": 4,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老理学院",
+          "行政楼与九一二南看台",
+          "人文馆",
+          "老斋舍与老图书馆"
+        ],
+        "resources": 353,
+        "bytes": 46108515,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "pending": 0,
+          "created": 9,
+          "evicted": 0,
+          "steps": 1,
+          "activeBytes": 6222060,
+          "peakBytes": 6222060,
+          "overviewBytes": 3396558,
+          "triangles": 489584
+        }
+      },
+      "memory": {
+        "geometries": 340,
+        "textures": 43,
+        "programs": 42
+      },
+      "gl": {
+        "buffers": 1444,
+        "textures": 47,
+        "deletedBuffers": 0,
+        "deletedTextures": 0,
+        "liveBuffers": 1444,
+        "liveTextures": 47,
+        "losses": 0
+      },
+      "heapMiB": 234,
+      "position": [
+        680,
+        119,
+        -787
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "1-admin",
+      "sec": 1.27,
+      "settleMs": 145,
+      "stream": {
+        "active": [
+          "行政楼与九一二南看台",
+          "人文馆"
+        ],
+        "created": 4,
+        "evicted": 2,
+        "discarded": 0,
+        "errors": 0,
+        "highWater": 4,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "行政楼与九一二南看台",
+          "人文馆"
+        ],
+        "resources": 144,
+        "bytes": 22186403,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "pending": 0,
+          "created": 9,
+          "evicted": 1,
+          "steps": 1,
+          "activeBytes": 5744334,
+          "peakBytes": 6222060,
+          "overviewBytes": 3396558,
+          "triangles": 470502
+        }
+      },
+      "memory": {
+        "geometries": 258,
+        "textures": 37,
+        "programs": 41
+      },
+      "gl": {
+        "buffers": 1560,
+        "textures": 47,
+        "deletedBuffers": 478,
+        "deletedTextures": 6,
+        "liveBuffers": 1082,
+        "liveTextures": 41,
+        "losses": 0
+      },
+      "heapMiB": 236,
+      "position": [
+        752.78,
+        44.737,
+        -590.24
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "1-sakura",
+      "sec": 1.69,
+      "settleMs": 415,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆"
+        ],
+        "created": 5,
+        "evicted": 4,
+        "discarded": 0,
+        "errors": 0,
+        "highWater": 4,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老斋舍与老图书馆"
+        ],
+        "resources": 174,
+        "bytes": 17127296,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            14,
+            15,
+            20,
+            21
+          ],
+          "pending": 0,
+          "created": 10,
+          "evicted": 4,
+          "steps": 2,
+          "activeBytes": 4954518,
+          "peakBytes": 6222060,
+          "overviewBytes": 3396558,
+          "triangles": 435420
+        }
+      },
+      "memory": {
+        "geometries": 296,
+        "textures": 37,
+        "programs": 41
+      },
+      "gl": {
+        "buffers": 2211,
+        "textures": 53,
+        "deletedBuffers": 757,
+        "deletedTextures": 12,
+        "liveBuffers": 1454,
+        "liveTextures": 41,
+        "losses": 0
+      },
+      "heapMiB": 235,
+      "position": [
+        518.6,
+        55.185,
+        -732.9
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "1-old",
+      "sec": 1.79,
+      "settleMs": 96,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆"
+        ],
+        "created": 5,
+        "evicted": 4,
+        "discarded": 0,
+        "errors": 0,
+        "highWater": 4,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老斋舍与老图书馆"
+        ],
+        "resources": 174,
+        "bytes": 17127296,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            14,
+            15,
+            20,
+            21
+          ],
+          "pending": 0,
+          "created": 10,
+          "evicted": 4,
+          "steps": 2,
+          "activeBytes": 4954518,
+          "peakBytes": 6222060,
+          "overviewBytes": 3396558,
+          "triangles": 435420
+        }
+      },
+      "memory": {
+        "geometries": 324,
+        "textures": 37,
+        "programs": 41
+      },
+      "gl": {
+        "buffers": 2346,
+        "textures": 53,
+        "deletedBuffers": 757,
+        "deletedTextures": 12,
+        "liveBuffers": 1589,
+        "liveTextures": 41,
+        "losses": 0
+      },
+      "heapMiB": 236,
+      "position": [
+        505.74,
+        70.86,
+        -789.34
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "steps",
+      "sec": 2.63,
+      "settleMs": 234,
+      "stream": {
+        "active": [
+          "行政楼与九一二南看台"
+        ],
+        "created": 6,
+        "evicted": 5,
+        "discarded": 2,
+        "errors": 0,
+        "highWater": 4,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "行政楼与九一二南看台"
+        ],
+        "resources": 118,
+        "bytes": 17359907,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            9,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "pending": 0,
+          "created": 13,
+          "evicted": 6,
+          "steps": 5,
+          "activeBytes": 5454492,
+          "peakBytes": 6222060,
+          "overviewBytes": 3396558,
+          "triangles": 458698
+        }
+      },
+      "memory": {
+        "geometries": 374,
+        "textures": 42,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 3041,
+        "textures": 63,
+        "deletedBuffers": 1428,
+        "deletedTextures": 17,
+        "liveBuffers": 1613,
+        "liveTextures": 46,
+        "losses": 0
+      },
+      "heapMiB": 272,
+      "position": [
+        750.71,
+        54.784988732994904,
+        -546.81
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "flight",
+      "sec": 2.73,
+      "settleMs": 95,
+      "stream": {
+        "active": [
+          "行政楼与九一二南看台"
+        ],
+        "created": 6,
+        "evicted": 5,
+        "discarded": 2,
+        "errors": 0,
+        "highWater": 4,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "行政楼与九一二南看台"
+        ],
+        "resources": 118,
+        "bytes": 17359907,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            23,
+            21,
+            22,
+            27,
+            28
+          ],
+          "pending": 0,
+          "created": 18,
+          "evicted": 6,
+          "steps": 8,
+          "activeBytes": 7824354,
+          "peakBytes": 7824354,
+          "overviewBytes": 3396558,
+          "triangles": 556030
+        }
+      },
+      "memory": {
+        "geometries": 379,
+        "textures": 42,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 3057,
+        "textures": 63,
+        "deletedBuffers": 1428,
+        "deletedTextures": 17,
+        "liveBuffers": 1629,
+        "liveTextures": 46,
+        "losses": 0
+      },
+      "heapMiB": 276,
+      "position": [
+        724.4028131750786,
+        365.0818737917199,
+        -571.3850263755438
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "turn",
+      "sec": 4.45,
+      "settleMs": 197,
+      "stream": {
+        "active": [
+          "图书馆总馆",
+          "万林艺术博物馆",
+          "行政楼与九一二南看台"
+        ],
+        "created": 10,
+        "evicted": 7,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 4,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "行政楼与九一二南看台",
+          "万林艺术博物馆",
+          "图书馆总馆"
+        ],
+        "resources": 188,
+        "bytes": 26507035,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22,
+            26,
+            27,
+            28
+          ],
+          "pending": 0,
+          "created": 27,
+          "evicted": 15,
+          "steps": 16,
+          "activeBytes": 8065044,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 566548
+        }
+      },
+      "memory": {
+        "geometries": 407,
+        "textures": 48,
+        "programs": 44
+      },
+      "gl": {
+        "buffers": 3455,
+        "textures": 76,
+        "deletedBuffers": 1737,
+        "deletedTextures": 24,
+        "liveBuffers": 1718,
+        "liveTextures": 52,
+        "losses": 0
+      },
+      "heapMiB": 324,
+      "position": [
+        724.4028131750786,
+        365.12410983696117,
+        -571.3850263755438
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "1-info",
+      "sec": 5.02,
+      "settleMs": 561,
+      "stream": {
+        "active": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 14,
+        "evicted": 10,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 4,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "resources": 136,
+        "bytes": 14305069,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            20,
+            32,
+            33,
+            21,
+            25,
+            26,
+            27,
+            31
+          ],
+          "pending": 0,
+          "created": 31,
+          "evicted": 23,
+          "steps": 19,
+          "activeBytes": 5299926,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 440502
+        }
+      },
+      "memory": {
+        "geometries": 394,
+        "textures": 44,
+        "programs": 42
+      },
+      "gl": {
+        "buffers": 3797,
+        "textures": 84,
+        "deletedBuffers": 2070,
+        "deletedTextures": 36,
+        "liveBuffers": 1727,
+        "liveTextures": 48,
+        "losses": 0
+      },
+      "heapMiB": 347,
+      "position": [
+        252,
+        34.337,
+        464.1
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "1-bamboo",
+      "sec": 5.35,
+      "settleMs": 254,
+      "stream": {
+        "active": [
+          "信息学部主教",
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 15,
+        "evicted": 10,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 5,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "信息学部主教",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室",
+          "信息科学分馆"
+        ],
+        "resources": 162,
+        "bytes": 17565093,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "pending": 0,
+          "created": 33,
+          "evicted": 25,
+          "steps": 20,
+          "activeBytes": 4091736,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 384814
+        }
+      },
+      "memory": {
+        "geometries": 466,
+        "textures": 45,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 4096,
+        "textures": 85,
+        "deletedBuffers": 2076,
+        "deletedTextures": 36,
+        "liveBuffers": 2020,
+        "liveTextures": 49,
+        "losses": 0
+      },
+      "heapMiB": 356,
+      "position": [
+        290,
+        102,
+        670
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "lapinfo",
+      "sec": 6.4,
+      "settleMs": 147,
+      "stream": {
+        "active": [
+          "信息学部主教",
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 17,
+        "evicted": 12,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "竹园田径场主席台",
+          "信息科学分馆",
+          "竹园体育馆",
+          "信息学部主教",
+          "测绘遥感信息工程实验室"
+        ],
+        "resources": 162,
+        "bytes": 17565093,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "pending": 0,
+          "created": 35,
+          "evicted": 27,
+          "steps": 22,
+          "activeBytes": 4091736,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 384814
+        }
+      },
+      "memory": {
+        "geometries": 523,
+        "textures": 45,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 4384,
+        "textures": 90,
+        "deletedBuffers": 2139,
+        "deletedTextures": 41,
+        "liveBuffers": 2245,
+        "liveTextures": 49,
+        "losses": 0
+      },
+      "heapMiB": 354,
+      "position": [
+        296.53092605047215,
+        34.33682909217258,
+        593.741862047917
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "1-liesmars",
+      "sec": 6.58,
+      "settleMs": 179,
+      "stream": {
+        "active": [
+          "星湖 · 博望亭",
+          "信息学部主教",
+          "竹园田径场主席台",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 18,
+        "evicted": 14,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "测绘遥感信息工程实验室",
+          "星湖 · 博望亭",
+          "信息学部主教",
+          "竹园田径场主席台"
+        ],
+        "resources": 102,
+        "bytes": 10336868,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "pending": 0,
+          "created": 35,
+          "evicted": 27,
+          "steps": 22,
+          "activeBytes": 4091736,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 384814
+        }
+      },
+      "memory": {
+        "geometries": 500,
+        "textures": 41,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 4434,
+        "textures": 90,
+        "deletedBuffers": 2247,
+        "deletedTextures": 45,
+        "liveBuffers": 2187,
+        "liveTextures": 45,
+        "losses": 0
+      },
+      "heapMiB": 358,
+      "position": [
+        202.1,
+        35.18458885882111,
+        629.7
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "1-xinghu",
+      "sec": 6.75,
+      "settleMs": 161,
+      "stream": {
+        "active": [
+          "星湖综合实验大楼"
+        ],
+        "created": 19,
+        "evicted": 18,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "星湖综合实验大楼"
+        ],
+        "resources": 28,
+        "bytes": 4196886,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            32,
+            24,
+            25,
+            26,
+            30,
+            31,
+            37,
+            38
+          ],
+          "pending": 0,
+          "created": 38,
+          "evicted": 30,
+          "steps": 24,
+          "activeBytes": 3112110,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 340154
+        }
+      },
+      "memory": {
+        "geometries": 469,
+        "textures": 38,
+        "programs": 42
+      },
+      "gl": {
+        "buffers": 4513,
+        "textures": 92,
+        "deletedBuffers": 2403,
+        "deletedTextures": 50,
+        "liveBuffers": 2110,
+        "liveTextures": 42,
+        "losses": 0
+      },
+      "heapMiB": 363,
+      "position": [
+        -194,
+        69,
+        656
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "1-gate",
+      "sec": 7.55,
+      "settleMs": 797,
+      "stream": {
+        "active": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院"
+        ],
+        "created": 21,
+        "evicted": 19,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院"
+        ],
+        "resources": 178,
+        "bytes": 30208112,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            20,
+            19,
+            24,
+            25,
+            26
+          ],
+          "pending": 0,
+          "created": 40,
+          "evicted": 35,
+          "steps": 25,
+          "activeBytes": 2549652,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 318784
+        }
+      },
+      "memory": {
+        "geometries": 513,
+        "textures": 45,
+        "programs": 50
+      },
+      "gl": {
+        "buffers": 4769,
+        "textures": 101,
+        "deletedBuffers": 2454,
+        "deletedTextures": 52,
+        "liveBuffers": 2315,
+        "liveTextures": 49,
+        "losses": 0
+      },
+      "heapMiB": 369,
+      "position": [
+        -50.879999999999995,
+        27.212999999999997,
+        -59.760000000000005
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "1-info",
+      "sec": 7.97,
+      "settleMs": 303,
+      "stream": {
+        "active": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 25,
+        "evicted": 21,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "resources": 136,
+        "bytes": 14305069,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            20,
+            32,
+            33,
+            19,
+            21,
+            25,
+            26,
+            27,
+            31
+          ],
+          "pending": 0,
+          "created": 60,
+          "evicted": 51,
+          "steps": 38,
+          "activeBytes": 5791758,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 460304
+        }
+      },
+      "memory": {
+        "geometries": 485,
+        "textures": 44,
+        "programs": 42
+      },
+      "gl": {
+        "buffers": 4928,
+        "textures": 109,
+        "deletedBuffers": 2750,
+        "deletedTextures": 61,
+        "liveBuffers": 2178,
+        "liveTextures": 48,
+        "losses": 0
+      },
+      "heapMiB": 404,
+      "position": [
+        252,
+        34.337,
+        464.1
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "1-stadium",
+      "sec": 9.17,
+      "settleMs": 1129,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆",
+          "行政楼与九一二南看台",
+          "老理学院",
+          "人文馆"
+        ],
+        "created": 29,
+        "evicted": 25,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老理学院",
+          "行政楼与九一二南看台",
+          "人文馆",
+          "老斋舍与老图书馆"
+        ],
+        "resources": 353,
+        "bytes": 46108515,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "pending": 0,
+          "created": 67,
+          "evicted": 58,
+          "steps": 43,
+          "activeBytes": 6222060,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 489584
+        }
+      },
+      "memory": {
+        "geometries": 652,
+        "textures": 48,
+        "programs": 45
+      },
+      "gl": {
+        "buffers": 5688,
+        "textures": 121,
+        "deletedBuffers": 2837,
+        "deletedTextures": 69,
+        "liveBuffers": 2851,
+        "liveTextures": 52,
+        "losses": 0
+      },
+      "heapMiB": 240,
+      "position": [
+        680,
+        119,
+        -787
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "2-admin",
+      "sec": 9.57,
+      "settleMs": 304,
+      "stream": {
+        "active": [
+          "行政楼与九一二南看台",
+          "人文馆"
+        ],
+        "created": 29,
+        "evicted": 27,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "行政楼与九一二南看台",
+          "人文馆"
+        ],
+        "resources": 144,
+        "bytes": 22186403,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "pending": 0,
+          "created": 67,
+          "evicted": 59,
+          "steps": 43,
+          "activeBytes": 5744334,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 470502
+        }
+      },
+      "memory": {
+        "geometries": 550,
+        "textures": 42,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 5688,
+        "textures": 121,
+        "deletedBuffers": 3315,
+        "deletedTextures": 75,
+        "liveBuffers": 2373,
+        "liveTextures": 46,
+        "losses": 0
+      },
+      "heapMiB": 240,
+      "position": [
+        752.78,
+        44.737,
+        -590.24
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "2-sakura",
+      "sec": 9.95,
+      "settleMs": 379,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆"
+        ],
+        "created": 30,
+        "evicted": 29,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老斋舍与老图书馆"
+        ],
+        "resources": 174,
+        "bytes": 17127296,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            14,
+            15,
+            20,
+            21
+          ],
+          "pending": 0,
+          "created": 68,
+          "evicted": 62,
+          "steps": 44,
+          "activeBytes": 4954518,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 435420
+        }
+      },
+      "memory": {
+        "geometries": 561,
+        "textures": 41,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 6202,
+        "textures": 126,
+        "deletedBuffers": 3594,
+        "deletedTextures": 81,
+        "liveBuffers": 2608,
+        "liveTextures": 45,
+        "losses": 0
+      },
+      "heapMiB": 239,
+      "position": [
+        518.6,
+        55.185,
+        -732.9
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "2-old",
+      "sec": 10.05,
+      "settleMs": 97,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆"
+        ],
+        "created": 30,
+        "evicted": 29,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老斋舍与老图书馆"
+        ],
+        "resources": 174,
+        "bytes": 17127296,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            14,
+            15,
+            20,
+            21
+          ],
+          "pending": 0,
+          "created": 68,
+          "evicted": 62,
+          "steps": 44,
+          "activeBytes": 4954518,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 435420
+        }
+      },
+      "memory": {
+        "geometries": 585,
+        "textures": 41,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 6322,
+        "textures": 126,
+        "deletedBuffers": 3594,
+        "deletedTextures": 81,
+        "liveBuffers": 2728,
+        "liveTextures": 45,
+        "losses": 0
+      },
+      "heapMiB": 240,
+      "position": [
+        505.74,
+        70.86,
+        -789.34
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "flight",
+      "sec": 10.15,
+      "settleMs": 99,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆"
+        ],
+        "created": 30,
+        "evicted": 29,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老斋舍与老图书馆"
+        ],
+        "resources": 174,
+        "bytes": 17127296,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            14,
+            15,
+            16,
+            20,
+            13,
+            21
+          ],
+          "pending": 0,
+          "created": 74,
+          "evicted": 62,
+          "steps": 47,
+          "activeBytes": 6227214,
+          "peakBytes": 8065044,
+          "overviewBytes": 3396558,
+          "triangles": 485056
+        }
+      },
+      "memory": {
+        "geometries": 590,
+        "textures": 41,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 6348,
+        "textures": 126,
+        "deletedBuffers": 3594,
+        "deletedTextures": 81,
+        "liveBuffers": 2754,
+        "liveTextures": 45,
+        "losses": 0
+      },
+      "heapMiB": 242,
+      "position": [
+        513.5448796597643,
+        376.138356288075,
+        -754.1962401912289
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "turn",
+      "sec": 11.85,
+      "settleMs": 184,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆",
+          "宋卿体育馆",
+          "万林艺术博物馆"
+        ],
+        "created": 35,
+        "evicted": 32,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老斋舍与老图书馆",
+          "宋卿体育馆",
+          "万林艺术博物馆"
+        ],
+        "resources": 226,
+        "bytes": 22292836,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            14,
+            15,
+            16,
+            20,
+            13,
+            19,
+            21,
+            22,
+            26,
+            27
+          ],
+          "pending": 0,
+          "created": 81,
+          "evicted": 69,
+          "steps": 53,
+          "activeBytes": 8290998,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 576248
+        }
+      },
+      "memory": {
+        "geometries": 613,
+        "textures": 48,
+        "programs": 44
+      },
+      "gl": {
+        "buffers": 6761,
+        "textures": 140,
+        "deletedBuffers": 3936,
+        "deletedTextures": 88,
+        "liveBuffers": 2825,
+        "liveTextures": 52,
+        "losses": 0
+      },
+      "heapMiB": 293,
+      "position": [
+        513.5448796597643,
+        376.18059205678713,
+        -754.1962401912289
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "2-info",
+      "sec": 12.17,
+      "settleMs": 311,
+      "stream": {
+        "active": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 39,
+        "evicted": 35,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "resources": 136,
+        "bytes": 14305069,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            20,
+            32,
+            33,
+            19,
+            21,
+            25,
+            26,
+            27,
+            31
+          ],
+          "pending": 0,
+          "created": 85,
+          "evicted": 76,
+          "steps": 57,
+          "activeBytes": 5791758,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 460304
+        }
+      },
+      "memory": {
+        "geometries": 487,
+        "textures": 44,
+        "programs": 42
+      },
+      "gl": {
+        "buffers": 6991,
+        "textures": 148,
+        "deletedBuffers": 4794,
+        "deletedTextures": 100,
+        "liveBuffers": 2197,
+        "liveTextures": 48,
+        "losses": 0
+      },
+      "heapMiB": 178,
+      "position": [
+        252,
+        34.337,
+        464.1
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "2-bamboo",
+      "sec": 12.42,
+      "settleMs": 157,
+      "stream": {
+        "active": [
+          "信息学部主教",
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 40,
+        "evicted": 35,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "竹园田径场主席台",
+          "信息学部主教",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室",
+          "信息科学分馆"
+        ],
+        "resources": 162,
+        "bytes": 17565093,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "pending": 0,
+          "created": 87,
+          "evicted": 79,
+          "steps": 58,
+          "activeBytes": 4091736,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 384814
+        }
+      },
+      "memory": {
+        "geometries": 535,
+        "textures": 45,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 7148,
+        "textures": 149,
+        "deletedBuffers": 4803,
+        "deletedTextures": 100,
+        "liveBuffers": 2345,
+        "liveTextures": 49,
+        "losses": 0
+      },
+      "heapMiB": 185,
+      "position": [
+        290,
+        102,
+        670
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "2-liesmars",
+      "sec": 12.6,
+      "settleMs": 176,
+      "stream": {
+        "active": [
+          "星湖 · 博望亭",
+          "信息学部主教",
+          "竹园田径场主席台",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 41,
+        "evicted": 37,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "测绘遥感信息工程实验室",
+          "星湖 · 博望亭",
+          "信息学部主教",
+          "竹园田径场主席台"
+        ],
+        "resources": 102,
+        "bytes": 10336868,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "pending": 0,
+          "created": 87,
+          "evicted": 79,
+          "steps": 58,
+          "activeBytes": 4091736,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 384814
+        }
+      },
+      "memory": {
+        "geometries": 510,
+        "textures": 41,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 7177,
+        "textures": 149,
+        "deletedBuffers": 4908,
+        "deletedTextures": 104,
+        "liveBuffers": 2269,
+        "liveTextures": 45,
+        "losses": 0
+      },
+      "heapMiB": 188,
+      "position": [
+        202.1,
+        35.18458885882111,
+        629.7
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "2-xinghu",
+      "sec": 12.77,
+      "settleMs": 163,
+      "stream": {
+        "active": [
+          "星湖综合实验大楼"
+        ],
+        "created": 42,
+        "evicted": 41,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "星湖综合实验大楼"
+        ],
+        "resources": 28,
+        "bytes": 4196886,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            32,
+            24,
+            25,
+            26,
+            30,
+            31,
+            37,
+            38
+          ],
+          "pending": 0,
+          "created": 90,
+          "evicted": 82,
+          "steps": 60,
+          "activeBytes": 3112110,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 340154
+        }
+      },
+      "memory": {
+        "geometries": 476,
+        "textures": 38,
+        "programs": 42
+      },
+      "gl": {
+        "buffers": 7222,
+        "textures": 151,
+        "deletedBuffers": 5058,
+        "deletedTextures": 109,
+        "liveBuffers": 2164,
+        "liveTextures": 42,
+        "losses": 0
+      },
+      "heapMiB": 194,
+      "position": [
+        -194,
+        69,
+        656
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "2-gate",
+      "sec": 13.23,
+      "settleMs": 464,
+      "stream": {
+        "active": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院"
+        ],
+        "created": 44,
+        "evicted": 42,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院"
+        ],
+        "resources": 178,
+        "bytes": 30208112,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            20,
+            19,
+            24,
+            25,
+            26
+          ],
+          "pending": 0,
+          "created": 92,
+          "evicted": 87,
+          "steps": 61,
+          "activeBytes": 2549652,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 318784
+        }
+      },
+      "memory": {
+        "geometries": 516,
+        "textures": 45,
+        "programs": 50
+      },
+      "gl": {
+        "buffers": 7443,
+        "textures": 160,
+        "deletedBuffers": 5106,
+        "deletedTextures": 111,
+        "liveBuffers": 2337,
+        "liveTextures": 49,
+        "losses": 0
+      },
+      "heapMiB": 227,
+      "position": [
+        -50.879999999999995,
+        27.212999999999997,
+        -59.760000000000005
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "2-info",
+      "sec": 13.67,
+      "settleMs": 327,
+      "stream": {
+        "active": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 48,
+        "evicted": 44,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "resources": 136,
+        "bytes": 14305069,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            20,
+            32,
+            33,
+            19,
+            21,
+            25,
+            26,
+            27,
+            31
+          ],
+          "pending": 0,
+          "created": 111,
+          "evicted": 102,
+          "steps": 75,
+          "activeBytes": 5791758,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 460304
+        }
+      },
+      "memory": {
+        "geometries": 488,
+        "textures": 44,
+        "programs": 42
+      },
+      "gl": {
+        "buffers": 7602,
+        "textures": 168,
+        "deletedBuffers": 5402,
+        "deletedTextures": 120,
+        "liveBuffers": 2200,
+        "liveTextures": 48,
+        "losses": 0
+      },
+      "heapMiB": 233,
+      "position": [
+        252,
+        34.337,
+        464.1
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "2-stadium",
+      "sec": 14.73,
+      "settleMs": 973,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆",
+          "行政楼与九一二南看台",
+          "老理学院",
+          "人文馆"
+        ],
+        "created": 52,
+        "evicted": 48,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老理学院",
+          "行政楼与九一二南看台",
+          "人文馆",
+          "老斋舍与老图书馆"
+        ],
+        "resources": 353,
+        "bytes": 46108515,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "pending": 0,
+          "created": 118,
+          "evicted": 109,
+          "steps": 79,
+          "activeBytes": 6222060,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 489584
+        }
+      },
+      "memory": {
+        "geometries": 655,
+        "textures": 48,
+        "programs": 45
+      },
+      "gl": {
+        "buffers": 8362,
+        "textures": 180,
+        "deletedBuffers": 5489,
+        "deletedTextures": 128,
+        "liveBuffers": 2873,
+        "liveTextures": 52,
+        "losses": 0
+      },
+      "heapMiB": 210,
+      "position": [
+        680,
+        119,
+        -787
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "3-admin",
+      "sec": 15.02,
+      "settleMs": 216,
+      "stream": {
+        "active": [
+          "行政楼与九一二南看台",
+          "人文馆"
+        ],
+        "created": 52,
+        "evicted": 50,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "行政楼与九一二南看台",
+          "人文馆"
+        ],
+        "resources": 144,
+        "bytes": 22186403,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "pending": 0,
+          "created": 118,
+          "evicted": 110,
+          "steps": 79,
+          "activeBytes": 5744334,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 470502
+        }
+      },
+      "memory": {
+        "geometries": 553,
+        "textures": 42,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 8362,
+        "textures": 180,
+        "deletedBuffers": 5967,
+        "deletedTextures": 134,
+        "liveBuffers": 2395,
+        "liveTextures": 46,
+        "losses": 0
+      },
+      "heapMiB": 211,
+      "position": [
+        752.78,
+        44.737,
+        -590.24
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "3-sakura",
+      "sec": 15.33,
+      "settleMs": 313,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆"
+        ],
+        "created": 53,
+        "evicted": 52,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老斋舍与老图书馆"
+        ],
+        "resources": 174,
+        "bytes": 17127296,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            14,
+            15,
+            20,
+            21
+          ],
+          "pending": 0,
+          "created": 119,
+          "evicted": 113,
+          "steps": 80,
+          "activeBytes": 4954518,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 435420
+        }
+      },
+      "memory": {
+        "geometries": 564,
+        "textures": 41,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 8876,
+        "textures": 185,
+        "deletedBuffers": 6246,
+        "deletedTextures": 140,
+        "liveBuffers": 2630,
+        "liveTextures": 45,
+        "losses": 0
+      },
+      "heapMiB": 235,
+      "position": [
+        518.6,
+        55.185,
+        -732.9
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "3-old",
+      "sec": 15.43,
+      "settleMs": 97,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆"
+        ],
+        "created": 53,
+        "evicted": 52,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老斋舍与老图书馆"
+        ],
+        "resources": 174,
+        "bytes": 17127296,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            14,
+            15,
+            20,
+            21
+          ],
+          "pending": 0,
+          "created": 119,
+          "evicted": 113,
+          "steps": 80,
+          "activeBytes": 4954518,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 435420
+        }
+      },
+      "memory": {
+        "geometries": 588,
+        "textures": 41,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 8996,
+        "textures": 185,
+        "deletedBuffers": 6246,
+        "deletedTextures": 140,
+        "liveBuffers": 2750,
+        "liveTextures": 45,
+        "losses": 0
+      },
+      "heapMiB": 236,
+      "position": [
+        505.74,
+        70.86,
+        -789.34
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "flight",
+      "sec": 15.53,
+      "settleMs": 98,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆"
+        ],
+        "created": 53,
+        "evicted": 52,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老斋舍与老图书馆"
+        ],
+        "resources": 174,
+        "bytes": 17127296,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            14,
+            15,
+            16,
+            20,
+            13,
+            21
+          ],
+          "pending": 0,
+          "created": 125,
+          "evicted": 113,
+          "steps": 83,
+          "activeBytes": 6227214,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 485056
+        }
+      },
+      "memory": {
+        "geometries": 590,
+        "textures": 41,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 9002,
+        "textures": 185,
+        "deletedBuffers": 6246,
+        "deletedTextures": 140,
+        "liveBuffers": 2756,
+        "liveTextures": 45,
+        "losses": 0
+      },
+      "heapMiB": 238,
+      "position": [
+        513.5448796597643,
+        376.1384035691226,
+        -754.1962401912289
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "turn",
+      "sec": 17.23,
+      "settleMs": 181,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆",
+          "宋卿体育馆",
+          "万林艺术博物馆"
+        ],
+        "created": 58,
+        "evicted": 55,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老斋舍与老图书馆",
+          "宋卿体育馆",
+          "万林艺术博物馆"
+        ],
+        "resources": 226,
+        "bytes": 22292836,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            14,
+            15,
+            16,
+            20,
+            13,
+            19,
+            21,
+            22,
+            26,
+            27
+          ],
+          "pending": 0,
+          "created": 132,
+          "evicted": 120,
+          "steps": 88,
+          "activeBytes": 8290998,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 576248
+        }
+      },
+      "memory": {
+        "geometries": 613,
+        "textures": 48,
+        "programs": 44
+      },
+      "gl": {
+        "buffers": 9413,
+        "textures": 199,
+        "deletedBuffers": 6588,
+        "deletedTextures": 147,
+        "liveBuffers": 2825,
+        "liveTextures": 52,
+        "losses": 0
+      },
+      "heapMiB": 263,
+      "position": [
+        513.5448796597643,
+        376.18059205852126,
+        -754.1962401912289
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "3-info",
+      "sec": 17.53,
+      "settleMs": 297,
+      "stream": {
+        "active": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 62,
+        "evicted": 58,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "resources": 136,
+        "bytes": 14305069,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            20,
+            32,
+            33,
+            19,
+            21,
+            25,
+            26,
+            27,
+            31
+          ],
+          "pending": 0,
+          "created": 136,
+          "evicted": 127,
+          "steps": 91,
+          "activeBytes": 5791758,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 460304
+        }
+      },
+      "memory": {
+        "geometries": 487,
+        "textures": 44,
+        "programs": 42
+      },
+      "gl": {
+        "buffers": 9643,
+        "textures": 207,
+        "deletedBuffers": 7446,
+        "deletedTextures": 159,
+        "liveBuffers": 2197,
+        "liveTextures": 48,
+        "losses": 0
+      },
+      "heapMiB": 284,
+      "position": [
+        252,
+        34.337,
+        464.1
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "3-bamboo",
+      "sec": 17.73,
+      "settleMs": 134,
+      "stream": {
+        "active": [
+          "信息学部主教",
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 63,
+        "evicted": 58,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "竹园田径场主席台",
+          "信息学部主教",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室",
+          "信息科学分馆"
+        ],
+        "resources": 162,
+        "bytes": 17565093,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "pending": 0,
+          "created": 138,
+          "evicted": 130,
+          "steps": 92,
+          "activeBytes": 4091736,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 384814
+        }
+      },
+      "memory": {
+        "geometries": 535,
+        "textures": 45,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 9800,
+        "textures": 208,
+        "deletedBuffers": 7455,
+        "deletedTextures": 159,
+        "liveBuffers": 2345,
+        "liveTextures": 49,
+        "losses": 0
+      },
+      "heapMiB": 281,
+      "position": [
+        290,
+        102,
+        670
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "3-liesmars",
+      "sec": 17.93,
+      "settleMs": 198,
+      "stream": {
+        "active": [
+          "星湖 · 博望亭",
+          "信息学部主教",
+          "竹园田径场主席台",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 64,
+        "evicted": 60,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "测绘遥感信息工程实验室",
+          "星湖 · 博望亭",
+          "信息学部主教",
+          "竹园田径场主席台"
+        ],
+        "resources": 102,
+        "bytes": 10336868,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "pending": 0,
+          "created": 138,
+          "evicted": 130,
+          "steps": 92,
+          "activeBytes": 4091736,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 384814
+        }
+      },
+      "memory": {
+        "geometries": 510,
+        "textures": 41,
+        "programs": 43
+      },
+      "gl": {
+        "buffers": 9829,
+        "textures": 208,
+        "deletedBuffers": 7560,
+        "deletedTextures": 163,
+        "liveBuffers": 2269,
+        "liveTextures": 45,
+        "losses": 0
+      },
+      "heapMiB": 285,
+      "position": [
+        202.1,
+        35.18458885882111,
+        629.7
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "3-xinghu",
+      "sec": 18.08,
+      "settleMs": 148,
+      "stream": {
+        "active": [
+          "星湖综合实验大楼"
+        ],
+        "created": 65,
+        "evicted": 64,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "星湖综合实验大楼"
+        ],
+        "resources": 28,
+        "bytes": 4196886,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            32,
+            24,
+            25,
+            26,
+            30,
+            31,
+            37,
+            38
+          ],
+          "pending": 0,
+          "created": 141,
+          "evicted": 133,
+          "steps": 94,
+          "activeBytes": 3112110,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 340154
+        }
+      },
+      "memory": {
+        "geometries": 476,
+        "textures": 38,
+        "programs": 42
+      },
+      "gl": {
+        "buffers": 9874,
+        "textures": 210,
+        "deletedBuffers": 7710,
+        "deletedTextures": 168,
+        "liveBuffers": 2164,
+        "liveTextures": 42,
+        "losses": 0
+      },
+      "heapMiB": 290,
+      "position": [
+        -194,
+        69,
+        656
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "3-gate",
+      "sec": 18.55,
+      "settleMs": 463,
+      "stream": {
+        "active": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院"
+        ],
+        "created": 67,
+        "evicted": 65,
+        "discarded": 4,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院"
+        ],
+        "resources": 178,
+        "bytes": 30208112,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            20,
+            19,
+            24,
+            25,
+            26
+          ],
+          "pending": 0,
+          "created": 143,
+          "evicted": 138,
+          "steps": 95,
+          "activeBytes": 2549652,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 318784
+        }
+      },
+      "memory": {
+        "geometries": 516,
+        "textures": 45,
+        "programs": 50
+      },
+      "gl": {
+        "buffers": 10095,
+        "textures": 219,
+        "deletedBuffers": 7758,
+        "deletedTextures": 170,
+        "liveBuffers": 2337,
+        "liveTextures": 49,
+        "losses": 0
+      },
+      "heapMiB": 323,
+      "position": [
+        -50.879999999999995,
+        27.212999999999997,
+        -59.760000000000005
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "3-info",
+      "sec": 18.98,
+      "settleMs": 330,
+      "stream": {
+        "active": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "created": 71,
+        "evicted": 67,
+        "discarded": 5,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "信息科学分馆",
+          "竹园田径场主席台",
+          "竹园体育馆",
+          "测绘遥感信息工程实验室"
+        ],
+        "resources": 136,
+        "bytes": 14305069,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            20,
+            32,
+            33,
+            19,
+            21,
+            25,
+            26,
+            27,
+            31
+          ],
+          "pending": 0,
+          "created": 162,
+          "evicted": 153,
+          "steps": 109,
+          "activeBytes": 5791758,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 460304
+        }
+      },
+      "memory": {
+        "geometries": 488,
+        "textures": 44,
+        "programs": 42
+      },
+      "gl": {
+        "buffers": 10254,
+        "textures": 227,
+        "deletedBuffers": 8054,
+        "deletedTextures": 179,
+        "liveBuffers": 2200,
+        "liveTextures": 48,
+        "losses": 0
+      },
+      "heapMiB": 198,
+      "position": [
+        252,
+        34.337,
+        464.1
+      ],
+      "areas": 38,
+      "structures": 19
+    },
+    {
+      "key": "3-stadium",
+      "sec": 19.95,
+      "settleMs": 900,
+      "stream": {
+        "active": [
+          "老斋舍与老图书馆",
+          "行政楼与九一二南看台",
+          "老理学院",
+          "人文馆"
+        ],
+        "created": 75,
+        "evicted": 71,
+        "discarded": 5,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 7,
+        "pending": 0,
+        "requested": [
+          "老理学院",
+          "行政楼与九一二南看台",
+          "人文馆",
+          "老斋舍与老图书馆"
+        ],
+        "resources": 353,
+        "bytes": 46108515,
+        "worker": true,
+        "fallbacks": 0,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "pending": 0,
+          "created": 169,
+          "evicted": 160,
+          "steps": 113,
+          "activeBytes": 6222060,
+          "peakBytes": 8290998,
+          "overviewBytes": 3396558,
+          "triangles": 489584
+        }
+      },
+      "memory": {
+        "geometries": 655,
+        "textures": 48,
+        "programs": 45
+      },
+      "gl": {
+        "buffers": 11014,
+        "textures": 239,
+        "deletedBuffers": 8141,
+        "deletedTextures": 187,
+        "liveBuffers": 2873,
+        "liveTextures": 52,
+        "losses": 0
+      },
+      "heapMiB": 261,
+      "position": [
+        680,
+        119,
+        -787
+      ],
+      "areas": 38,
+      "structures": 19
+    }
+  ],
+  "errors": [],
+  "routes": [
+    {
+      "id": "steps",
+      "realtime": false,
+      "length": 462.105590151067,
+      "ms": 540,
+      "steps": 28,
+      "err": 0
+    },
+    {
+      "id": "lapinfo",
+      "realtime": false,
+      "length": 399.9901268116375,
+      "ms": 899,
+      "steps": 54,
+      "err": 0
+    }
+  ],
+  "navigation": {
+    "points": 25,
+    "stairs": 45,
+    "distance": 1395.0367863654606
+  },
+  "summary": {
+    "elapsed": 20.03,
+    "rounds": 3,
+    "frameIntervals": 1085,
+    "p50Ms": 16.7,
+    "p95Ms": 16.9,
+    "p99Ms": 50,
+    "stallsOver100Ms": 0,
+    "maxFrameMs": 83.5,
+    "maxActive": 5,
+    "maxHeapSampleMiB": 404,
+    "deletedBuffers": 8141,
+    "deletedTextures": 187,
+    "returned": [
+      {
+        "sec": 9.17,
+        "active": 4,
+        "heapMiB": 240,
+        "liveBuffers": 2851,
+        "liveTextures": 52,
+        "geometries": 652,
+        "textures": 48,
+        "programs": 45
+      },
+      {
+        "sec": 14.73,
+        "active": 4,
+        "heapMiB": 210,
+        "liveBuffers": 2873,
+        "liveTextures": 52,
+        "geometries": 655,
+        "textures": 48,
+        "programs": 45
+      },
+      {
+        "sec": 19.95,
+        "active": 4,
+        "heapMiB": 261,
+        "liveBuffers": 2873,
+        "liveTextures": 52,
+        "geometries": 655,
+        "textures": 48,
+        "programs": 45
+      }
+    ]
+  },
+  "passed": true
+}

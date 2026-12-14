@@ -1,0 +1,7 @@
+# Local terrain processing, Python 3.12 x64
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+shapely==2.2.0
+pyproj==3.8.0
+triangle==20250106

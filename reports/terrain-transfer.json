@@ -1,0 +1,2249 @@
+{
+  "scope": "Compressed terrain bodies only. Other assets are unchanged and excluded. No browser timing or network traces were collected by this script.",
+  "tileExtents": {
+    "centroidsWithinNominalCell": true,
+    "crossingFaces": 8895,
+    "maxOverhangMetres": 220.550048828125,
+    "definition": "Count a face if any of its three vertices lies outside the assigned 480 m square. Maximum overhang is the largest excess along either horizontal axis."
+  },
+  "source": {
+    "reliefBytes": 2907413,
+    "overviewMapBytes": 308947,
+    "baselineBytes": 3216360,
+    "sha256": [
+      "489c7883867f93e6b7bb3a67e44ce87e257137ca7cf22c18d29e6d1f97b775f2",
+      "b66e39ef0fbda4bd14afc67d3538a283f4c78f75e95774783ae1adee7fd1a4da"
+    ],
+    "gridVertices": 431456,
+    "gridFaces": 859930,
+    "cellMetres": 480,
+    "classes": 12
+  },
+  "encoding": "gzip level 9. Independent records include tile ID, counts, material draw ranges, quantized source coordinates and ordered triangles. Far records add the original Int16 normals. Near records recompute local normals and patch changed seam vertices with Float32 triples. Normal cost is the byte difference after adding those fields and recompressing.",
+  "verification": {
+    "tiles": 42,
+    "nearAndFarBuffersVerified": 84,
+    "farContainerRecordsVerified": 42,
+    "exact": [
+      "first-use vertex order",
+      "Float32 vertex bytes",
+      "index type and bytes",
+      "material ranges",
+      "Float32 near and Int16 far normal bytes"
+    ],
+    "uniqueSharedVertices": 7598,
+    "unusedVertices": 0,
+    "duplicateLocalVertices": 7665,
+    "allPatchesOnSharedVertices": true,
+    "allSharedVerticesFixedByOverview": true
+  },
+  "near": {
+    "vertices": 439121,
+    "faces": 859930,
+    "drawBytes": 15698484,
+    "geometryBytes": 2879106,
+    "normalDeltaBytes": 192577,
+    "bytes": 3071683,
+    "patches": 14789
+  },
+  "far": {
+    "vertices": 116881,
+    "faces": 215450,
+    "drawBytes": 3396558,
+    "geometryBytes": 965591,
+    "normalDeltaBytes": 504108,
+    "bytes": 1469699
+  },
+  "manifestBytes": 3080,
+  "farPackBytes": 1470295,
+  "farPackGeometryBytes": 970241,
+  "farPackNormalDeltaBytes": 500054,
+  "allTilesOnce": {
+    "bytes": 4545058,
+    "savedBytes": -1328698,
+    "savedPct": -41.31,
+    "payloadOnlyMsSavedAt20Mbps": -531.48
+  },
+  "nearOnlyAllTiles": {
+    "bytes": 3074763,
+    "savedBytes": 141597,
+    "savedPct": 4.4,
+    "payloadOnlyMsSavedAt20Mbps": 56.64
+  },
+  "method": [
+    "Cold records use a fresh production terrainStream per view, with no prefetch route or history. The existing browser samples record active sets with hysteresis.",
+    "oneFarPack retains a permanent fallback for all tiles, plus one manifest and one request per active near tile. separateFarSkipNear issues one request per tile plus the manifest, then needs the missing fallback before each eviction.",
+    "Histories are sampled snapshots only. The union assumes permanent compressed tile caching. Unobserved transitions can increase traffic.",
+    "Transmission deltas assume 20 decimal Mbps with zero overhead. HTTP, decode, JS, other data, GPU and real navigation costs are excluded."
+  ],
+  "prerequisites": [
+    "Precompute tree bases and world geometry ground queries or localize those producers.",
+    "Retain exact walking, slope, stair, bridge and route checks independently of the drawable overview.",
+    "Index actual triangle bounds and original draw priority across seams. Pin foot and next route tiles until exact neighbors are ready.",
+    "Retaining the current full TIN as a startup navigation dependency removes the projected savings."
+  ],
+  "cold": [
+    {
+      "key": "stadium",
+      "name": "九一二操场",
+      "pose": [
+        680,
+        119,
+        -787
+      ],
+      "poseSource": "recorded desktop position",
+      "ids": [
+        8,
+        9,
+        10,
+        14,
+        15,
+        16,
+        20,
+        21,
+        22
+      ],
+      "nearBytes": 1149018,
+      "oneFarPack": {
+        "bytes": 2622393,
+        "savedBytes": 593967,
+        "savedPct": 18.47,
+        "payloadOnlyMsSavedAt20Mbps": 237.59
+      },
+      "separateFarSkipNear": {
+        "bytes": 2139667,
+        "savedBytes": 1076693,
+        "savedPct": 33.48,
+        "payloadOnlyMsSavedAt20Mbps": 430.68
+      }
+    },
+    {
+      "key": "admin",
+      "name": "行政楼",
+      "pose": [
+        752.78,
+        44.737,
+        -590.24
+      ],
+      "poseSource": "recorded desktop position",
+      "ids": [
+        14,
+        15,
+        16,
+        20,
+        21,
+        22
+      ],
+      "nearBytes": 897548,
+      "oneFarPack": {
+        "bytes": 2370923,
+        "savedBytes": 845437,
+        "savedPct": 26.29,
+        "payloadOnlyMsSavedAt20Mbps": 338.17
+      },
+      "separateFarSkipNear": {
+        "bytes": 2016829,
+        "savedBytes": 1199531,
+        "savedPct": 37.29,
+        "payloadOnlyMsSavedAt20Mbps": 479.81
+      }
+    },
+    {
+      "key": "gate",
+      "name": "珞珈门",
+      "pose": [
+        -43.08,
+        27.212999999999997,
+        -65.84
+      ],
+      "poseSource": "recorded desktop position",
+      "ids": [
+        20,
+        19,
+        25,
+        26
+      ],
+      "nearBytes": 470205,
+      "oneFarPack": {
+        "bytes": 1943580,
+        "savedBytes": 1272780,
+        "savedPct": 39.57,
+        "payloadOnlyMsSavedAt20Mbps": 509.11
+      },
+      "separateFarSkipNear": {
+        "bytes": 1721941,
+        "savedBytes": 1494419,
+        "savedPct": 46.46,
+        "payloadOnlyMsSavedAt20Mbps": 597.77
+      }
+    },
+    {
+      "key": "sakura",
+      "name": "樱花大道",
+      "pose": [
+        518.6,
+        55.185,
+        -732.9
+      ],
+      "poseSource": "recorded desktop position",
+      "ids": [
+        8,
+        9,
+        14,
+        15,
+        20,
+        21
+      ],
+      "nearBytes": 907842,
+      "oneFarPack": {
+        "bytes": 2381217,
+        "savedBytes": 835143,
+        "savedPct": 25.97,
+        "payloadOnlyMsSavedAt20Mbps": 334.06
+      },
+      "separateFarSkipNear": {
+        "bytes": 2009292,
+        "savedBytes": 1207068,
+        "savedPct": 37.53,
+        "payloadOnlyMsSavedAt20Mbps": 482.83
+      }
+    },
+    {
+      "key": "old",
+      "name": "樱顶 · 老图书馆",
+      "pose": [
+        505.74,
+        70.86,
+        -789.34
+      ],
+      "poseSource": "recorded desktop position",
+      "ids": [
+        8,
+        9,
+        14,
+        15,
+        20,
+        21
+      ],
+      "nearBytes": 907842,
+      "oneFarPack": {
+        "bytes": 2381217,
+        "savedBytes": 835143,
+        "savedPct": 25.97,
+        "payloadOnlyMsSavedAt20Mbps": 334.06
+      },
+      "separateFarSkipNear": {
+        "bytes": 2009292,
+        "savedBytes": 1207068,
+        "savedPct": 37.53,
+        "payloadOnlyMsSavedAt20Mbps": 482.83
+      }
+    },
+    {
+      "key": "info",
+      "name": "信部图书馆",
+      "pose": [
+        252,
+        34.337,
+        464.1
+      ],
+      "poseSource": "recorded desktop position",
+      "ids": [
+        32,
+        33,
+        25,
+        26,
+        27,
+        31
+      ],
+      "nearBytes": 691247,
+      "oneFarPack": {
+        "bytes": 2164622,
+        "savedBytes": 1051738,
+        "savedPct": 32.7,
+        "payloadOnlyMsSavedAt20Mbps": 420.7
+      },
+      "separateFarSkipNear": {
+        "bytes": 1853773,
+        "savedBytes": 1362587,
+        "savedPct": 42.36,
+        "payloadOnlyMsSavedAt20Mbps": 545.03
+      }
+    },
+    {
+      "key": "bamboo",
+      "name": "信操",
+      "pose": [
+        290,
+        102,
+        670
+      ],
+      "poseSource": "recorded desktop position",
+      "ids": [
+        32,
+        33,
+        25,
+        26,
+        27,
+        31,
+        38,
+        39
+      ],
+      "nearBytes": 798309,
+      "oneFarPack": {
+        "bytes": 2271684,
+        "savedBytes": 944676,
+        "savedPct": 29.37,
+        "payloadOnlyMsSavedAt20Mbps": 377.87
+      },
+      "separateFarSkipNear": {
+        "bytes": 1901620,
+        "savedBytes": 1314740,
+        "savedPct": 40.88,
+        "payloadOnlyMsSavedAt20Mbps": 525.9
+      }
+    },
+    {
+      "key": "mountain",
+      "name": "珞珈山",
+      "pose": [
+        896,
+        148,
+        -543
+      ],
+      "poseSource": "authored aerial position",
+      "ids": [
+        15,
+        16,
+        21,
+        22,
+        27,
+        28
+      ],
+      "nearBytes": 816972,
+      "oneFarPack": {
+        "bytes": 2290347,
+        "savedBytes": 926013,
+        "savedPct": 28.79,
+        "payloadOnlyMsSavedAt20Mbps": 370.41
+      },
+      "separateFarSkipNear": {
+        "bytes": 1965056,
+        "savedBytes": 1251304,
+        "savedPct": 38.9,
+        "payloadOnlyMsSavedAt20Mbps": 500.52
+      }
+    }
+  ],
+  "histories": [
+    {
+      "filename": "shots/streaming-desktop-15min.json",
+      "records": 85,
+      "probes": [
+        {
+          "key": "start",
+          "position": [
+            680,
+            119,
+            -787
+          ],
+          "ids": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "nearBytes": 1149018,
+          "oneFarPack": {
+            "bytes": 2622393,
+            "savedBytes": 593967,
+            "savedPct": 18.47,
+            "payloadOnlyMsSavedAt20Mbps": 237.59
+          },
+          "separateFarSkipNear": {
+            "bytes": 2139667,
+            "savedBytes": 1076693,
+            "savedPct": 33.48,
+            "payloadOnlyMsSavedAt20Mbps": 430.68
+          },
+          "cumulativeOneFarPackBytes": 2622393
+        },
+        {
+          "key": "1-admin",
+          "position": [
+            752.78,
+            44.737,
+            -590.24
+          ],
+          "ids": [
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "nearBytes": 1052109,
+          "oneFarPack": {
+            "bytes": 2525484,
+            "savedBytes": 690876,
+            "savedPct": 21.48,
+            "payloadOnlyMsSavedAt20Mbps": 276.35
+          },
+          "separateFarSkipNear": {
+            "bytes": 2091820,
+            "savedBytes": 1124540,
+            "savedPct": 34.96,
+            "payloadOnlyMsSavedAt20Mbps": 449.82
+          },
+          "cumulativeOneFarPackBytes": 2622393
+        },
+        {
+          "key": "1-sakura",
+          "position": [
+            518.6,
+            55.185,
+            -732.9
+          ],
+          "ids": [
+            8,
+            9,
+            14,
+            15,
+            20,
+            21
+          ],
+          "nearBytes": 907842,
+          "oneFarPack": {
+            "bytes": 2381217,
+            "savedBytes": 835143,
+            "savedPct": 25.97,
+            "payloadOnlyMsSavedAt20Mbps": 334.06
+          },
+          "separateFarSkipNear": {
+            "bytes": 2009292,
+            "savedBytes": 1207068,
+            "savedPct": 37.53,
+            "payloadOnlyMsSavedAt20Mbps": 482.83
+          },
+          "cumulativeOneFarPackBytes": 2622393
+        },
+        {
+          "key": "1-old",
+          "position": [
+            505.74,
+            70.86,
+            -789.34
+          ],
+          "ids": [
+            8,
+            9,
+            14,
+            15,
+            20,
+            21
+          ],
+          "nearBytes": 907842,
+          "oneFarPack": {
+            "bytes": 2381217,
+            "savedBytes": 835143,
+            "savedPct": 25.97,
+            "payloadOnlyMsSavedAt20Mbps": 334.06
+          },
+          "separateFarSkipNear": {
+            "bytes": 2009292,
+            "savedBytes": 1207068,
+            "savedPct": 37.53,
+            "payloadOnlyMsSavedAt20Mbps": 482.83
+          },
+          "cumulativeOneFarPackBytes": 2622393
+        },
+        {
+          "key": "steps",
+          "position": [
+            750.71,
+            54.78499999996379,
+            -546.81
+          ],
+          "ids": [
+            9,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "nearBytes": 995152,
+          "oneFarPack": {
+            "bytes": 2468527,
+            "savedBytes": 747833,
+            "savedPct": 23.25,
+            "payloadOnlyMsSavedAt20Mbps": 299.13
+          },
+          "separateFarSkipNear": {
+            "bytes": 2064643,
+            "savedBytes": 1151717,
+            "savedPct": 35.81,
+            "payloadOnlyMsSavedAt20Mbps": 460.69
+          },
+          "cumulativeOneFarPackBytes": 2622393
+        },
+        {
+          "key": "flight",
+          "position": [
+            724.4028131750786,
+            365.1228950832144,
+            -571.3850263755438
+          ],
+          "ids": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            23,
+            21,
+            22,
+            27,
+            28
+          ],
+          "nearBytes": 1468800,
+          "oneFarPack": {
+            "bytes": 2942175,
+            "savedBytes": 274185,
+            "savedPct": 8.52,
+            "payloadOnlyMsSavedAt20Mbps": 109.67
+          },
+          "separateFarSkipNear": {
+            "bytes": 2311050,
+            "savedBytes": 905310,
+            "savedPct": 28.15,
+            "payloadOnlyMsSavedAt20Mbps": 362.12
+          },
+          "cumulativeOneFarPackBytes": 2942175
+        },
+        {
+          "key": "turn",
+          "position": [
+            724.4028131750786,
+            365.12410611644765,
+            -571.3850263755438
+          ],
+          "ids": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            19,
+            21,
+            22,
+            26,
+            27
+          ],
+          "nearBytes": 1514505,
+          "oneFarPack": {
+            "bytes": 2987880,
+            "savedBytes": 228480,
+            "savedPct": 7.1,
+            "payloadOnlyMsSavedAt20Mbps": 91.39
+          },
+          "separateFarSkipNear": {
+            "bytes": 2341372,
+            "savedBytes": 874988,
+            "savedPct": 27.2,
+            "payloadOnlyMsSavedAt20Mbps": 350
+          },
+          "cumulativeOneFarPackBytes": 3178900
+        },
+        {
+          "key": "1-info",
+          "position": [
+            252,
+            34.337,
+            464.1
+          ],
+          "ids": [
+            20,
+            32,
+            33,
+            19,
+            21,
+            25,
+            26,
+            27,
+            31
+          ],
+          "nearBytes": 1103402,
+          "oneFarPack": {
+            "bytes": 2576777,
+            "savedBytes": 639583,
+            "savedPct": 19.89,
+            "payloadOnlyMsSavedAt20Mbps": 255.83
+          },
+          "separateFarSkipNear": {
+            "bytes": 2080906,
+            "savedBytes": 1135454,
+            "savedPct": 35.3,
+            "payloadOnlyMsSavedAt20Mbps": 454.18
+          },
+          "cumulativeOneFarPackBytes": 3603948
+        },
+        {
+          "key": "1-bamboo",
+          "position": [
+            290,
+            102,
+            670
+          ],
+          "ids": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "nearBytes": 798309,
+          "oneFarPack": {
+            "bytes": 2271684,
+            "savedBytes": 944676,
+            "savedPct": 29.37,
+            "payloadOnlyMsSavedAt20Mbps": 377.87
+          },
+          "separateFarSkipNear": {
+            "bytes": 1901620,
+            "savedBytes": 1314740,
+            "savedPct": 40.88,
+            "payloadOnlyMsSavedAt20Mbps": 525.9
+          },
+          "cumulativeOneFarPackBytes": 3711010
+        },
+        {
+          "key": "lapinfo",
+          "position": [
+            296.53092605047215,
+            34.33620929544472,
+            593.741862047917
+          ],
+          "ids": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "nearBytes": 798309,
+          "oneFarPack": {
+            "bytes": 2271684,
+            "savedBytes": 944676,
+            "savedPct": 29.37,
+            "payloadOnlyMsSavedAt20Mbps": 377.87
+          },
+          "separateFarSkipNear": {
+            "bytes": 1901620,
+            "savedBytes": 1314740,
+            "savedPct": 40.88,
+            "payloadOnlyMsSavedAt20Mbps": 525.9
+          },
+          "cumulativeOneFarPackBytes": 3711010
+        },
+        {
+          "key": "1-liesmars",
+          "position": [
+            202.1,
+            35.18458885882111,
+            629.7
+          ],
+          "ids": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "nearBytes": 798309,
+          "oneFarPack": {
+            "bytes": 2271684,
+            "savedBytes": 944676,
+            "savedPct": 29.37,
+            "payloadOnlyMsSavedAt20Mbps": 377.87
+          },
+          "separateFarSkipNear": {
+            "bytes": 1901620,
+            "savedBytes": 1314740,
+            "savedPct": 40.88,
+            "payloadOnlyMsSavedAt20Mbps": 525.9
+          },
+          "cumulativeOneFarPackBytes": 3711010
+        },
+        {
+          "key": "1-xinghu",
+          "position": [
+            -194,
+            69,
+            656
+          ],
+          "ids": [
+            32,
+            24,
+            25,
+            26,
+            30,
+            31,
+            37,
+            38
+          ],
+          "nearBytes": 613581,
+          "oneFarPack": {
+            "bytes": 2086956,
+            "savedBytes": 1129404,
+            "savedPct": 35.11,
+            "payloadOnlyMsSavedAt20Mbps": 451.76
+          },
+          "separateFarSkipNear": {
+            "bytes": 1782315,
+            "savedBytes": 1434045,
+            "savedPct": 44.59,
+            "payloadOnlyMsSavedAt20Mbps": 573.62
+          },
+          "cumulativeOneFarPackBytes": 3820851
+        },
+        {
+          "key": "1-gate",
+          "position": [
+            -43.08,
+            27.212999999999997,
+            -65.84
+          ],
+          "ids": [
+            20,
+            19,
+            25,
+            26
+          ],
+          "nearBytes": 470205,
+          "oneFarPack": {
+            "bytes": 1943580,
+            "savedBytes": 1272780,
+            "savedPct": 39.57,
+            "payloadOnlyMsSavedAt20Mbps": 509.11
+          },
+          "separateFarSkipNear": {
+            "bytes": 1721941,
+            "savedBytes": 1494419,
+            "savedPct": 46.46,
+            "payloadOnlyMsSavedAt20Mbps": 597.77
+          },
+          "cumulativeOneFarPackBytes": 3820851
+        },
+        {
+          "key": "1-info",
+          "position": [
+            252,
+            34.337,
+            464.1
+          ],
+          "ids": [
+            20,
+            32,
+            33,
+            19,
+            21,
+            25,
+            26,
+            27,
+            31
+          ],
+          "nearBytes": 1103402,
+          "oneFarPack": {
+            "bytes": 2576777,
+            "savedBytes": 639583,
+            "savedPct": 19.89,
+            "payloadOnlyMsSavedAt20Mbps": 255.83
+          },
+          "separateFarSkipNear": {
+            "bytes": 2080906,
+            "savedBytes": 1135454,
+            "savedPct": 35.3,
+            "payloadOnlyMsSavedAt20Mbps": 454.18
+          },
+          "cumulativeOneFarPackBytes": 3820851
+        },
+        {
+          "key": "1-stadium",
+          "position": [
+            680,
+            119,
+            -787
+          ],
+          "ids": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "nearBytes": 1149018,
+          "oneFarPack": {
+            "bytes": 2622393,
+            "savedBytes": 593967,
+            "savedPct": 18.47,
+            "payloadOnlyMsSavedAt20Mbps": 237.59
+          },
+          "separateFarSkipNear": {
+            "bytes": 2139667,
+            "savedBytes": 1076693,
+            "savedPct": 33.48,
+            "payloadOnlyMsSavedAt20Mbps": 430.68
+          },
+          "cumulativeOneFarPackBytes": 3820851
+        }
+      ],
+      "firstBreakEven": {
+        "sample": 7,
+        "key": "1-info",
+        "uniqueTiles": 18
+      },
+      "sampledUnionWithCache": {
+        "ids": [
+          8,
+          9,
+          10,
+          14,
+          15,
+          16,
+          20,
+          21,
+          22,
+          23,
+          27,
+          28,
+          19,
+          26,
+          32,
+          33,
+          25,
+          31,
+          38,
+          39,
+          24,
+          30,
+          37
+        ],
+        "bytes": 3820851,
+        "savedBytes": -604491,
+        "savedPct": -18.79,
+        "payloadOnlyMsSavedAt20Mbps": -241.8
+      },
+      "sampledChangesWithoutNearCache": {
+        "bytes": 22659207,
+        "savedBytes": -19442847,
+        "savedPct": -604.5,
+        "payloadOnlyMsSavedAt20Mbps": -7777.14
+      }
+    },
+    {
+      "filename": "shots/streaming-touch.json",
+      "records": 39,
+      "probes": [
+        {
+          "key": "start",
+          "position": [
+            680,
+            119,
+            -787
+          ],
+          "ids": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "nearBytes": 1149018,
+          "oneFarPack": {
+            "bytes": 2622393,
+            "savedBytes": 593967,
+            "savedPct": 18.47,
+            "payloadOnlyMsSavedAt20Mbps": 237.59
+          },
+          "separateFarSkipNear": {
+            "bytes": 2139667,
+            "savedBytes": 1076693,
+            "savedPct": 33.48,
+            "payloadOnlyMsSavedAt20Mbps": 430.68
+          },
+          "cumulativeOneFarPackBytes": 2622393
+        },
+        {
+          "key": "1-admin",
+          "position": [
+            752.78,
+            44.737,
+            -590.24
+          ],
+          "ids": [
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "nearBytes": 1052109,
+          "oneFarPack": {
+            "bytes": 2525484,
+            "savedBytes": 690876,
+            "savedPct": 21.48,
+            "payloadOnlyMsSavedAt20Mbps": 276.35
+          },
+          "separateFarSkipNear": {
+            "bytes": 2091820,
+            "savedBytes": 1124540,
+            "savedPct": 34.96,
+            "payloadOnlyMsSavedAt20Mbps": 449.82
+          },
+          "cumulativeOneFarPackBytes": 2622393
+        },
+        {
+          "key": "1-sakura",
+          "position": [
+            518.6,
+            55.185,
+            -732.9
+          ],
+          "ids": [
+            8,
+            9,
+            14,
+            15,
+            20,
+            21
+          ],
+          "nearBytes": 907842,
+          "oneFarPack": {
+            "bytes": 2381217,
+            "savedBytes": 835143,
+            "savedPct": 25.97,
+            "payloadOnlyMsSavedAt20Mbps": 334.06
+          },
+          "separateFarSkipNear": {
+            "bytes": 2009292,
+            "savedBytes": 1207068,
+            "savedPct": 37.53,
+            "payloadOnlyMsSavedAt20Mbps": 482.83
+          },
+          "cumulativeOneFarPackBytes": 2622393
+        },
+        {
+          "key": "1-old",
+          "position": [
+            505.74,
+            70.86,
+            -789.34
+          ],
+          "ids": [
+            8,
+            9,
+            14,
+            15,
+            20,
+            21
+          ],
+          "nearBytes": 907842,
+          "oneFarPack": {
+            "bytes": 2381217,
+            "savedBytes": 835143,
+            "savedPct": 25.97,
+            "payloadOnlyMsSavedAt20Mbps": 334.06
+          },
+          "separateFarSkipNear": {
+            "bytes": 2009292,
+            "savedBytes": 1207068,
+            "savedPct": 37.53,
+            "payloadOnlyMsSavedAt20Mbps": 482.83
+          },
+          "cumulativeOneFarPackBytes": 2622393
+        },
+        {
+          "key": "steps",
+          "position": [
+            750.71,
+            54.784988732994904,
+            -546.81
+          ],
+          "ids": [
+            9,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "nearBytes": 995152,
+          "oneFarPack": {
+            "bytes": 2468527,
+            "savedBytes": 747833,
+            "savedPct": 23.25,
+            "payloadOnlyMsSavedAt20Mbps": 299.13
+          },
+          "separateFarSkipNear": {
+            "bytes": 2064643,
+            "savedBytes": 1151717,
+            "savedPct": 35.81,
+            "payloadOnlyMsSavedAt20Mbps": 460.69
+          },
+          "cumulativeOneFarPackBytes": 2622393
+        },
+        {
+          "key": "flight",
+          "position": [
+            724.4028131750786,
+            365.0818737917199,
+            -571.3850263755438
+          ],
+          "ids": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            23,
+            21,
+            22,
+            27,
+            28
+          ],
+          "nearBytes": 1468800,
+          "oneFarPack": {
+            "bytes": 2942175,
+            "savedBytes": 274185,
+            "savedPct": 8.52,
+            "payloadOnlyMsSavedAt20Mbps": 109.67
+          },
+          "separateFarSkipNear": {
+            "bytes": 2311050,
+            "savedBytes": 905310,
+            "savedPct": 28.15,
+            "payloadOnlyMsSavedAt20Mbps": 362.12
+          },
+          "cumulativeOneFarPackBytes": 2942175
+        },
+        {
+          "key": "turn",
+          "position": [
+            724.4028131750786,
+            365.12410983696117,
+            -571.3850263755438
+          ],
+          "ids": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22,
+            26,
+            27,
+            28
+          ],
+          "nearBytes": 1508361,
+          "oneFarPack": {
+            "bytes": 2981736,
+            "savedBytes": 234624,
+            "savedPct": 7.29,
+            "payloadOnlyMsSavedAt20Mbps": 93.85
+          },
+          "separateFarSkipNear": {
+            "bytes": 2336832,
+            "savedBytes": 879528,
+            "savedPct": 27.35,
+            "payloadOnlyMsSavedAt20Mbps": 351.81
+          },
+          "cumulativeOneFarPackBytes": 3079612
+        },
+        {
+          "key": "1-info",
+          "position": [
+            252,
+            34.337,
+            464.1
+          ],
+          "ids": [
+            20,
+            32,
+            33,
+            21,
+            25,
+            26,
+            27,
+            31
+          ],
+          "nearBytes": 1004114,
+          "oneFarPack": {
+            "bytes": 2477489,
+            "savedBytes": 738871,
+            "savedPct": 22.97,
+            "payloadOnlyMsSavedAt20Mbps": 295.55
+          },
+          "separateFarSkipNear": {
+            "bytes": 2029581,
+            "savedBytes": 1186779,
+            "savedPct": 36.9,
+            "payloadOnlyMsSavedAt20Mbps": 474.71
+          },
+          "cumulativeOneFarPackBytes": 3504660
+        },
+        {
+          "key": "1-bamboo",
+          "position": [
+            290,
+            102,
+            670
+          ],
+          "ids": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "nearBytes": 798309,
+          "oneFarPack": {
+            "bytes": 2271684,
+            "savedBytes": 944676,
+            "savedPct": 29.37,
+            "payloadOnlyMsSavedAt20Mbps": 377.87
+          },
+          "separateFarSkipNear": {
+            "bytes": 1901620,
+            "savedBytes": 1314740,
+            "savedPct": 40.88,
+            "payloadOnlyMsSavedAt20Mbps": 525.9
+          },
+          "cumulativeOneFarPackBytes": 3611722
+        },
+        {
+          "key": "lapinfo",
+          "position": [
+            296.53092605047215,
+            34.33682909217258,
+            593.741862047917
+          ],
+          "ids": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "nearBytes": 798309,
+          "oneFarPack": {
+            "bytes": 2271684,
+            "savedBytes": 944676,
+            "savedPct": 29.37,
+            "payloadOnlyMsSavedAt20Mbps": 377.87
+          },
+          "separateFarSkipNear": {
+            "bytes": 1901620,
+            "savedBytes": 1314740,
+            "savedPct": 40.88,
+            "payloadOnlyMsSavedAt20Mbps": 525.9
+          },
+          "cumulativeOneFarPackBytes": 3611722
+        },
+        {
+          "key": "1-liesmars",
+          "position": [
+            202.1,
+            35.18458885882111,
+            629.7
+          ],
+          "ids": [
+            32,
+            33,
+            25,
+            26,
+            27,
+            31,
+            38,
+            39
+          ],
+          "nearBytes": 798309,
+          "oneFarPack": {
+            "bytes": 2271684,
+            "savedBytes": 944676,
+            "savedPct": 29.37,
+            "payloadOnlyMsSavedAt20Mbps": 377.87
+          },
+          "separateFarSkipNear": {
+            "bytes": 1901620,
+            "savedBytes": 1314740,
+            "savedPct": 40.88,
+            "payloadOnlyMsSavedAt20Mbps": 525.9
+          },
+          "cumulativeOneFarPackBytes": 3611722
+        },
+        {
+          "key": "1-xinghu",
+          "position": [
+            -194,
+            69,
+            656
+          ],
+          "ids": [
+            32,
+            24,
+            25,
+            26,
+            30,
+            31,
+            37,
+            38
+          ],
+          "nearBytes": 613581,
+          "oneFarPack": {
+            "bytes": 2086956,
+            "savedBytes": 1129404,
+            "savedPct": 35.11,
+            "payloadOnlyMsSavedAt20Mbps": 451.76
+          },
+          "separateFarSkipNear": {
+            "bytes": 1782315,
+            "savedBytes": 1434045,
+            "savedPct": 44.59,
+            "payloadOnlyMsSavedAt20Mbps": 573.62
+          },
+          "cumulativeOneFarPackBytes": 3721563
+        },
+        {
+          "key": "1-gate",
+          "position": [
+            -50.879999999999995,
+            27.212999999999997,
+            -59.760000000000005
+          ],
+          "ids": [
+            20,
+            19,
+            24,
+            25,
+            26
+          ],
+          "nearBytes": 497347,
+          "oneFarPack": {
+            "bytes": 1970722,
+            "savedBytes": 1245638,
+            "savedPct": 38.73,
+            "payloadOnlyMsSavedAt20Mbps": 498.26
+          },
+          "separateFarSkipNear": {
+            "bytes": 1729649,
+            "savedBytes": 1486711,
+            "savedPct": 46.22,
+            "payloadOnlyMsSavedAt20Mbps": 594.68
+          },
+          "cumulativeOneFarPackBytes": 3820851
+        },
+        {
+          "key": "1-info",
+          "position": [
+            252,
+            34.337,
+            464.1
+          ],
+          "ids": [
+            20,
+            32,
+            33,
+            19,
+            21,
+            25,
+            26,
+            27,
+            31
+          ],
+          "nearBytes": 1103402,
+          "oneFarPack": {
+            "bytes": 2576777,
+            "savedBytes": 639583,
+            "savedPct": 19.89,
+            "payloadOnlyMsSavedAt20Mbps": 255.83
+          },
+          "separateFarSkipNear": {
+            "bytes": 2080906,
+            "savedBytes": 1135454,
+            "savedPct": 35.3,
+            "payloadOnlyMsSavedAt20Mbps": 454.18
+          },
+          "cumulativeOneFarPackBytes": 3820851
+        },
+        {
+          "key": "1-stadium",
+          "position": [
+            680,
+            119,
+            -787
+          ],
+          "ids": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "nearBytes": 1149018,
+          "oneFarPack": {
+            "bytes": 2622393,
+            "savedBytes": 593967,
+            "savedPct": 18.47,
+            "payloadOnlyMsSavedAt20Mbps": 237.59
+          },
+          "separateFarSkipNear": {
+            "bytes": 2139667,
+            "savedBytes": 1076693,
+            "savedPct": 33.48,
+            "payloadOnlyMsSavedAt20Mbps": 430.68
+          },
+          "cumulativeOneFarPackBytes": 3820851
+        }
+      ],
+      "firstBreakEven": {
+        "sample": 7,
+        "key": "1-info",
+        "uniqueTiles": 17
+      },
+      "sampledUnionWithCache": {
+        "ids": [
+          8,
+          9,
+          10,
+          14,
+          15,
+          16,
+          20,
+          21,
+          22,
+          23,
+          27,
+          28,
+          26,
+          32,
+          33,
+          25,
+          31,
+          38,
+          39,
+          24,
+          30,
+          37,
+          19,
+          2,
+          3,
+          4,
+          7,
+          13
+        ],
+        "bytes": 4004033,
+        "savedBytes": -787673,
+        "savedPct": -24.49,
+        "payloadOnlyMsSavedAt20Mbps": -315.07
+      },
+      "sampledChangesWithoutNearCache": {
+        "bytes": 12218104,
+        "savedBytes": -9001744,
+        "savedPct": -279.87,
+        "payloadOnlyMsSavedAt20Mbps": -3600.7
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": 0,
+      "near": {
+        "vertices": 7070,
+        "faces": 13620,
+        "drawBytes": 251400,
+        "geometryBytes": 49799,
+        "normalDeltaBytes": 2518,
+        "bytes": 52317,
+        "patches": 199
+      },
+      "far": {
+        "vertices": 2645,
+        "faces": 4770,
+        "drawBytes": 76230,
+        "geometryBytes": 21183,
+        "normalDeltaBytes": 10746,
+        "bytes": 31929
+      }
+    },
+    {
+      "id": 1,
+      "near": {
+        "vertices": 3147,
+        "faces": 5967,
+        "drawBytes": 111330,
+        "geometryBytes": 21489,
+        "normalDeltaBytes": 3168,
+        "bytes": 24657,
+        "patches": 233
+      },
+      "far": {
+        "vertices": 1214,
+        "faces": 2101,
+        "drawBytes": 34458,
+        "geometryBytes": 9194,
+        "normalDeltaBytes": 5407,
+        "bytes": 14601
+      }
+    },
+    {
+      "id": 2,
+      "near": {
+        "vertices": 809,
+        "faces": 1420,
+        "drawBytes": 27936,
+        "geometryBytes": 4655,
+        "normalDeltaBytes": 1363,
+        "bytes": 6018,
+        "patches": 101
+      },
+      "far": {
+        "vertices": 425,
+        "faces": 652,
+        "drawBytes": 11562,
+        "geometryBytes": 2713,
+        "normalDeltaBytes": 2006,
+        "bytes": 4719
+      }
+    },
+    {
+      "id": 3,
+      "near": {
+        "vertices": 484,
+        "faces": 798,
+        "drawBytes": 16404,
+        "geometryBytes": 2618,
+        "normalDeltaBytes": 818,
+        "bytes": 3436,
+        "patches": 61
+      },
+      "far": {
+        "vertices": 239,
+        "faces": 308,
+        "drawBytes": 6150,
+        "geometryBytes": 1325,
+        "normalDeltaBytes": 695,
+        "bytes": 2020
+      }
+    },
+    {
+      "id": 4,
+      "near": {
+        "vertices": 121,
+        "faces": 117,
+        "drawBytes": 3606,
+        "geometryBytes": 413,
+        "normalDeltaBytes": 148,
+        "bytes": 561,
+        "patches": 11
+      },
+      "far": {
+        "vertices": 121,
+        "faces": 117,
+        "drawBytes": 2880,
+        "geometryBytes": 412,
+        "normalDeltaBytes": 42,
+        "bytes": 454
+      }
+    },
+    {
+      "id": 5,
+      "near": {
+        "vertices": 140,
+        "faces": 138,
+        "drawBytes": 4188,
+        "geometryBytes": 407,
+        "normalDeltaBytes": 0,
+        "bytes": 407,
+        "patches": 0
+      },
+      "far": {
+        "vertices": 140,
+        "faces": 138,
+        "drawBytes": 3348,
+        "geometryBytes": 406,
+        "normalDeltaBytes": 10,
+        "bytes": 416
+      }
+    },
+    {
+      "id": 7,
+      "near": {
+        "vertices": 10503,
+        "faces": 20521,
+        "drawBytes": 375198,
+        "geometryBytes": 71397,
+        "normalDeltaBytes": 6307,
+        "bytes": 77704,
+        "patches": 479
+      },
+      "far": {
+        "vertices": 3489,
+        "faces": 6493,
+        "drawBytes": 101760,
+        "geometryBytes": 28498,
+        "normalDeltaBytes": 14058,
+        "bytes": 42556
+      }
+    },
+    {
+      "id": 8,
+      "near": {
+        "vertices": 13349,
+        "faces": 26225,
+        "drawBytes": 477726,
+        "geometryBytes": 90737,
+        "normalDeltaBytes": 6172,
+        "bytes": 96909,
+        "patches": 461
+      },
+      "far": {
+        "vertices": 3808,
+        "faces": 7143,
+        "drawBytes": 111402,
+        "geometryBytes": 32083,
+        "normalDeltaBytes": 16979,
+        "bytes": 49062
+      }
+    },
+    {
+      "id": 9,
+      "near": {
+        "vertices": 13827,
+        "faces": 27221,
+        "drawBytes": 495174,
+        "geometryBytes": 91917,
+        "normalDeltaBytes": 5687,
+        "bytes": 97604,
+        "patches": 423
+      },
+      "far": {
+        "vertices": 3739,
+        "faces": 7045,
+        "drawBytes": 109572,
+        "geometryBytes": 31888,
+        "normalDeltaBytes": 17902,
+        "bytes": 49790
+      }
+    },
+    {
+      "id": 10,
+      "near": {
+        "vertices": 8100,
+        "faces": 15907,
+        "drawBytes": 289842,
+        "geometryBytes": 53403,
+        "normalDeltaBytes": 3554,
+        "bytes": 56957,
+        "patches": 264
+      },
+      "far": {
+        "vertices": 2198,
+        "faces": 4103,
+        "drawBytes": 64182,
+        "geometryBytes": 18638,
+        "normalDeltaBytes": 11142,
+        "bytes": 29780
+      }
+    },
+    {
+      "id": 11,
+      "near": {
+        "vertices": 590,
+        "faces": 1019,
+        "drawBytes": 20274,
+        "geometryBytes": 4079,
+        "normalDeltaBytes": 783,
+        "bytes": 4862,
+        "patches": 58
+      },
+      "far": {
+        "vertices": 409,
+        "faces": 657,
+        "drawBytes": 11304,
+        "geometryBytes": 2845,
+        "normalDeltaBytes": 1332,
+        "bytes": 4177
+      }
+    },
+    {
+      "id": 14,
+      "near": {
+        "vertices": 25069,
+        "faces": 49414,
+        "drawBytes": 898140,
+        "geometryBytes": 156401,
+        "normalDeltaBytes": 8700,
+        "bytes": 165101,
+        "patches": 677
+      },
+      "far": {
+        "vertices": 4705,
+        "faces": 8686,
+        "drawBytes": 136806,
+        "geometryBytes": 39567,
+        "normalDeltaBytes": 22774,
+        "bytes": 62341
+      }
+    },
+    {
+      "id": 15,
+      "near": {
+        "vertices": 38464,
+        "faces": 76316,
+        "drawBytes": 1381032,
+        "geometryBytes": 228354,
+        "normalDeltaBytes": 7007,
+        "bytes": 235361,
+        "patches": 570
+      },
+      "far": {
+        "vertices": 5426,
+        "faces": 10240,
+        "drawBytes": 159108,
+        "geometryBytes": 45539,
+        "normalDeltaBytes": 27538,
+        "bytes": 73077
+      }
+    },
+    {
+      "id": 16,
+      "near": {
+        "vertices": 10540,
+        "faces": 20650,
+        "drawBytes": 376860,
+        "geometryBytes": 70675,
+        "normalDeltaBytes": 5454,
+        "bytes": 76129,
+        "patches": 412
+      },
+      "far": {
+        "vertices": 3046,
+        "faces": 5662,
+        "drawBytes": 88800,
+        "geometryBytes": 25172,
+        "normalDeltaBytes": 14495,
+        "bytes": 39667
+      }
+    },
+    {
+      "id": 17,
+      "near": {
+        "vertices": 5308,
+        "faces": 10262,
+        "drawBytes": 188964,
+        "geometryBytes": 37581,
+        "normalDeltaBytes": 3166,
+        "bytes": 40747,
+        "patches": 235
+      },
+      "far": {
+        "vertices": 1521,
+        "faces": 2688,
+        "drawBytes": 43506,
+        "geometryBytes": 12825,
+        "normalDeltaBytes": 7242,
+        "bytes": 20067
+      }
+    },
+    {
+      "id": 20,
+      "near": {
+        "vertices": 20013,
+        "faces": 39260,
+        "drawBytes": 715872,
+        "geometryBytes": 128915,
+        "normalDeltaBytes": 8466,
+        "bytes": 137381,
+        "patches": 699
+      },
+      "far": {
+        "vertices": 5297,
+        "faces": 9828,
+        "drawBytes": 154314,
+        "geometryBytes": 43529,
+        "normalDeltaBytes": 21608,
+        "bytes": 65137
+      }
+    },
+    {
+      "id": 23,
+      "near": {
+        "vertices": 13847,
+        "faces": 27212,
+        "drawBytes": 495600,
+        "geometryBytes": 92723,
+        "normalDeltaBytes": 5153,
+        "bytes": 97876,
+        "patches": 386
+      },
+      "far": {
+        "vertices": 3663,
+        "faces": 6844,
+        "drawBytes": 106998,
+        "geometryBytes": 31334,
+        "normalDeltaBytes": 18390,
+        "bytes": 49724
+      }
+    },
+    {
+      "id": 29,
+      "near": {
+        "vertices": 6982,
+        "faces": 13532,
+        "drawBytes": 248760,
+        "geometryBytes": 47727,
+        "normalDeltaBytes": 3871,
+        "bytes": 51598,
+        "patches": 320
+      },
+      "far": {
+        "vertices": 2415,
+        "faces": 4398,
+        "drawBytes": 69858,
+        "geometryBytes": 19246,
+        "normalDeltaBytes": 9930,
+        "bytes": 29176
+      }
+    },
+    {
+      "id": 32,
+      "near": {
+        "vertices": 19764,
+        "faces": 38983,
+        "drawBytes": 708234,
+        "geometryBytes": 124751,
+        "normalDeltaBytes": 6847,
+        "bytes": 131598,
+        "patches": 524
+      },
+      "far": {
+        "vertices": 4707,
+        "faces": 8869,
+        "drawBytes": 137940,
+        "geometryBytes": 39162,
+        "normalDeltaBytes": 20052,
+        "bytes": 59214
+      }
+    },
+    {
+      "id": 33,
+      "near": {
+        "vertices": 15448,
+        "faces": 30371,
+        "drawBytes": 552978,
+        "geometryBytes": 100149,
+        "normalDeltaBytes": 6668,
+        "bytes": 106817,
+        "patches": 523
+      },
+      "far": {
+        "vertices": 4045,
+        "faces": 7565,
+        "drawBytes": 118200,
+        "geometryBytes": 34128,
+        "normalDeltaBytes": 15727,
+        "bytes": 49855
+      }
+    },
+    {
+      "id": 35,
+      "near": {
+        "vertices": 3615,
+        "faces": 6857,
+        "drawBytes": 127902,
+        "geometryBytes": 24681,
+        "normalDeltaBytes": 3684,
+        "bytes": 28365,
+        "patches": 270
+      },
+      "far": {
+        "vertices": 1210,
+        "faces": 2047,
+        "drawBytes": 34062,
+        "geometryBytes": 9520,
+        "normalDeltaBytes": 4556,
+        "bytes": 14076
+      }
+    },
+    {
+      "id": 40,
+      "near": {
+        "vertices": 6342,
+        "faces": 12316,
+        "drawBytes": 226104,
+        "geometryBytes": 45383,
+        "normalDeltaBytes": 3046,
+        "bytes": 48429,
+        "patches": 222
+      },
+      "far": {
+        "vertices": 2480,
+        "faces": 4592,
+        "drawBytes": 72192,
+        "geometryBytes": 20292,
+        "normalDeltaBytes": 9259,
+        "bytes": 29551
+      }
+    },
+    {
+      "id": 41,
+      "near": {
+        "vertices": 4553,
+        "faces": 8801,
+        "drawBytes": 162078,
+        "geometryBytes": 31172,
+        "normalDeltaBytes": 1378,
+        "bytes": 32550,
+        "patches": 108
+      },
+      "far": {
+        "vertices": 1614,
+        "faces": 2923,
+        "drawBytes": 46590,
+        "geometryBytes": 12922,
+        "normalDeltaBytes": 7356,
+        "bytes": 20278
+      }
+    },
+    {
+      "id": 6,
+      "near": {
+        "vertices": 6127,
+        "faces": 11831,
+        "drawBytes": 218034,
+        "geometryBytes": 43755,
+        "normalDeltaBytes": 3957,
+        "bytes": 47712,
+        "patches": 291
+      },
+      "far": {
+        "vertices": 2246,
+        "faces": 4069,
+        "drawBytes": 64842,
+        "geometryBytes": 18297,
+        "normalDeltaBytes": 8665,
+        "bytes": 26962
+      }
+    },
+    {
+      "id": 12,
+      "near": {
+        "vertices": 7037,
+        "faces": 13690,
+        "drawBytes": 251028,
+        "geometryBytes": 50186,
+        "normalDeltaBytes": 3195,
+        "bytes": 53381,
+        "patches": 253
+      },
+      "far": {
+        "vertices": 2503,
+        "faces": 4622,
+        "drawBytes": 72786,
+        "geometryBytes": 20701,
+        "normalDeltaBytes": 9672,
+        "bytes": 30373
+      }
+    },
+    {
+      "id": 13,
+      "near": {
+        "vertices": 13213,
+        "faces": 25930,
+        "drawBytes": 472692,
+        "geometryBytes": 88930,
+        "normalDeltaBytes": 6533,
+        "bytes": 95463,
+        "patches": 494
+      },
+      "far": {
+        "vertices": 3532,
+        "faces": 6568,
+        "drawBytes": 102984,
+        "geometryBytes": 29850,
+        "normalDeltaBytes": 13394,
+        "bytes": 43244
+      }
+    },
+    {
+      "id": 18,
+      "near": {
+        "vertices": 5424,
+        "faces": 10489,
+        "drawBytes": 193110,
+        "geometryBytes": 38867,
+        "normalDeltaBytes": 2982,
+        "bytes": 41849,
+        "patches": 219
+      },
+      "far": {
+        "vertices": 2290,
+        "faces": 4221,
+        "drawBytes": 66546,
+        "geometryBytes": 17996,
+        "normalDeltaBytes": 10348,
+        "bytes": 28344
+      }
+    },
+    {
+      "id": 19,
+      "near": {
+        "vertices": 13750,
+        "faces": 26972,
+        "drawBytes": 491832,
+        "geometryBytes": 92946,
+        "normalDeltaBytes": 6342,
+        "bytes": 99288,
+        "patches": 513
+      },
+      "far": {
+        "vertices": 3849,
+        "faces": 7170,
+        "drawBytes": 112302,
+        "geometryBytes": 32948,
+        "normalDeltaBytes": 15015,
+        "bytes": 47963
+      }
+    },
+    {
+      "id": 21,
+      "near": {
+        "vertices": 27516,
+        "faces": 54365,
+        "drawBytes": 986574,
+        "geometryBytes": 167139,
+        "normalDeltaBytes": 8347,
+        "bytes": 175486,
+        "patches": 637
+      },
+      "far": {
+        "vertices": 5278,
+        "faces": 9889,
+        "drawBytes": 154338,
+        "geometryBytes": 44504,
+        "normalDeltaBytes": 27418,
+        "bytes": 71922
+      }
+    },
+    {
+      "id": 22,
+      "near": {
+        "vertices": 16780,
+        "faces": 33020,
+        "drawBytes": 600840,
+        "geometryBytes": 101019,
+        "normalDeltaBytes": 7071,
+        "bytes": 108090,
+        "patches": 538
+      },
+      "far": {
+        "vertices": 3094,
+        "faces": 5648,
+        "drawBytes": 89580,
+        "geometryBytes": 25308,
+        "normalDeltaBytes": 16046,
+        "bytes": 41354
+      }
+    },
+    {
+      "id": 24,
+      "near": {
+        "vertices": 3541,
+        "faces": 6735,
+        "drawBytes": 125394,
+        "geometryBytes": 23989,
+        "normalDeltaBytes": 3153,
+        "bytes": 27142,
+        "patches": 229
+      },
+      "far": {
+        "vertices": 1780,
+        "faces": 3213,
+        "drawBytes": 51318,
+        "geometryBytes": 12302,
+        "normalDeltaBytes": 7132,
+        "bytes": 19434
+      }
+    },
+    {
+      "id": 25,
+      "near": {
+        "vertices": 13426,
+        "faces": 26340,
+        "drawBytes": 480264,
+        "geometryBytes": 89391,
+        "normalDeltaBytes": 6708,
+        "bytes": 96099,
+        "patches": 510
+      },
+      "far": {
+        "vertices": 3580,
+        "faces": 6648,
+        "drawBytes": 104328,
+        "geometryBytes": 30223,
+        "normalDeltaBytes": 14217,
+        "bytes": 44440
+      }
+    },
+    {
+      "id": 26,
+      "near": {
+        "vertices": 20564,
+        "faces": 40459,
+        "drawBytes": 736290,
+        "geometryBytes": 129730,
+        "normalDeltaBytes": 7707,
+        "bytes": 137437,
+        "patches": 632
+      },
+      "far": {
+        "vertices": 5121,
+        "faces": 9573,
+        "drawBytes": 149616,
+        "geometryBytes": 42136,
+        "normalDeltaBytes": 21367,
+        "bytes": 63503
+      }
+    },
+    {
+      "id": 27,
+      "near": {
+        "vertices": 18384,
+        "faces": 36125,
+        "drawBytes": 657966,
+        "geometryBytes": 120373,
+        "normalDeltaBytes": 8389,
+        "bytes": 128762,
+        "patches": 641
+      },
+      "far": {
+        "vertices": 4175,
+        "faces": 7707,
+        "drawBytes": 121392,
+        "geometryBytes": 35412,
+        "normalDeltaBytes": 16904,
+        "bytes": 52316
+      }
+    },
+    {
+      "id": 28,
+      "near": {
+        "vertices": 12550,
+        "faces": 24588,
+        "drawBytes": 448728,
+        "geometryBytes": 86468,
+        "normalDeltaBytes": 6676,
+        "bytes": 93144,
+        "patches": 511
+      },
+      "far": {
+        "vertices": 3720,
+        "faces": 6928,
+        "drawBytes": 108528,
+        "geometryBytes": 31470,
+        "normalDeltaBytes": 14889,
+        "bytes": 46359
+      }
+    },
+    {
+      "id": 30,
+      "near": {
+        "vertices": 5397,
+        "faces": 10370,
+        "drawBytes": 191748,
+        "geometryBytes": 38857,
+        "normalDeltaBytes": 3601,
+        "bytes": 42458,
+        "patches": 269
+      },
+      "far": {
+        "vertices": 2196,
+        "faces": 3968,
+        "drawBytes": 63336,
+        "geometryBytes": 17666,
+        "normalDeltaBytes": 9093,
+        "bytes": 26759
+      }
+    },
+    {
+      "id": 31,
+      "near": {
+        "vertices": 12903,
+        "faces": 25346,
+        "drawBytes": 461748,
+        "geometryBytes": 84646,
+        "normalDeltaBytes": 5888,
+        "bytes": 90534,
+        "patches": 458
+      },
+      "far": {
+        "vertices": 3289,
+        "faces": 6118,
+        "drawBytes": 95910,
+        "geometryBytes": 27693,
+        "normalDeltaBytes": 13232,
+        "bytes": 40925
+      }
+    },
+    {
+      "id": 34,
+      "near": {
+        "vertices": 9708,
+        "faces": 18980,
+        "drawBytes": 346872,
+        "geometryBytes": 67634,
+        "normalDeltaBytes": 5523,
+        "bytes": 73157,
+        "patches": 434
+      },
+      "far": {
+        "vertices": 2891,
+        "faces": 5346,
+        "drawBytes": 84114,
+        "geometryBytes": 24205,
+        "normalDeltaBytes": 11802,
+        "bytes": 36007
+      }
+    },
+    {
+      "id": 36,
+      "near": {
+        "vertices": 5484,
+        "faces": 10580,
+        "drawBytes": 195096,
+        "geometryBytes": 38958,
+        "normalDeltaBytes": 2036,
+        "bytes": 40994,
+        "patches": 147
+      },
+      "far": {
+        "vertices": 2086,
+        "faces": 3784,
+        "drawBytes": 60252,
+        "geometryBytes": 17300,
+        "normalDeltaBytes": 8362,
+        "bytes": 25662
+      }
+    },
+    {
+      "id": 37,
+      "near": {
+        "vertices": 5342,
+        "faces": 10367,
+        "drawBytes": 190410,
+        "geometryBytes": 37270,
+        "normalDeltaBytes": 2971,
+        "bytes": 40241,
+        "patches": 223
+      },
+      "far": {
+        "vertices": 1915,
+        "faces": 3513,
+        "drawBytes": 55548,
+        "geometryBytes": 15416,
+        "normalDeltaBytes": 7834,
+        "bytes": 23250
+      }
+    },
+    {
+      "id": 38,
+      "near": {
+        "vertices": 6135,
+        "faces": 11797,
+        "drawBytes": 218022,
+        "geometryBytes": 44393,
+        "normalDeltaBytes": 3679,
+        "bytes": 48072,
+        "patches": 263
+      },
+      "far": {
+        "vertices": 2132,
+        "faces": 3791,
+        "drawBytes": 61122,
+        "geometryBytes": 17774,
+        "normalDeltaBytes": 8746,
+        "bytes": 26520
+      }
+    },
+    {
+      "id": 39,
+      "near": {
+        "vertices": 7755,
+        "faces": 15019,
+        "drawBytes": 276234,
+        "geometryBytes": 55129,
+        "normalDeltaBytes": 3861,
+        "bytes": 58990,
+        "patches": 291
+      },
+      "far": {
+        "vertices": 2648,
+        "faces": 4805,
+        "drawBytes": 76494,
+        "geometryBytes": 21969,
+        "normalDeltaBytes": 10726,
+        "bytes": 32695
+      }
+    }
+  ]
+}

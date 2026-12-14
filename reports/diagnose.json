@@ -1,0 +1,292 @@
+{
+  "method": "Exported website, desktop Chrome with touch and mobile viewport emulation at DPR 2.",
+  "defaultOff": true,
+  "rows": [
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "passed": true,
+      "drawingBuffer": [
+        707,
+        1533
+      ],
+      "pill": {
+        "x": 219.109375,
+        "y": 65,
+        "width": 158.890625,
+        "height": 34,
+        "inside": true,
+        "reachable": true,
+        "overlaps": []
+      },
+      "dialog": {
+        "x": 12,
+        "y": 134.5625,
+        "width": 369,
+        "height": 582.859375,
+        "inside": true,
+        "reachable": true,
+        "overlaps": []
+      },
+      "buttons": {
+        "close": {
+          "x": 324,
+          "y": 147.5625,
+          "width": 40,
+          "height": 40,
+          "inside": true,
+          "reachable": true,
+          "overlaps": []
+        },
+        "hide": {
+          "x": 29,
+          "y": 664.421875,
+          "width": 108.09375,
+          "height": 40,
+          "inside": true,
+          "reachable": true,
+          "overlaps": []
+        },
+        "copy": {
+          "x": 143.09375,
+          "y": 664.421875,
+          "width": 107.453125,
+          "height": 40,
+          "inside": true,
+          "reachable": true,
+          "overlaps": []
+        },
+        "save": {
+          "x": 256.546875,
+          "y": 664.421875,
+          "width": 107.453125,
+          "height": 40,
+          "inside": true,
+          "reachable": true,
+          "overlaps": []
+        }
+      },
+      "download": {
+        "format": "luojia-device-1",
+        "readyMs": 2220.4,
+        "detailReadyMs": 2587.1,
+        "frameTiming": {
+          "validIntervals": 70,
+          "activeMs": 1167,
+          "meanFps": 59.98,
+          "intervalsOver100ms": 0,
+          "maxMs": 16.9,
+          "recent": {
+            "intervals": 70,
+            "capacity": 3600,
+            "p50Ms": 16.7,
+            "p95Ms": 16.9,
+            "p99Ms": 16.9
+          }
+        },
+        "contextLosses": 0,
+        "stream": {
+          "landmarks": {
+            "active": 4,
+            "peak": 4,
+            "limit": 7,
+            "evicted": 0,
+            "errors": 0,
+            "workerFallbacks": 0
+          },
+          "terrain": {
+            "active": 9,
+            "sampledPeak": 9,
+            "total": 42,
+            "evicted": 0,
+            "usesOverview": true
+          },
+          "pending": 0
+        },
+        "sampleIntervalMs": 500,
+        "render": {
+          "mode": "balanced",
+          "width": 707,
+          "height": 1533,
+          "geometries": 339,
+          "textures": 43
+        },
+        "environment": {
+          "offlineFile": false,
+          "coarsePointer": true,
+          "viewport": [
+            393,
+            852
+          ],
+          "pixelRatio": 2
+        },
+        "transfer": {
+          "byReady": {
+            "entries": 33,
+            "transferBytes": 13202,
+            "bodyBytes": 5605730
+          },
+          "current": {
+            "entries": 33,
+            "transferBytes": 13202,
+            "bodyBytes": 5605730
+          }
+        },
+        "notes": [
+          "启动时间从页面导航开始，按应用首次就绪标记计时。",
+          "帧间隔按已绘制的动画帧时间戳计算，排除后台、菜单、地图、弹窗和报告打开期间。分位数采用最近有效样本，平均帧率与长帧次数覆盖整段有效时长。",
+          "地形峰值为定时采样值。传输量取自页面可见的资源计时记录，缓存、本地文件及 Worker 请求可能使记录不完整。"
+        ]
+      },
+      "closed": true,
+      "autoHiddenBy": "#picker"
+    },
+    {
+      "viewport": {
+        "width": 852,
+        "height": 393
+      },
+      "passed": true,
+      "drawingBuffer": [
+        1533,
+        707
+      ],
+      "pill": {
+        "x": 707.21875,
+        "y": 89,
+        "width": 129.78125,
+        "height": 34,
+        "inside": true,
+        "reachable": true,
+        "overlaps": []
+      },
+      "dialog": {
+        "x": 231,
+        "y": 12,
+        "width": 390,
+        "height": 369,
+        "inside": true,
+        "reachable": true,
+        "overlaps": []
+      },
+      "buttons": {
+        "close": {
+          "x": 570,
+          "y": 19,
+          "width": 40,
+          "height": 40,
+          "inside": true,
+          "reachable": true,
+          "overlaps": []
+        },
+        "hide": {
+          "x": 242,
+          "y": 338,
+          "width": 119.09375,
+          "height": 36,
+          "inside": true,
+          "reachable": true,
+          "overlaps": []
+        },
+        "copy": {
+          "x": 367.09375,
+          "y": 338,
+          "width": 118.453125,
+          "height": 36,
+          "inside": true,
+          "reachable": true,
+          "overlaps": []
+        },
+        "save": {
+          "x": 491.546875,
+          "y": 338,
+          "width": 118.453125,
+          "height": 36,
+          "inside": true,
+          "reachable": true,
+          "overlaps": []
+        }
+      },
+      "download": {
+        "format": "luojia-device-1",
+        "readyMs": 2220.4,
+        "detailReadyMs": 2587.1,
+        "frameTiming": {
+          "validIntervals": 85,
+          "activeMs": 1466.8,
+          "meanFps": 57.95,
+          "intervalsOver100ms": 0,
+          "maxMs": 50,
+          "recent": {
+            "intervals": 85,
+            "capacity": 3600,
+            "p50Ms": 16.7,
+            "p95Ms": 16.9,
+            "p99Ms": 50
+          }
+        },
+        "contextLosses": 0,
+        "stream": {
+          "landmarks": {
+            "active": 4,
+            "peak": 4,
+            "limit": 7,
+            "evicted": 0,
+            "errors": 0,
+            "workerFallbacks": 0
+          },
+          "terrain": {
+            "active": 9,
+            "sampledPeak": 9,
+            "total": 42,
+            "evicted": 0,
+            "usesOverview": true
+          },
+          "pending": 1
+        },
+        "sampleIntervalMs": 500,
+        "render": {
+          "mode": "balanced",
+          "width": 1533,
+          "height": 707,
+          "geometries": 389,
+          "textures": 49
+        },
+        "environment": {
+          "offlineFile": false,
+          "coarsePointer": true,
+          "viewport": [
+            852,
+            393
+          ],
+          "pixelRatio": 2
+        },
+        "transfer": {
+          "byReady": {
+            "entries": 33,
+            "transferBytes": 13202,
+            "bodyBytes": 5605730
+          },
+          "current": {
+            "entries": 58,
+            "transferBytes": 1494860,
+            "bodyBytes": 7079888
+          }
+        },
+        "notes": [
+          "启动时间从页面导航开始，按应用首次就绪标记计时。",
+          "帧间隔按已绘制的动画帧时间戳计算，排除后台、菜单、地图、弹窗和报告打开期间。分位数采用最近有效样本，平均帧率与长帧次数覆盖整段有效时长。",
+          "地形峰值为定时采样值。传输量取自页面可见的资源计时记录，缓存、本地文件及 Worker 请求可能使记录不完整。"
+        ]
+      },
+      "closed": true,
+      "autoHiddenBy": "#popup"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "159.0.8154.58",
+  "stopped": true
+}

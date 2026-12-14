@@ -1,0 +1,35 @@
+# Dependencies and temporary tools
+node_modules/
+.terrain/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.err
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.local
+
+# Build, tests, GIS intermediates and video exports
+/dist/
+/.campus-tmp-*/
+/shots/
+/research/gis/work/
+/珞珈漫游*.html
+/*.zip
+/MANIFEST.sha256
+/DELIVERY-SHA256.txt
+/reports/release-index.json
+*.mp4
+*.mov
+*.webm
+*.blend[0-9]*

@@ -1,0 +1,130 @@
+{
+  "endpoints": [
+    "http://127.0.0.1:4188/",
+    "http://127.0.0.1:4288/"
+  ],
+  "phone": true,
+  "size": {
+    "width": 393,
+    "height": 852
+  },
+  "mode": "balanced",
+  "method": "Reduced motion with hidden UI. One independent page per view. RGB absolute errors in the 0–255 range across all pixels and central half-width, half-height crop. Changed fraction counts pixels where the largest channel delta exceeds 10. Inspect PNG pairs as well as reported numbers.",
+  "rows": [
+    {
+      "key": "stadium",
+      "pixelSize": [
+        786,
+        1704
+      ],
+      "mae": 0.00808355931460974,
+      "centerMae": 0.008570364795501878,
+      "max": 136,
+      "changedFraction": 0.00020756430013499147,
+      "rawSHA256": [
+        "b2fc92c4720a45c4a9ab0aa6d32b31464ad6bc3d9be64c1e1489835abaa7968f",
+        "0597b185123b684ebcf48a0b22e2a80f96b7de06fb4f6f0ce17bd46c9fd94dee"
+      ],
+      "images": [
+        "shots/compare-touch/stadium-v2.png",
+        "shots/compare-touch/stadium-v3.png"
+      ]
+    },
+    {
+      "key": "gate",
+      "pixelSize": [
+        786,
+        1704
+      ],
+      "mae": 1.5073252278727496,
+      "centerMae": 1.3821054685477865,
+      "max": 224,
+      "changedFraction": 0.04722013164653741,
+      "rawSHA256": [
+        "e6a9809babaeda2bba4d042bdebb7de125bccbbbcc9f7c111e46e624e3daec2a",
+        "896ffe7027b640f4d8dfabcd53b7197275a3ff6657a70a65666295cfc939f74d"
+      ],
+      "images": [
+        "shots/compare-touch/gate-v2.png",
+        "shots/compare-touch/gate-v3.png"
+      ]
+    },
+    {
+      "key": "admin",
+      "pixelSize": [
+        786,
+        1704
+      ],
+      "mae": 0.0010388170129058205,
+      "centerMae": 0.0007844636379202555,
+      "max": 32,
+      "changedFraction": 0.00003135863527219296,
+      "rawSHA256": [
+        "c7312644b1d73faf8ba78ea89942fea94af97dbb66f340ff7011972325371860",
+        "30eed40c8e9d60c76f369bb48f82f67438bdb561c0bc4bc7859ca89247f29730"
+      ],
+      "images": [
+        "shots/compare-touch/admin-v2.png",
+        "shots/compare-touch/admin-v3.png"
+      ]
+    },
+    {
+      "key": "old",
+      "pixelSize": [
+        786,
+        1704
+      ],
+      "mae": 0.0006104978755768994,
+      "centerMae": 0.0006908854882191083,
+      "max": 16,
+      "changedFraction": 0.00000597307338517961,
+      "rawSHA256": [
+        "252349044253f1464284ba34fd016d7a13bd6555e6d2a03838f565741be200bc",
+        "6266c13ac32f4775794fac3d8c6e6608d896a26299e3ad4ac540e644a9348af9"
+      ],
+      "images": [
+        "shots/compare-touch/old-v2.png",
+        "shots/compare-touch/old-v3.png"
+      ]
+    },
+    {
+      "key": "info",
+      "pixelSize": [
+        786,
+        1704
+      ],
+      "mae": 0.24632183118501794,
+      "centerMae": 0.6714361657647326,
+      "max": 181,
+      "changedFraction": 0.008303318639572805,
+      "rawSHA256": [
+        "b1387dd0a8d59a8c8c99a53b83239909c2bd5d6b45ae0e46f79b5b155fff9ad7",
+        "efbb354679ea6c50b882c8eabac54b85ef4f74499c7ae234f8951b3bcfa3d3d3"
+      ],
+      "images": [
+        "shots/compare-touch/info-v2.png",
+        "shots/compare-touch/info-v3.png"
+      ]
+    },
+    {
+      "key": "bamboo",
+      "pixelSize": [
+        786,
+        1704
+      ],
+      "mae": 0.024959482652203865,
+      "centerMae": 0.058527159564682414,
+      "max": 122,
+      "changedFraction": 0.0003001469376052754,
+      "rawSHA256": [
+        "ccdd7451409c8b879e4533eb4a1dc1f9658c0a03844c8c54b153e3d7751dd9c2",
+        "9eab5228cc2ce86eae26871eb332a04b1b5b462fae75d200bedaff14b71c70eb"
+      ],
+      "images": [
+        "shots/compare-touch/bamboo-v2.png",
+        "shots/compare-touch/bamboo-v3.png"
+      ]
+    }
+  ],
+  "chrome": "159.0.8154.58"
+}

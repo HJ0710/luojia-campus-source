@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "chrome": "159.0.8154.58",
+  "terrainAttempts": 2,
+  "fullTextureAttempts": 2,
+  "errors": [],
+  "failedPaths": [
+    "/terrain/relief.bin",
+    "/materials/granite-color.jpg"
+  ],
+  "mode": "balanced",
+  "interrupted": {
+    "ready": "true",
+    "detail": "false",
+    "missing": "granite-color",
+    "contextLost": false
+  },
+  "recovered": {
+    "ready": "true",
+    "detail": "true",
+    "missing": null,
+    "contextLost": false
+  }
+}

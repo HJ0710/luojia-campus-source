@@ -1,0 +1,130 @@
+{
+  "endpoints": [
+    "http://127.0.0.1:4188/",
+    "http://127.0.0.1:4288/"
+  ],
+  "phone": false,
+  "size": {
+    "width": 1440,
+    "height": 855
+  },
+  "mode": "balanced",
+  "method": "Reduced motion with hidden UI. One independent page per view. RGB absolute errors in the 0–255 range across all pixels and central half-width, half-height crop. Changed fraction counts pixels where the largest channel delta exceeds 10. Inspect PNG pairs as well as reported numbers.",
+  "rows": [
+    {
+      "key": "stadium",
+      "pixelSize": [
+        1440,
+        855
+      ],
+      "mae": 0.022416341780376867,
+      "centerMae": 0.007294911734164071,
+      "max": 12,
+      "changedFraction": 8.122157244964262e-7,
+      "rawSHA256": [
+        "52ca074a4a55fa98d10d0f4ec2978df6fbe62cd9a8cac60ce019523a92c45493",
+        "72b3febb067675225ee6b8239d2ec9d5dfcb425a579ff9d410e7ec8adbfea194"
+      ],
+      "images": [
+        "shots/compare-desktop/stadium-v2.png",
+        "shots/compare-desktop/stadium-v3.png"
+      ]
+    },
+    {
+      "key": "gate",
+      "pixelSize": [
+        1440,
+        855
+      ],
+      "mae": 0.00035791639592809186,
+      "centerMae": 0.00046837140879196955,
+      "max": 14,
+      "changedFraction": 0.000002436647173489279,
+      "rawSHA256": [
+        "2bdfe4cc1b24b02d544d771e51b8c28f556eeb9eb4ae69a364063834fb11ccbc",
+        "a98a24b09d95ba7f51e1b860642c8e30394669cfe71524c2e5d9678807630703"
+      ],
+      "images": [
+        "shots/compare-desktop/gate-v2.png",
+        "shots/compare-desktop/gate-v3.png"
+      ]
+    },
+    {
+      "key": "admin",
+      "pixelSize": [
+        1440,
+        855
+      ],
+      "mae": 0.001007959714100065,
+      "centerMae": 0.0007798978885427484,
+      "max": 43,
+      "changedFraction": 0.00005441845354126056,
+      "rawSHA256": [
+        "9000900c4089d0dceefaf7703f9ea5c161cac9d8e8ffa344fbf8e690d77e4cdf",
+        "4ab94231013e5df850471bd9e311133bbda6cff49c5a4785f4b773b94f72925c"
+      ],
+      "images": [
+        "shots/compare-desktop/admin-v2.png",
+        "shots/compare-desktop/admin-v3.png"
+      ]
+    },
+    {
+      "key": "old",
+      "pixelSize": [
+        1440,
+        855
+      ],
+      "mae": 0.002596653671215075,
+      "centerMae": 0.006937954309449637,
+      "max": 27,
+      "changedFraction": 0.00010721247563352827,
+      "rawSHA256": [
+        "540db43df603ac652cdc7f268cdec09220ad00411bf74dcdedbb2e52a5386b3d",
+        "e73cf58cc6bf8eb80049832fe03d2152d3de5c1adfee0c421102ec26beb9826d"
+      ],
+      "images": [
+        "shots/compare-desktop/old-v2.png",
+        "shots/compare-desktop/old-v3.png"
+      ]
+    },
+    {
+      "key": "info",
+      "pixelSize": [
+        1440,
+        855
+      ],
+      "mae": 0.031809345895603205,
+      "centerMae": 0.12658683800623052,
+      "max": 189,
+      "changedFraction": 0.000297270955165692,
+      "rawSHA256": [
+        "79b43e61cca5eec4c160aa7b587689b03d53034bf731d7f0135e130fcf332a7f",
+        "fd0f35db70499e1d39a97087131700dd85f76d20c4c0783861c379177e2b95b5"
+      ],
+      "images": [
+        "shots/compare-desktop/info-v2.png",
+        "shots/compare-desktop/info-v3.png"
+      ]
+    },
+    {
+      "key": "bamboo",
+      "pixelSize": [
+        1440,
+        855
+      ],
+      "mae": 0.03220733160060645,
+      "centerMae": 0.018191848390446522,
+      "max": 137,
+      "changedFraction": 0.0002696556205328135,
+      "rawSHA256": [
+        "f90f00ab864dc44cb6a60439cd06528a2239f044c6d0ae895a2d65c8e45dbac0",
+        "4711f2fd854811fbdaa79e5fcf9ff048e4a80fd638aa3b91d9bcfe11ef4632b4"
+      ],
+      "images": [
+        "shots/compare-desktop/bamboo-v2.png",
+        "shots/compare-desktop/bamboo-v3.png"
+      ]
+    }
+  ],
+  "chrome": "159.0.8154.58"
+}

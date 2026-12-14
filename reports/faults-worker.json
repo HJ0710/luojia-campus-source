@@ -1,0 +1,268 @@
+{
+  "inject": true,
+  "requests": [
+    {
+      "action": "hold",
+      "path": "/props/motto-inscription.png"
+    },
+    {
+      "action": "hold",
+      "path": "/props/campus-signs.png"
+    },
+    {
+      "action": "fail",
+      "path": "/props/motto-inscription.png"
+    },
+    {
+      "action": "fail",
+      "path": "/props/campus-signs.png"
+    },
+    {
+      "action": "fail",
+      "path": "/props/motto-inscription.png"
+    },
+    {
+      "action": "fail",
+      "path": "/props/campus-signs.png"
+    },
+    {
+      "action": "fail",
+      "path": "/props/motto-inscription.png"
+    },
+    {
+      "action": "fail",
+      "path": "/props/campus-signs.png"
+    },
+    {
+      "action": "ok",
+      "path": "/props/motto-inscription.png"
+    },
+    {
+      "action": "ok",
+      "path": "/props/campus-signs.png"
+    }
+  ],
+  "errors": [],
+  "samples": [
+    {
+      "name": "geometry visible while both sign requests are stalled",
+      "stats": {
+        "active": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院",
+          "图书馆总馆",
+          "万林艺术博物馆"
+        ],
+        "created": 8,
+        "evicted": 4,
+        "discarded": 0,
+        "errors": 0,
+        "highWater": 6,
+        "limit": 9,
+        "pending": 4,
+        "requested": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院",
+          "图书馆总馆",
+          "文理学部第五教学楼",
+          "万林艺术博物馆",
+          "宋卿体育馆"
+        ],
+        "resources": 300,
+        "bytes": 32506878,
+        "worker": false,
+        "fallbacks": 1,
+        "signsPending": 2,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            14,
+            20,
+            19,
+            21,
+            25,
+            26
+          ],
+          "pending": 0,
+          "created": 12,
+          "evicted": 6,
+          "steps": 3,
+          "activeBytes": 4308972,
+          "peakBytes": 6222060,
+          "overviewBytes": 3396558,
+          "triangles": 400466
+        }
+      }
+    },
+    {
+      "name": "gate evicted",
+      "stats": {
+        "active": [
+          "图书馆总馆",
+          "万林艺术博物馆",
+          "行政楼与九一二南看台",
+          "老理学院"
+        ],
+        "created": 11,
+        "evicted": 7,
+        "discarded": 1,
+        "errors": 0,
+        "highWater": 7,
+        "limit": 9,
+        "pending": 2,
+        "requested": [
+          "老理学院",
+          "行政楼与九一二南看台",
+          "老斋舍与老图书馆",
+          "人文馆",
+          "万林艺术博物馆",
+          "图书馆总馆"
+        ],
+        "resources": 397,
+        "bytes": 50429147,
+        "worker": false,
+        "fallbacks": 1,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            20,
+            21,
+            22
+          ],
+          "pending": 0,
+          "created": 18,
+          "evicted": 9,
+          "steps": 7,
+          "activeBytes": 6222060,
+          "peakBytes": 6222060,
+          "overviewBytes": 3396558,
+          "triangles": 489584
+        }
+      }
+    },
+    {
+      "name": "bounded retries exhausted",
+      "stats": {
+        "active": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院",
+          "文理学部第五教学楼",
+          "图书馆总馆",
+          "宋卿体育馆",
+          "万林艺术博物馆"
+        ],
+        "created": 15,
+        "evicted": 9,
+        "discarded": 2,
+        "errors": 0,
+        "highWater": 8,
+        "limit": 9,
+        "pending": 0,
+        "requested": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院",
+          "图书馆总馆",
+          "文理学部第五教学楼",
+          "万林艺术博物馆",
+          "宋卿体育馆"
+        ],
+        "resources": 325,
+        "bytes": 35050368,
+        "worker": false,
+        "fallbacks": 1,
+        "signsPending": 0,
+        "signsFailed": 2,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            14,
+            20,
+            19,
+            21,
+            25,
+            26
+          ],
+          "pending": 0,
+          "created": 21,
+          "evicted": 15,
+          "steps": 9,
+          "activeBytes": 4308972,
+          "peakBytes": 6222060,
+          "overviewBytes": 3396558,
+          "triangles": 400466
+        }
+      }
+    },
+    {
+      "name": "restored",
+      "stats": {
+        "active": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院",
+          "文理学部第五教学楼",
+          "图书馆总馆",
+          "宋卿体育馆",
+          "万林艺术博物馆"
+        ],
+        "created": 15,
+        "evicted": 9,
+        "discarded": 2,
+        "errors": 0,
+        "highWater": 8,
+        "limit": 9,
+        "pending": 0,
+        "requested": [
+          "国立武汉大学牌楼",
+          "当代楼与高等研究院",
+          "图书馆总馆",
+          "文理学部第五教学楼",
+          "万林艺术博物馆",
+          "宋卿体育馆"
+        ],
+        "resources": 325,
+        "bytes": 46977920,
+        "worker": false,
+        "fallbacks": 1,
+        "signsPending": 0,
+        "signsFailed": 0,
+        "terrain": {
+          "backend": "worker",
+          "decimated": true,
+          "tiles": 42,
+          "active": [
+            14,
+            20,
+            19,
+            21,
+            25,
+            26
+          ],
+          "pending": 0,
+          "created": 21,
+          "evicted": 15,
+          "steps": 9,
+          "activeBytes": 4308972,
+          "peakBytes": 6222060,
+          "overviewBytes": 3396558,
+          "triangles": 400466
+        }
+      }
+    }
+  ],
+  "passed": true
+}

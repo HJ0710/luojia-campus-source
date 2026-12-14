@@ -1,0 +1,11 @@
+# Preserve the original bytes used by the delivery SHA-256 manifests.
+* -text
+*.webp binary
+*.png binary
+*.jpg binary
+*.bin binary
+*.npz binary
+*.blend binary
+*.osm linguist-generated=true
+research/gis/overpass.json linguist-generated=true
+reports/*.json linguist-generated=true

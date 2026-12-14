@@ -1,0 +1,886 @@
+{
+  "name": "balanced",
+  "version": "159.0.8154.58",
+  "elapsed": 71.17,
+  "rendered": [
+    {
+      "key": "stadium",
+      "fps": 60,
+      "frames": 189
+    },
+    {
+      "key": "sakura",
+      "fps": 60,
+      "frames": 190
+    },
+    {
+      "key": "bamboo",
+      "fps": 60,
+      "frames": 190
+    },
+    {
+      "key": "hillroad",
+      "fps": 60,
+      "frames": 189
+    },
+    {
+      "key": "stadium2",
+      "fps": 60,
+      "frames": 189
+    }
+  ],
+  "memory": [
+    {
+      "tag": "ready",
+      "t": 6.69,
+      "heapMiB": 179,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "stadium",
+      "t": 15.23,
+      "heapMiB": 243,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "sakura",
+      "t": 19.77,
+      "heapMiB": 200,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "bamboo",
+      "t": 24.91,
+      "heapMiB": 213,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "hillroad",
+      "t": 29.37,
+      "heapMiB": 190,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-stadium",
+      "t": 31.08,
+      "heapMiB": 219,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-admin",
+      "t": 31.43,
+      "heapMiB": 223,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-sakura",
+      "t": 32.08,
+      "heapMiB": 233,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-old",
+      "t": 32.44,
+      "heapMiB": 236,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-gate",
+      "t": 33.31,
+      "heapMiB": 250,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-avenue",
+      "t": 33.68,
+      "heapMiB": 254,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-library",
+      "t": 34.29,
+      "heapMiB": 279,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-museum",
+      "t": 35.17,
+      "heapMiB": 284,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-kunpeng",
+      "t": 35.81,
+      "heapMiB": 295,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-gym",
+      "t": 36.18,
+      "heapMiB": 299,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-osmanthus",
+      "t": 36.53,
+      "heapMiB": 303,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-science",
+      "t": 37.18,
+      "heapMiB": 313,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-mountain",
+      "t": 37.76,
+      "heapMiB": 318,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-info",
+      "t": 38.76,
+      "heapMiB": 234,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-bamboo",
+      "t": 39.34,
+      "heapMiB": 244,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-liesmars",
+      "t": 39.73,
+      "heapMiB": 252,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-xinghu",
+      "t": 40.31,
+      "heapMiB": 231,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-luoyu",
+      "t": 40.94,
+      "heapMiB": 239,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-five",
+      "t": 42.38,
+      "heapMiB": 291,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-east",
+      "t": 42.74,
+      "heapMiB": 297,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-teaching",
+      "t": 43.43,
+      "heapMiB": 236,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-star",
+      "t": 44.03,
+      "heapMiB": 244,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-crossroad",
+      "t": 45.24,
+      "heapMiB": 267,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-bend",
+      "t": 45.86,
+      "heapMiB": 300,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round1-hillroad",
+      "t": 46.21,
+      "heapMiB": 287,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-stadium",
+      "t": 48.3,
+      "heapMiB": 226,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-admin",
+      "t": 48.88,
+      "heapMiB": 230,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-sakura",
+      "t": 49.49,
+      "heapMiB": 240,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-old",
+      "t": 50.08,
+      "heapMiB": 218,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-gate",
+      "t": 51.4,
+      "heapMiB": 273,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-avenue",
+      "t": 51.98,
+      "heapMiB": 253,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-library",
+      "t": 52.91,
+      "heapMiB": 209,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-museum",
+      "t": 53.81,
+      "heapMiB": 241,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-kunpeng",
+      "t": 54.48,
+      "heapMiB": 252,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-gym",
+      "t": 54.84,
+      "heapMiB": 255,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-osmanthus",
+      "t": 55.21,
+      "heapMiB": 259,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-science",
+      "t": 55.84,
+      "heapMiB": 245,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-mountain",
+      "t": 56.43,
+      "heapMiB": 250,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-info",
+      "t": 57.38,
+      "heapMiB": 201,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-bamboo",
+      "t": 57.96,
+      "heapMiB": 210,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-liesmars",
+      "t": 58.34,
+      "heapMiB": 219,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-xinghu",
+      "t": 58.7,
+      "heapMiB": 222,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-luoyu",
+      "t": 59.33,
+      "heapMiB": 230,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-five",
+      "t": 61,
+      "heapMiB": 281,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-east",
+      "t": 61.58,
+      "heapMiB": 267,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-teaching",
+      "t": 62.43,
+      "heapMiB": 240,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-star",
+      "t": 63.01,
+      "heapMiB": 248,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-crossroad",
+      "t": 64.18,
+      "heapMiB": 269,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-bend",
+      "t": 64.85,
+      "heapMiB": 304,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "round2-hillroad",
+      "t": 65.21,
+      "heapMiB": 290,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    },
+    {
+      "tag": "stadium2",
+      "t": 71.17,
+      "heapMiB": 218,
+      "contexts": 0,
+      "mode": "false",
+      "width": 1440,
+      "height": 855
+    }
+  ],
+  "counters": [
+    {
+      "stage": "blank",
+      "t": 2.56,
+      "dedicatedMiB": 49
+    },
+    {
+      "stage": "initialization",
+      "t": 3.56,
+      "dedicatedMiB": 55
+    },
+    {
+      "stage": "initialization",
+      "t": 4.57,
+      "dedicatedMiB": 297
+    },
+    {
+      "stage": "initialization",
+      "t": 5.58,
+      "dedicatedMiB": 543
+    },
+    {
+      "stage": "initialization",
+      "t": 6.6,
+      "dedicatedMiB": 685
+    },
+    {
+      "stage": "route",
+      "t": 7.61,
+      "dedicatedMiB": 695
+    },
+    {
+      "stage": "route",
+      "t": 8.62,
+      "dedicatedMiB": 696
+    },
+    {
+      "stage": "route",
+      "t": 9.64,
+      "dedicatedMiB": 704
+    },
+    {
+      "stage": "route",
+      "t": 10.65,
+      "dedicatedMiB": 731
+    },
+    {
+      "stage": "stadium",
+      "t": 11.65,
+      "dedicatedMiB": 685
+    },
+    {
+      "stage": "stadium",
+      "t": 12.66,
+      "dedicatedMiB": 684
+    },
+    {
+      "stage": "stadium",
+      "t": 13.67,
+      "dedicatedMiB": 563
+    },
+    {
+      "stage": "stadium",
+      "t": 14.68,
+      "dedicatedMiB": 552
+    },
+    {
+      "stage": "stadium",
+      "t": 15.68,
+      "dedicatedMiB": 650
+    },
+    {
+      "stage": "sakura",
+      "t": 16.7,
+      "dedicatedMiB": 678
+    },
+    {
+      "stage": "sakura",
+      "t": 17.71,
+      "dedicatedMiB": 605
+    },
+    {
+      "stage": "sakura",
+      "t": 18.71,
+      "dedicatedMiB": 548
+    },
+    {
+      "stage": "sakura",
+      "t": 19.72,
+      "dedicatedMiB": 548
+    },
+    {
+      "stage": "sakura",
+      "t": 20.74,
+      "dedicatedMiB": 669
+    },
+    {
+      "stage": "bamboo",
+      "t": 21.74,
+      "dedicatedMiB": 684
+    },
+    {
+      "stage": "bamboo",
+      "t": 22.76,
+      "dedicatedMiB": 661
+    },
+    {
+      "stage": "bamboo",
+      "t": 23.77,
+      "dedicatedMiB": 545
+    },
+    {
+      "stage": "bamboo",
+      "t": 24.78,
+      "dedicatedMiB": 545
+    },
+    {
+      "stage": "hillroad",
+      "t": 25.8,
+      "dedicatedMiB": 640
+    },
+    {
+      "stage": "hillroad",
+      "t": 26.8,
+      "dedicatedMiB": 617
+    },
+    {
+      "stage": "hillroad",
+      "t": 27.81,
+      "dedicatedMiB": 517
+    },
+    {
+      "stage": "hillroad",
+      "t": 28.82,
+      "dedicatedMiB": 517
+    },
+    {
+      "stage": "round1",
+      "t": 29.84,
+      "dedicatedMiB": 614
+    },
+    {
+      "stage": "round1",
+      "t": 30.85,
+      "dedicatedMiB": 678
+    },
+    {
+      "stage": "round1",
+      "t": 31.86,
+      "dedicatedMiB": 681
+    },
+    {
+      "stage": "round1",
+      "t": 32.88,
+      "dedicatedMiB": 706
+    },
+    {
+      "stage": "round1",
+      "t": 33.89,
+      "dedicatedMiB": 734
+    },
+    {
+      "stage": "round1",
+      "t": 34.89,
+      "dedicatedMiB": 736
+    },
+    {
+      "stage": "round1",
+      "t": 35.91,
+      "dedicatedMiB": 722
+    },
+    {
+      "stage": "round1",
+      "t": 36.91,
+      "dedicatedMiB": 712
+    },
+    {
+      "stage": "round1",
+      "t": 37.93,
+      "dedicatedMiB": 716
+    },
+    {
+      "stage": "round1",
+      "t": 38.94,
+      "dedicatedMiB": 740
+    },
+    {
+      "stage": "round1",
+      "t": 39.95,
+      "dedicatedMiB": 754
+    },
+    {
+      "stage": "round1",
+      "t": 40.96,
+      "dedicatedMiB": 715
+    },
+    {
+      "stage": "round1",
+      "t": 41.97,
+      "dedicatedMiB": 705
+    },
+    {
+      "stage": "round1",
+      "t": 42.99,
+      "dedicatedMiB": 704
+    },
+    {
+      "stage": "round1",
+      "t": 44,
+      "dedicatedMiB": 722
+    },
+    {
+      "stage": "round1",
+      "t": 45.01,
+      "dedicatedMiB": 739
+    },
+    {
+      "stage": "round1",
+      "t": 46.02,
+      "dedicatedMiB": 723
+    },
+    {
+      "stage": "round2",
+      "t": 47.03,
+      "dedicatedMiB": 685
+    },
+    {
+      "stage": "round2",
+      "t": 48.04,
+      "dedicatedMiB": 715
+    },
+    {
+      "stage": "round2",
+      "t": 49.05,
+      "dedicatedMiB": 685
+    },
+    {
+      "stage": "round2",
+      "t": 50.06,
+      "dedicatedMiB": 693
+    },
+    {
+      "stage": "round2",
+      "t": 51.06,
+      "dedicatedMiB": 731
+    },
+    {
+      "stage": "round2",
+      "t": 52.08,
+      "dedicatedMiB": 721
+    },
+    {
+      "stage": "round2",
+      "t": 53.09,
+      "dedicatedMiB": 716
+    },
+    {
+      "stage": "round2",
+      "t": 54.1,
+      "dedicatedMiB": 701
+    },
+    {
+      "stage": "round2",
+      "t": 55.11,
+      "dedicatedMiB": 712
+    },
+    {
+      "stage": "round2",
+      "t": 56.11,
+      "dedicatedMiB": 711
+    },
+    {
+      "stage": "round2",
+      "t": 57.12,
+      "dedicatedMiB": 720
+    },
+    {
+      "stage": "round2",
+      "t": 58.12,
+      "dedicatedMiB": 745
+    },
+    {
+      "stage": "round2",
+      "t": 59.13,
+      "dedicatedMiB": 726
+    },
+    {
+      "stage": "round2",
+      "t": 60.14,
+      "dedicatedMiB": 713
+    },
+    {
+      "stage": "round2",
+      "t": 61.15,
+      "dedicatedMiB": 722
+    },
+    {
+      "stage": "round2",
+      "t": 62.15,
+      "dedicatedMiB": 721
+    },
+    {
+      "stage": "round2",
+      "t": 63.16,
+      "dedicatedMiB": 741
+    },
+    {
+      "stage": "round2",
+      "t": 64.18,
+      "dedicatedMiB": 749
+    },
+    {
+      "stage": "round2",
+      "t": 65.19,
+      "dedicatedMiB": 730
+    },
+    {
+      "stage": "round2",
+      "t": 66.2,
+      "dedicatedMiB": 689
+    },
+    {
+      "stage": "stadium2",
+      "t": 67.21,
+      "dedicatedMiB": 706
+    },
+    {
+      "stage": "stadium2",
+      "t": 68.21,
+      "dedicatedMiB": 688
+    },
+    {
+      "stage": "stadium2",
+      "t": 69.23,
+      "dedicatedMiB": 570
+    },
+    {
+      "stage": "stadium2",
+      "t": 70.24,
+      "dedicatedMiB": 552
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "maxHeap": 318,
+    "dedicated": 754,
+    "baseline": 49
+  }
+}

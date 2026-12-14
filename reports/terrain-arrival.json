@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "cases": [
+    "early",
+    "earlyFailed",
+    "reliefFirst",
+    "reliefLast",
+    "offline",
+    "legacy",
+    "denied",
+    "messageError",
+    "timeout",
+    "missingOverview",
+    "missingRequired",
+    "overviewStalled",
+    "requiredStalled"
+  ],
+  "opened": 12,
+  "closed": 12,
+  "sha256": "cfe4888670dcaf2ba6c075f065132728323a42b629b0cfa0d2ba714753036c54"
+}
