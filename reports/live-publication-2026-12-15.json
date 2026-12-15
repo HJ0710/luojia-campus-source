@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-15",
+  "timeZone": "Asia/Shanghai",
+  "createdAt": "2026-12-15T04:41:30.307Z",
+  "purpose": "Live verification of the first public iteration",
+  "version": "3.0.0",
+  "url": "https://lucyio02-dev.github.io/luojia-campus/",
+  "verifiedContentCommit": "b2a6f4182fa06d53e0567bebc05c55ca77fc93d7",
+  "pagesBuild": {
+    "status": "built",
+    "commit": "b2a6f4182fa06d53e0567bebc05c55ca77fc93d7"
+  },
+  "assets": {
+    "httpStatus": 200,
+    "javascript": {
+      "path": "assets/index-UeLNEuit.js",
+      "sha256": "ed8d13dfe35474b4449256b71782c808c3d7424944e1931074bce58a44506ed2",
+      "matchesReleaseIndex": true
+    },
+    "css": {
+      "path": "assets/index-DSOgfWj7.css",
+      "byteIdenticalToPublishedCheckout": true
+    },
+    "nojekyllHTTP": 200,
+    "tourHTTP": 200
+  },
+  "browser": {
+    "name": "Chrome",
+    "version": "159.0.8154.58",
+    "method": "Live public HTTPS URL; independent fresh Playwright browser context for each device; balanced default quality. Touch is desktop-browser emulation, not a physical phone."
+  },
+  "interaction": {
+    "command": "npm test with TEST_URL set to the live public URL",
+    "passed": true,
+    "errors": [],
+    "devices": [
+      {
+        "type": "desktop",
+        "viewport": [
+          1440,
+          855
+        ],
+        "drawingBuffer": [
+          1440,
+          855
+        ],
+        "rotatedDrawingBuffer": null,
+        "firstReadyMs": 6237,
+        "heapMiB": 252,
+        "httpRequests": 73,
+        "liteRequests": 0,
+        "geodataExportBytes": 5974615,
+        "photoExportBytes": 2389728,
+        "passed": true
+      },
+      {
+        "type": "touch",
+        "viewport": [
+          393,
+          852
+        ],
+        "drawingBuffer": [
+          707,
+          1533
+        ],
+        "rotatedDrawingBuffer": [
+          1533,
+          707
+        ],
+        "firstReadyMs": 4755,
+        "heapMiB": 247,
+        "httpRequests": 62,
+        "liteRequests": 0,
+        "geodataExportBytes": null,
+        "photoExportBytes": null,
+        "passed": true
+      }
+    ]
+  },
+  "campusReview": {
+    "locationCount": 25,
+    "desktopWalkableStops": 25,
+    "desktopViewCaptures": 25,
+    "handheldViewCaptures": 25,
+    "nearestLandmarkStreamingAndEvictionChecked": true,
+    "errors": 0,
+    "record": "pre-publication geometric review report"
+  },
+  "performance": {
+    "liveFreshContextReadyMs": {
+      "desktop": 6237,
+      "touchEmulation": 4755,
+      "note": "Single-run public-route observations; not a controlled speed benchmark."
+    },
+    "controlledLimitedNetworkBaseline": {
+      "downloadMbps": 20,
+      "latencyMs": 80,
+      "runsPerCase": 2,
+      "coldReadyMedianMs": {
+        "desktop": [
+          5216.5,
+          5486.5
+        ],
+        "touchEmulation": [
+          5129.5,
+          5295.5
+        ]
+      },
+      "touchDetailReadyMedianMs": [
+        6958.5,
+        7138.5
+      ]
+    },
+    "coldStartGoalMs": 3000,
+    "goalAchieved": false,
+    "nextStep": "Measure and optimize first-entry terrain transfer and initialization as a separate iteration."
+  },
+  "limits": [
+    "No physical iPhone or Android handset was tested; device-specific WebGL performance, memory pressure and thermals are unknown.",
+    "Landmark dimensions remain a photographic and map-based reconstruction, not a new survey-grade field measurement.",
+    "The public static app and independent tour page passed response, asset and browser checks."
+  ]
+}
