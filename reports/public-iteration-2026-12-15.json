@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-15",
+  "timeZone": "Asia/Shanghai",
+  "createdAt": "2026-12-15T04:01:24.540Z",
+  "purpose": "pre-publication test evidence for the 2026-12-15 public iteration",
+  "sourceBaseCommit": "325cb69321b6214d71db3f77ec33b98b05fae15f",
+  "previouslyPublishedSiteCommit": "1f325add6e5a3ab586628e43ff364cf70b74cb8f",
+  "publicURL": "https://lucyio02-dev.github.io/luojia-campus/",
+  "tests": {
+    "productionBuild": {
+      "passed": true,
+      "command": "npm run build",
+      "sourceJS": "assets/index-UeLNEuit.js"
+    },
+    "offlineBrowser": {
+      "passed": true,
+      "devices": [
+        {
+          "device": "desktop",
+          "viewport": [
+            1440,
+            855
+          ],
+          "mode": "balanced",
+          "backing": [
+            1440,
+            855
+          ],
+          "httpRequests": 0,
+          "liteRequests": 0,
+          "passed": true
+        },
+        {
+          "device": "touch",
+          "viewport": [
+            393,
+            852
+          ],
+          "mode": "balanced",
+          "backing": [
+            707,
+            1533
+          ],
+          "httpRequests": 0,
+          "liteRequests": 0,
+          "passed": true
+        }
+      ]
+    },
+    "sitePreview": {
+      "passed": true,
+      "devices": [
+        {
+          "device": "desktop",
+          "viewport": [
+            1440,
+            855
+          ],
+          "mode": "balanced",
+          "backing": [
+            1440,
+            855
+          ],
+          "httpRequests": 73,
+          "liteRequests": 0,
+          "passed": true
+        },
+        {
+          "device": "touch",
+          "viewport": [
+            393,
+            852
+          ],
+          "mode": "balanced",
+          "backing": [
+            707,
+            1533
+          ],
+          "httpRequests": 62,
+          "liteRequests": 0,
+          "passed": true
+        }
+      ]
+    },
+    "landmarks": {
+      "passed": true,
+      "locations": 25,
+      "desktopViewAndWalkCaptures": 25,
+      "handheldViewCaptures": 25,
+      "returnCapture": true,
+      "walkableFeet": 25,
+      "landmarkFactoryCount": 19,
+      "streamEvictions": 66,
+      "javaScriptAndWebGLErrors": 0,
+      "record": "local shots/dec15-final/views.json (source workspace only)"
+    },
+    "startup": {
+      "method": "Chrome 159 automation on local production preview; balanced quality; two cold and two warm runs per case; touch is desktop Chrome emulation; 20 Mbps down and 80 ms emulated latency for limited cases.",
+      "cases": 32,
+      "failures": 0,
+      "representative": {
+        "desktopStadiumColdLimited": {
+          "runs": 2,
+          "readyMs": {
+            "median": 5486.5,
+            "worst": 5519
+          },
+          "detailReadyMs": {
+            "median": 6812.5,
+            "worst": 6831
+          },
+          "longestTaskMs": {
+            "median": 503.5,
+            "worst": 544
+          },
+          "transferBytes": {
+            "median": 10909150.5,
+            "worst": 11054038
+          }
+        },
+        "handheldStadiumColdLimited": {
+          "runs": 2,
+          "readyMs": {
+            "median": 5295.5,
+            "worst": 5301
+          },
+          "detailReadyMs": {
+            "median": 7138.5,
+            "worst": 7151
+          },
+          "longestTaskMs": {
+            "median": 416,
+            "worst": 439
+          },
+          "transferBytes": {
+            "median": 9839378,
+            "worst": 9839378
+          }
+        },
+        "handheldInfoColdLimited": {
+          "runs": 2,
+          "readyMs": {
+            "median": 5129.5,
+            "worst": 5167
+          },
+          "detailReadyMs": {
+            "median": 6958.5,
+            "worst": 6991
+          },
+          "longestTaskMs": {
+            "median": 406,
+            "worst": 429
+          },
+          "transferBytes": {
+            "median": 9668600,
+            "worst": 9668600
+          }
+        },
+        "handheldStadiumWarmLimited": {
+          "runs": 2,
+          "readyMs": {
+            "median": 2176,
+            "worst": 2201
+          },
+          "detailReadyMs": {
+            "median": 3172,
+            "worst": 3236
+          },
+          "longestTaskMs": {
+            "median": 323.5,
+            "worst": 342
+          },
+          "transferBytes": {
+            "median": 8100,
+            "worst": 8100
+          }
+        }
+      },
+      "note": "Measured data is a release baseline, not evidence of improvement. The under-3-second cold-start target is not yet met under the emulated limited network."
+    }
+  },
+  "limits": [
+    "No physical iPhone or Android handset was tested; WebGL frame rate, heat and memory under sustained use remain unverified.",
+    "Render comparisons validate consistency and landmark streaming, not survey-grade geometric accuracy.",
+    "This candidate test report records local production-preview checks, not GitHub Pages build completion or physical handset tests."
+  ]
+}
