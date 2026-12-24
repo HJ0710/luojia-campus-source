@@ -70,6 +70,7 @@ h1{font:500 clamp(31px,2.78vw,49px)/1.24 var(--serif);letter-spacing:.12em;margi
 #dock button:first-child{padding-left:18px}
 #dock button:hover,#running button:hover,#dock button[aria-expanded=true]{background:#ffffff21}
 #dock button[aria-pressed=true],#audio[aria-pressed=true]{color:#ffe2af}
+#perspective[hidden]+div{display:none}
 #guide svg{fill:#fff;width:16px;stroke-width:1.65}
 #hint{position:absolute;bottom:calc(100% + 16px);width:100%;text-align:center;font-weight:400;letter-spacing:.065em;text-shadow:0 1px 5px #0009;white-space:nowrap;font-size:12px;transition:opacity .52s}
 #hint span{display:inline-flex;align-items:center}
@@ -139,7 +140,8 @@ h1{font:500 clamp(31px,2.78vw,49px)/1.24 var(--serif);letter-spacing:.12em;margi
   #dock{padding:5px 7px;gap:0;justify-content:space-evenly;width:min(92vw,435px);border-radius:32px}
   #dock button,#dock button:first-child{padding:0 7px;font-size:12px;gap:5px;height:41px}
   #dock button svg{width:16px;height:16px}
-  #dock #shot span{display:none}
+  #dock #shot span,#dock #perspective svg{display:none}
+  #dock #perspective span{color:var(--accent)}
   #dock>div{margin:0 2px}
   #hint{bottom:calc(100% + 13px);font-size:11px}
   .caption{bottom:auto;top:calc(81px + env(safe-area-inset-top))}.name{margin-top:3px;gap:3px}
@@ -360,6 +362,10 @@ body.rotated{
 .wide .runline,.wide #walking #walkMap{flex:1;min-width:0}
 .wide #dock button,.wide #dock button:first-child{height:37px;gap:5px;font-size:12px;padding:0 7px}
 .wide #dock button svg{width:16px;height:16px}
+.wide #dock #shot span,.wide #dock #perspective svg{display:none}
+@media(max-width:390px){
+  #dock #guide svg,#dock #places svg{display:none}
+}
 .wide #mini{width:61px}
 .wide #radar{bottom:24px;right:18px}
 .wide #compass{top:-3px;right:-2px;width:20px;height:20px;font-size:8px}

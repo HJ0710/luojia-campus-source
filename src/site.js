@@ -10,6 +10,7 @@ import {bridges} from './campus/crossings.js';
 import {streets} from './streets.js';
 import {avenueFloor} from './campus/avenue-floor.js';
 import {fallingCherry} from './campus/blossoms.js';
+import {createPlayer} from './player.js';
 import {runners} from './campus/runners.js';
 import {sports} from './sports.js';
 import {stoneGrain} from './core.js';
@@ -49,6 +50,7 @@ export async function makeSite(scene,assets,time,geography,sky,progress,{camera,
   const world=await geography;
   initNavigation(world,structures);world.stream=stream;
   const updates=world.visualUpdates=[];
+  world.player=createPlayer(scene,sky);
   const control=attach(world);
   const ground=addGround(scene,world,assets,sky,time,shaderStore),terrain=ground.userData.stream;
   stream.bindTerrain(terrain);

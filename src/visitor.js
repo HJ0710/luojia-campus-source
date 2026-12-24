@@ -47,23 +47,69 @@ export function clipAt(t){
 export function visitor(camera,canvas,world,events){
   let yaw=0,pitch=0,zoom=49,targetFov=49,flying=true,active=0,moved=false;
   let tour=null,way=null,bob=0,velocity=v(0,0,0),navTime=0,infoTime=0,speedRate=2;
-  let savedGround=null,agl=70,changed=false;
-  const stick={x:0,y:0},held=new Set(),p=camera.position;
+  let savedGround=null,agl=70,thirdPerson=true,heading=0,boom=Infinity;
+  // Navigation always owns the eye point, even when the lens trails behind.
+  const stick={x:0,y:0},held=new Set(),p=v(0,0,0);
   const nav=buildNav(world),ray=new T.Raycaster();
   world.router=nav;
   const H=world.elevation;
   const up=v(0,1,0),desired=v(0,0,0);
-  function updateCamera(){
-    camera.rotation.set(pitch,yaw,0,'YXZ');
-    if(abs(camera.fov-zoom)>.001){camera.fov=zoom;camera.updateProjectionMatrix()}
-
+  function updateCamera(dt=0,pace=0){
+    let tilt=pitch,fov=zoom;
+    camera.position.copy(p);
+    if(flying||tour){
+      world.player.hide();
+      boom=Infinity
+    }else{
+      const foot=H(p.x,p.z);
+      let first=!thirdPerson;
+      if(thirdPerson){
+        // The shoulder pivot sits above the chest. Pitch orbits the pivot,
+        // leaving room below the shoes for the touch controls.
+        tilt=clamp(pitch-.19,-1.19,.26);
+        fov=clamp(zoom,40,82);
+        const range=clamp(4.6+(55-fov)*.04,3.15,5.2);
+        const offset=.37*min(1,camera.aspect);
+        const dx=sin(yaw)*cos(tilt)+offset*cos(yaw)/range;
+        const dz=cos(yaw)*cos(tilt)-offset*sin(yaw)/range;
+        const pivot=p.y-EYE+1.39;
+        let limit=range;
+        for(let i=1,n=Math.ceil(range/.2);i<=n;i++){
+          const distance=range*i/n,x=p.x+dx*distance,z=p.z+dz*distance;
+          if(!world.walkable(x,z,.13)||H(x,z)+.26>pivot-sin(tilt)*distance){
+            limit=max(0,distance-.29);break
+          }
+        }
+        // Pull in immediately at an obstacle and ease back only once clear.
+        boom=limit<boom?limit:mix(boom,limit,1-exp(-dt*7));
+        if(boom<.79){first=true;tilt=pitch}
+        else camera.position.set(p.x+dx*boom,pivot-sin(tilt)*boom,p.z+dz*boom)
+      }else boom=Infinity;
+      if(first){
+        // Head hidden, body and feet still visible when looking down.
+        camera.position.y+=.015*sin(bob)*min(1,pace/2);
+        camera.position.x-=sin(yaw)*.115;
+        camera.position.z-=cos(yaw)*.115
+      }
+      world.player.update(p,foot,first?yaw:heading,pace,dt,first)
+    }
+    camera.rotation.set(tilt,yaw,0,'YXZ');
+    if(abs(camera.fov-fov)>.001){camera.fov=fov;camera.updateProjectionMatrix()}
+  }
+  function toggleView(){
+    if(tour||flying){events.toast('步行时可切换视角');return}
+    thirdPerson=!thirdPerson;
+    if(thirdPerson){heading=yaw;pitch=clamp(pitch,-1,.45)}
+    events.view(thirdPerson);
+    events.toast(thirdPerson?'第三人称':'第一人称');
+    updateCamera()
   }
   function orientToward(aim,fov,adapt=true){
     const dx=aim[0]-p.x,dz=aim[2]-p.z;
     yaw=Math.atan2(-dx,-dz);pitch=Math.atan2(aim[1]-p.y,Math.hypot(dx,dz));
     const vertical=adapt?clamp((1.32-camera.aspect)/.81,0,1):0;
     zoom=targetFov=clamp(fov+vertical*(flying?17:22),25,87);
-    updateCamera()
+    heading=yaw;boom=Infinity;updateCamera()
   }
   function label(i,force=false){
     if(i!==active||force){active=i;events.locate(i,flying)}
@@ -90,7 +136,7 @@ export function visitor(camera,canvas,world,events){
     tour=null;events.tour(null);events.fade(0);flying=p.y>H(p.x,p.z)+3.4||!world.walkable(p.x,p.z);
     if(!flying)p.y=H(p.x,p.z)+EYE;
     else agl=max(3.0,p.y-H(p.x,p.z));
-    label(active,true);moved=true
+    heading=yaw;label(active,true);moved=true;updateCamera()
   }
   function interrupt(){
     stopTour();stopWay();moved=true;events.acting()
@@ -116,7 +162,7 @@ export function visitor(camera,canvas,world,events){
         const pt=nav.nearest(p.x,p.z,75,true);if(!pt){events.toast('此处无法落地，试试附近的道路');return}
         p.set(pt.x,H(pt.x,pt.z)+EYE,pt.z);pitch=.025;zoom=targetFov=59
       }
-      flying=false;savedGround=null
+      flying=false;savedGround=null;heading=yaw
     }
     label(active,true);updateCamera();events.move?.(true)
   }
@@ -149,7 +195,7 @@ export function visitor(camera,canvas,world,events){
     if(!pos){events.toast('附近没有适合步行的路面');return false}
     interrupt();resetInput();savedGround=null;
     flying=false;p.set(pos.x,H(pos.x,pos.z)+EYE,pos.z);
-    yaw=yaw0??yaw;pitch=.02;zoom=targetFov=58;
+    yaw=heading=yaw0??yaw;boom=Infinity;pitch=.02;zoom=targetFov=58;
     locate();label(active,true);updateCamera();events.move?.(true);return true
   }
   function walkTo(target,title='',index=-1,follow=true){
@@ -207,8 +253,7 @@ export function visitor(camera,canvas,world,events){
         pitch=mix(pitch,clamp(incline*.6,-.24,.285)+.017,1-exp(-dt*5.5))
       }
     }
-    bob+=3.14*shift;
-    p.y=H(p.x,p.z)+EYE+.009*sin(bob);
+    p.y=H(p.x,p.z)+EYE;
     if(way.done>=way.length-.008){
       const goal=way.index,notify=way.follow,trail=way.trail;
       stopWay();if(goal>=0){
@@ -233,6 +278,8 @@ export function visitor(camera,canvas,world,events){
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.target?.tagName==='INPUT'&&e.code!=='Escape')return;
     if(e.code==='Space'&&e.target.closest?.('button')&&e.target.matches(':focus-visible'))return;
+    if(e.code==='KeyL'&&!events.isModal()&&!e.repeat){toggleMouse();return}
+    if(e.code==='Escape'&&locked()){releaseMouse();return}
     if(keys.includes(e.code)&&!events.isModal()){
       e.preventDefault();interrupt();held.add(e.code)
     }else if(!e.repeat)events.key(e)
@@ -243,6 +290,7 @@ export function visitor(camera,canvas,world,events){
   function endLook(){pointer=null;canvas.classList.remove('dragging')}
   function endTilt(){joyId=null;stick.x=stick.y=0;knob.style.transform='none'}
   function resetInput(){
+    releaseMouse();
     held.clear();velocity.set(0,0,0);
     if(pointer&&canvas.hasPointerCapture(pointer.id))canvas.releasePointerCapture(pointer.id);
     if(joyId!=null&&joy.hasPointerCapture(joyId))joy.releasePointerCapture(joyId);
@@ -250,7 +298,31 @@ export function visitor(camera,canvas,world,events){
   }
   addEventListener('blur',resetInput);
   addEventListener('campusorientationchange',resetInput);
+  const locked=()=>document.pointerLockElement===canvas;
+  function releaseMouse(){if(locked())document.exitPointerLock()}
+  function toggleMouse(){
+    if(locked()){releaseMouse();return}
+    if(flying||tour){events.toast('步行时可开启鼠标跟随');return}
+    if(!canvas.requestPointerLock){events.toast('请按住鼠标拖动环顾');return}
+    if(events.dismiss())return;
+    interrupt();endLook();canvas.focus({preventScroll:true});
+    canvas.requestPointerLock()?.catch(()=>events.toast('请按住鼠标拖动环顾'))
+  }
+  document.addEventListener('pointerlockchange',()=>{
+    if(locked())events.toast('移动鼠标环顾，按 Esc 释放光标');
+    else endLook()
+  });
+  function turn(dx,dy){
+    const rate=zoom*RAD/Math.max(340,canvas.clientHeight)*1.26;
+    const shoulder=thirdPerson&&!flying;
+    yaw+=dx*rate;pitch=clamp(pitch+dy*rate,shoulder?-1:-1.48,shoulder?.45:1.43);
+    updateCamera()
+  }
+  document.addEventListener('mousemove',e=>{
+    if(locked()&&!events.isModal())turn(-e.movementX,-e.movementY)
+  });
   canvas.addEventListener('pointerdown',e=>{
+    if(locked())return;
     if(e.button!==0||pointer)return;
     if(events.dismiss())return;
     canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
@@ -261,9 +333,7 @@ export function visitor(camera,canvas,world,events){
     const {x,y}=localPoint(e,canvas),dx=x-pointer.x,dy=y-pointer.y;
     if(!pointer.drag&&Math.hypot(dx,dy)<4)return;
     if(!pointer.drag){interrupt();pointer.drag=true;canvas.classList.add('dragging')}
-    const rate=zoom*RAD/Math.max(340,canvas.clientHeight)*1.26;
-    yaw+=dx*rate;pitch=clamp(pitch+dy*rate,-1.48,1.43);pointer.x=x;pointer.y=y;
-    updateCamera()
+    turn(dx,dy);pointer.x=x;pointer.y=y
   });
   canvas.addEventListener('pointerup',e=>{
     if(pointer?.id!==e.pointerId)return;
@@ -273,12 +343,12 @@ export function visitor(camera,canvas,world,events){
   for(const type of ['lostpointercapture','pointercancel'])canvas.addEventListener(type,e=>{if(pointer?.id===e.pointerId)endLook()});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   canvas.addEventListener('wheel',e=>{
-    e.preventDefault();interrupt();targetFov=clamp(targetFov+e.deltaY*.029,23,84)
+    e.preventDefault();interrupt();targetFov=clamp(targetFov+e.deltaY*.029,!flying&&thirdPerson?40:23,84)
   },{passive:false});
   function tilt(e){
     if(e.pointerId!==joyId)return;
     const point=localPoint(e,joy),x=point.x-joy.offsetWidth/2,y=point.y-joy.offsetHeight/2;
-    const div=Math.max(31,Math.hypot(x,y));stick.x=x/div;stick.y=y/div;
+    const div=Math.max(joy.offsetWidth*.43,Math.hypot(x,y));stick.x=x/div;stick.y=y/div;
     knob.style.transform='translate('+stick.x*27+'px,'+stick.y*27+'px)'
   }
   joy.addEventListener('pointerdown',e=>{if(joyId!=null||e.button!==0||events.dismiss())return;interrupt();joyId=e.pointerId;joy.setPointerCapture(e.pointerId);tilt(e)});
@@ -291,12 +361,13 @@ export function visitor(camera,canvas,world,events){
   }
   function step(dt){
     if(events.isModal())return;
+    const startX=p.x,startZ=p.z,wasTour=!!tour;
     navTime-=dt;infoTime-=dt;
     if(tour){reel(dt)}
     else if(way)walkStep(dt);
     else{
-      const rapid=axisKeys('ShiftLeft','ShiftRight');
-      const speed=flying?(rapid?109:41):(rapid?9.05:3.34);
+      const rapid=axisKeys('ShiftLeft','ShiftRight')||(!flying&&hypot(stick.x,stick.y)>.96);
+      const speed=flying?(rapid?109:41):(rapid?5.1:1.86);
       const ax=stick.x+axisKeys('KeyD','ArrowRight')-axisKeys('KeyA','ArrowLeft');
       const az=stick.y+axisKeys('KeyS','ArrowDown')-axisKeys('KeyW','ArrowUp');
       desired.set(ax,0,az);if(desired.length()>1)desired.normalize();desired.applyAxisAngle(up,yaw).multiplyScalar(speed);
@@ -319,26 +390,35 @@ export function visitor(camera,canvas,world,events){
           else if(canStep(x,p.z,oldY))p.x=x;
           else if(canStep(p.x,z,oldY))p.z=z
         }
-        bob+=hypot(dx,dz)*3.2;
+
         const foot=H(p.x,p.z);
-        const height=foot+EYE+sin(bob)*.013*min(1,velocity.length()/2.85);
+        const height=foot+EYE;
         p.y=clamp(mix(p.y,height,1-exp(-dt*23)),foot+EYE-.105,foot+EYE+.105)
       }
     }
     if(moved&&infoTime<=0&&!tour){locate();infoTime=.45}
     if(navTime<=0){events.move?.(false);if(way)events.route(way);navTime=.122}
-    zoom=mix(zoom,targetFov,1-exp(-dt*12));updateCamera()
+    const dx=p.x-startX,dz=p.z-startZ;
+    const pace=dt&&!flying&&!wasTour?hypot(dx,dz)/dt:0;
+    if(pace>.03){
+      heading+=difference(heading,atan2(-dx,-dz))*(1-exp(-dt*16));
+      bob+=min(pace,5)*dt*3.1
+    }
+    zoom=mix(zoom,targetFov,1-exp(-dt*12));updateCamera(dt,pace)
   }
-  const initial=byKey[new URLSearchParams(location.search).get('view')]??0;
-  visit(initial);
-  return {visit,step,stopTour,toggleTour,resetInput,teleport,walkTo,stopWay,takeFlight,nav,pose,
+  const query=new URLSearchParams(location.search);
+  const initial=byKey[query.get('view')]??0;
+  visit(initial,!query.has('view'));
+  events.view(thirdPerson);
+  return {visit,step,toggleView,stopTour,toggleTour,resetInput,teleport,walkTo,stopWay,takeFlight,nav,pose,
+    get position(){return p},get thirdPerson(){return thirdPerson},
     follow,get touring(){return tour},get index(){return active},get aerial(){return flying},get yaw(){return yaw},
     get pitch(){return pitch},get route(){return way},get duration(){return duration},
     walkToView(i){const a=views[i];return walkTo({x:a.walk[0],z:a.walk[1]},a.name,i,true)},
     toggleRoute(){if(way){way.paused=!way.paused;events.route(way)}},
     cycleRate(){if(way){way.rate=way.rate===1?2:way.rate===2?4:1;if(!way.trail?.lap)speedRate=way.rate;events.route(way)}},
     raise(k){if(flying){agl=clamp(agl+k,5.7,358);moved=true}},
-    resize(){if(!moved&&!tour)pose(active)},
+    resize(){if(!moved&&!tour)pose(active,!flying);else updateCamera()},
     focusNorth(){interrupt();yaw=0;pitch=flying?-.69:.062;updateCamera()}
   }
 }

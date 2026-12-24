@@ -2,7 +2,7 @@ import dataGuide from '../DATA.md?raw';
 import credits from '../REFERENCES.md?raw';
 import {zipSync,strToU8} from 'fflate';
 import {localPoint} from './coordinates.js';
-import {createElement,Smartphone,Sun,Sunset,Volume2,VolumeX,Maximize,Minimize,CircleHelp,ChevronDown,MapPin,Camera,Map as MapIcon,Play,Pause,Drone,Info,Check,X,Eye,Footprints,Route,LocateFixed,Plus,Minus,Navigation,Scan,ChevronUp,Gauge} from 'lucide';
+import {createElement,Smartphone,Sun,Sunset,Volume2,VolumeX,Maximize,Minimize,CircleHelp,ChevronDown,MapPin,Camera,Map as MapIcon,Play,Pause,Drone,Info,Check,X,Eye,Footprints,Route,LocateFixed,Plus,Minus,Navigation,Scan,ChevronUp,UserRound,Gauge} from 'lucide';
 import {views,visitor} from './visitor.js';
 import {charts} from './map.js';
 import {trails,composeTrail,trailMarkup} from './trails.js';
@@ -10,7 +10,7 @@ import {lite,switchDetail} from './quality.js';
 import {ambience} from './acoustics.js';
 
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const icons={phone:Smartphone,sun:Sun,sunset:Sunset,volume:Volume2,mute:VolumeX,expand:Maximize,minimize:Minimize,help:CircleHelp,down:ChevronDown,pin:MapPin,camera:Camera,map:MapIcon,play:Play,pause:Pause,orbit:Drone,info:Info,check:Check,close:X,eye:Eye,walk:Footprints,route:Route,locate:LocateFixed,plus:Plus,minus:Minus,needle:Navigation,fit:Scan,up:ChevronUp,gauge:Gauge};
+const icons={phone:Smartphone,sun:Sun,sunset:Sunset,volume:Volume2,mute:VolumeX,expand:Maximize,minimize:Minimize,help:CircleHelp,down:ChevronDown,pin:MapPin,camera:Camera,map:MapIcon,play:Play,pause:Pause,orbit:Drone,info:Info,check:Check,close:X,eye:Eye,walk:Footprints,route:Route,locate:LocateFixed,plus:Plus,minus:Minus,needle:Navigation,fit:Scan,up:ChevronUp,person:UserRound,gauge:Gauge};
 const icon=name=>createElement(icons[name],{'aria-hidden':'true'});
 const swap=(sel,id)=>$(sel+' svg').replaceWith(icon(id));
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -60,6 +60,8 @@ export function mount(camera,canvas,solids,app){
       <div class="tiprow"><span>移动</span><b>W A S D　或　方向键</b></div>
       <div class="tiprow"><span>加快脚步</span><b>按住 Shift</b></div>
       <div class="tiprow"><span>环顾四周</span><b>拖动鼠标或滑动屏幕</b></div>
+      <div class="tiprow"><span>第一人称与第三人称</span><b>V</b></div>
+      <div class="tiprow"><span>鼠标跟随 / 释放光标</span><b>L / Esc</b></div>
       <div class="tiprow"><span>步行前往或从空中落地</span><b>点击地面</b></div>
       <div class="tiprow"><span>变焦</span><b>鼠标滚轮</b></div>
       <div class="tiprow"><span>校园地图 · 切换步行与俯瞰</span><b>M　 G</b></div>
@@ -67,7 +69,7 @@ export function mount(camera,canvas,solids,app){
       <div class="tiprow"><span>播放或暂停导览与步行</span><b>空格</b></div>
       <div class="tiprow"><span>拍照 · 全屏 · 隐藏界面</span><b>P　 F　 H</b></div>
       <div class="rule"></div>
-      <small>地图中点照片可直接抵达，脚印按钮会从当前位置带你沿路步行。切到「路线」可以预览高程曲线，从起点完整走一段校园路。按 Esc 退出路线，按 N 朝北。手机竖屏时可点右上角「横屏」，将手机顶部向左转。用左侧摇杆移动，双指缩放地图。点击左上角回到九一二操场。</small>
+      <small>地图中点照片可直接抵达，脚印按钮会从当前位置带你沿路步行。切到「路线」可以预览高程曲线，从起点完整走一段校园路。按 Esc 退出路线，按 N 朝北。手机竖屏时可点右上角「横屏」，将手机顶部向左转。轻推左侧摇杆步行，推到底跑步，双指缩放地图。点击左上角回到九一二操场。</small>
       <div class="note"><button id="sources">场景与资料来源</button><button id="hideHUD">隐藏界面</button><button id="quality">${lite?'切换标准画质':'切换省内存模式'}</button></div>`);$('#quality').onclick=changeMode
   }
   function sources(){
@@ -158,6 +160,13 @@ export function mount(camera,canvas,solids,app){
     }
   }
   function progress(f,t){$('#track span').style.width=f*100+'%';$('#timing').textContent=fmt(t)+' / '+fmt(control.duration)}
+  function view(third){
+    const label=third?'第一人称':'第三人称';
+    $('#perspective span').textContent=label;
+    swap('#perspective',third?'eye':'person');
+    set('#perspective','title','切换至'+label+' (V)');
+    set('#perspective','aria-label','切换至'+label)
+  }
   function locate(i,air){
     const a=views[i];
     $('#spot').textContent=a.name;$('#latin').textContent=a.en;
@@ -166,6 +175,8 @@ export function mount(camera,canvas,solids,app){
     $$('#cards .place').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
     pressed('#flight',air);$('#flight span').textContent=air?'步行':'俯瞰';swap('#flight',air?'walk':'orbit');
     $('.rise').hidden=!air;
+    $('#perspective').hidden=air;
+    $('#groundKeys').hidden=air;
     $('#hint .desktop').lastChild.textContent=air?'点击地面落地':'点击地面前往'
   }
   function key(e){
@@ -186,6 +197,7 @@ export function mount(camera,canvas,solids,app){
     if(e.code==='KeyP')shot();
     if(e.code==='KeyG')control.takeFlight();
     if(e.code==='KeyN')control.focusNorth();
+    if(e.code==='KeyV')control.toggleView();
     if(e.code==='KeyR')go(0);
     if(e.code==='Space'){e.preventDefault();if(control.route)control.toggleRoute();else guide()}
     if(e.code==='Slash'){if(clean)hideHud();help()}
@@ -281,12 +293,12 @@ export function mount(camera,canvas,solids,app){
     row.append(b,foot);$('#cards').appendChild(row)
   });
   control=visitor(camera,canvas,solids,{
-    locate,move:f=>maps?.redraw(f),route,
+    locate,view,move:f=>maps?.redraw(f),route,
     fade:amount=>{$('#cuts').style.opacity=prefersReduced?'0':String(amount)},
     progress,tour,acting:()=>toggleClass('acted',true),point:app.point,isModal:()=>!popup.hidden||!picker.hidden,
     dismiss,toast,key
   });
-  maps=charts(solids,camera,control);
+  maps=charts(solids,control);
   function guide(){
     dismiss();control.toggleTour()
   }
@@ -346,6 +358,7 @@ export function mount(camera,canvas,solids,app){
   $$('.rise button').forEach(b=>b.onclick=()=>control.raise(17*Number(b.dataset.altitude)));
   $('#detail').onclick=changeMode;pressed('#detail',lite);
   $('#guide').onclick=guide;$('#play').onclick=guide;$('#exitTour').onclick=()=>control.stopTour();
+  $('#perspective').onclick=()=>control.toggleView();
   $('#shot').onclick=shot;$('#flight').onclick=()=>control.takeFlight();
   $('#compass').onclick=()=>{dismiss();control.focusNorth()};$('#restore').onclick=hideHud;
   $$('[data-close]').forEach(b=>b.onclick=dismiss);

@@ -155,7 +155,7 @@ function path(g,line,x,z,k){
   g.beginPath();g.arc(pts.at(-1).x,pts.at(-1).z,4.37/k,0,PI*2);g.fillStyle='#fff';g.fill();
   g.restore()
 }
-export function charts(world,camera,ctrl){
+export function charts(world,ctrl){
   const {paper,vector}=drawBackdrop(world);
   const mini=$('#mini canvas'),chart=$('#chart'),mc=mini.getContext('2d',{alpha:false}),c=chart.getContext('2d',{alpha:false});
   const [x0,z0,x1,z1]=extent;
@@ -169,11 +169,11 @@ export function charts(world,camera,ctrl){
       const p=preview.pts[0];
       path(g,preview,p.x,p.z,k);
       g.beginPath();g.arc(p.x,p.z,6/k,0,PI*2);g.fillStyle='#f5c47a';g.fill();g.strokeStyle='#fff';g.lineWidth=1.65/k;g.stroke()
-    }else path(g,ctrl.route,camera.position.x,camera.position.z,k);
+    }else path(g,ctrl.route,ctrl.position.x,ctrl.position.z,k);
     g.restore()
   }
   function redraw(force=false){
-    const {x,z}=camera.position;
+    const {x,z}=ctrl.position;
     if(!force&&hypot(x-px,z-pz)<.49&&abs(ctrl.yaw-angle)<.004&&lastRoute===ctrl.route)return;
     px=x;pz=z;angle=ctrl.yaw;lastRoute=ctrl.route;
     const k=ctrl.aerial?.582:1.19;
@@ -201,7 +201,7 @@ export function charts(world,camera,ctrl){
     c.setTransform(dpr,0,0,dpr,0,0);cx=clip(cx,LIMITS[0],LIMITS[2]);cz=clip(cz,LIMITS[1],LIMITS[3]);
     draw(c,cx,cz,zoom,w,h);targets=[];
     const small=w<455||h<352;
-    const [u,v]=project(camera.position.x,camera.position.z);
+    const [u,v]=project(ctrl.position.x,ctrl.position.z);
     const boxes=[[u-12,v-17,u+12,v+16],[0,0,47,49],[w-50,0,w,170],[0,h-33,74,h]];
     if(selected)boxes.push([w/2-140,h-84,w/2+140,h]);
     const overlap=([x,y,r,b])=>boxes.some(([l,t,p,q])=>x<p&&r>l&&y<q&&b>t);
@@ -283,7 +283,7 @@ export function charts(world,camera,ctrl){
     zoom=min(2.2,(w-106)/(b-a+18),(h-77)/(e-t+18));schedule()
   }
   function locate(){
-    cx=camera.position.x;cz=camera.position.z;zoom=max(zoom,.78);schedule()
+    cx=ctrl.position.x;cz=ctrl.position.z;zoom=max(zoom,.78);schedule()
   }
   function scale(k,x=w/2,y=h/2){
     const pos=unproject(x,y);zoom=clip(zoom*k,base*.78,4.5);

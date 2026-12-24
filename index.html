@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
   <title>珞珈漫游 · 武汉大学 3.0</title>
-  <meta name="description" content="从九一二操场出发，漫游武汉大学文理学部与信息学部。可自由步行、空中俯瞰或开启自动导览。">
+  <meta name="description" content="从九一二操场跑道出发，切换第一人称或第三人称，漫游武汉大学文理学部与信息学部。可自由步行、空中俯瞰或开启自动导览。">
   <meta name="theme-color" content="#162f30">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./src/style.css">
@@ -20,7 +20,7 @@
       </g>
     </symbol>
   </svg>
-  <canvas id="view" tabindex="0" aria-label="武汉大学三维校园。拖动环顾，点选地面前往，使用方向键或 WASD 移动。"></canvas>
+  <canvas id="view" tabindex="0" aria-label="武汉大学三维校园。按 V 切换视角，拖动环顾，点选地面前往，使用方向键或 WASD 移动。"></canvas>
   <div id="shade"></div>
   <div id="hud">
     <header>
@@ -48,11 +48,13 @@
       <span id="latin">SEPTEMBER 12 STADIUM</span>
     </section>
     <div id="controls">
-      <div id="hint"><span class="desktop"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动<span class="dot"></span>拖动环顾<span class="dot"></span>点击地面落地</span><span class="touch">左侧摇杆移动　·　滑动环顾</span></div>
+      <div id="hint"><span class="desktop"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动<span class="dot"></span>拖动环顾<span class="dot"></span><span id="groundKeys"><kbd>V</kbd> 切换视角<span class="dot"></span><kbd>L</kbd> 鼠标跟随<span class="dot"></span></span>点击地面落地</span><span class="touch">轻推摇杆走路，推到底跑步　·　滑动环顾</span></div>
       <nav id="dock" class="glass" aria-label="漫游控制">
         <button id="places" aria-expanded="false"><i data-ico="map"></i><span>校园地图</span></button>
         <div></div>
         <button id="guide"><i data-ico="play"></i><span>自动导览</span></button>
+        <div></div>
+        <button id="perspective" aria-keyshortcuts="V"><i data-ico="eye"></i><span>第一人称</span></button>
         <div></div>
         <button id="flight" aria-pressed="false"><i data-ico="orbit"></i><span>俯瞰</span></button>
         <div></div>
