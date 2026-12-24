@@ -367,7 +367,8 @@ export function visitor(camera,canvas,world,events){
     else if(way)walkStep(dt);
     else{
       const rapid=axisKeys('ShiftLeft','ShiftRight')||(!flying&&hypot(stick.x,stick.y)>.96);
-      const speed=flying?(rapid?109:41):(rapid?5.1:1.86);
+      // A comfortable campus walking pace, with Shift reserved for the run.
+      const speed=flying?(rapid?109:41):(rapid?5.1:2.25);
       const ax=stick.x+axisKeys('KeyD','ArrowRight')-axisKeys('KeyA','ArrowLeft');
       const az=stick.y+axisKeys('KeyS','ArrowDown')-axisKeys('KeyW','ArrowUp');
       desired.set(ax,0,az);if(desired.length()>1)desired.normalize();desired.applyAxisAngle(up,yaw).multiplyScalar(speed);
