@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <title>珞珈漫游 · 武汉大学 3.0</title>
+  <meta name="description" content="从九一二操场跑道出发，切换第一人称或第三人称，漫游武汉大学文理学部与信息学部。可自由步行、空中俯瞰或开启自动导览。">
+  <meta name="theme-color" content="#162f30">
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-CEIWq0gi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BObZQHIR.css">
+<link rel="preload" as="fetch" crossorigin href="./survey/atlas.bin">
+  <link rel="preload" as="fetch" crossorigin href="./survey/skyline.bin">
+  <script>(function startRelief(){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),60000);
+  const bytes=fetch('./terrain/relief.bin',{signal:controller.signal,priority:'high'})
+    .then(response=>response.ok?response.arrayBuffer():null)
+    .catch(()=>null).finally(()=>clearTimeout(timeout));
+  window.__campusRelief={controller,bytes};
+})()</script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="crest" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="30" stroke-width="1.25"/>
+        <path d="M11 45h42M15 45V22m34 23V22M23 45V17m18 28V17M23 22h18M15 26h8m18 0h8M14 29h9m18 0h9M22 25h20M15 34h8m18 0h8M23 31h18" stroke-width="1.9"/>
+        <path d="M19.5 45c1-4 2-2 3.5-6m21.5 6c-1-4-2-2-3.5-6M12.5 45l2.5-5m36.5 5L49 40M24 48.7h16M29 52h6" stroke-width="1.5"/>
+        <path d="M26.5 28.2h.2m3.4 0h.2m3.4 0h.2m3.4 0h.2" stroke-width="1.65"/>
+      </g>
+    </symbol>
+  </svg>
+  <canvas id="view" tabindex="0" aria-label="武汉大学三维校园。按 V 切换视角，拖动环顾，点选地面前往，使用方向键或 WASD 移动。"></canvas>
+  <div id="shade"></div>
+  <div id="hud">
+    <header>
+      <button class="brand unstyled" id="home" title="回到九一二操场" aria-label="珞珈漫游，回到九一二操场">
+        <svg aria-hidden="true"><use href="#crest"/></svg>
+        <span><b>珞珈漫游</b><small>WUHAN UNIVERSITY</small></span>
+      </button>
+      <div class="tools">
+        <button class="glass" id="light" title="切换光照" aria-haspopup="menu" aria-expanded="false"><i data-ico="sun"></i><span>晴昼</span><i data-ico="down"></i></button>
+        <button class="glass circle" id="audio" aria-label="开启自然声" title="开启自然声" aria-pressed="false"><i data-ico="mute"></i></button>
+        <button class="glass" id="orientation" aria-label="切换横屏" aria-pressed="false" hidden><i data-ico="phone"></i><span>横屏</span></button>
+        <button class="glass circle" id="full" aria-label="全屏" title="全屏 F"><i data-ico="expand"></i></button>
+        <button class="glass circle" id="help" aria-label="操作帮助" title="操作帮助"><i data-ico="help"></i></button>
+      </div>
+    </header>
+    <div id="lighting" class="drop glass" hidden>
+      <button data-hour="0" aria-pressed="true"><i data-ico="sun"></i>晴昼<i data-ico="check"></i></button>
+      <button data-hour="1" aria-pressed="false"><i data-ico="sunset"></i>日落<i data-ico="check"></i></button>
+      <div class="divider"></div>
+      <button id="detail" title="切换画质，会重新加载场景" aria-pressed="true"><i data-ico="gauge"></i>省内存<i data-ico="check"></i></button>
+    </div>
+    <section class="caption">
+      <div class="location"><i data-ico="pin"></i><strong id="zone">文理学部</strong><span></span><em id="num">01</em><small>/</small><b id="count">20</b></div>
+      <div class="name"><h1 id="spot">九一二操场</h1><button class="unstyled" id="story" title="景点介绍" aria-label="景点介绍"><i data-ico="info"></i></button></div>
+      <span id="latin">SEPTEMBER 12 STADIUM</span>
+    </section>
+    <div id="controls">
+      <div id="hint"><span class="desktop"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动<span class="dot"></span>拖动环顾<span class="dot"></span><span id="groundKeys"><kbd>V</kbd> 切换视角<span class="dot"></span><kbd>L</kbd> 鼠标跟随<span class="dot"></span></span>点击地面落地</span><span class="touch">轻推摇杆走路，推到底跑步　·　滑动环顾</span></div>
+      <nav id="dock" class="glass" aria-label="漫游控制">
+        <button id="places" aria-expanded="false"><i data-ico="map"></i><span>校园地图</span></button>
+        <div></div>
+        <button id="guide"><i data-ico="play"></i><span>自动导览</span></button>
+        <div></div>
+        <button id="perspective" aria-keyshortcuts="V"><i data-ico="eye"></i><span>第一人称</span></button>
+        <div></div>
+        <button id="bike" aria-keyshortcuts="B" aria-label="骑电动车" title="骑电动车 B" aria-pressed="false" hidden><i data-ico="bike"></i><span>骑电动车</span></button>
+        <div></div>
+        <button id="flight" aria-pressed="false"><i data-ico="orbit"></i><span>俯瞰</span></button>
+        <div></div>
+        <button id="shot" title="保存照片 P" aria-label="保存照片"><i data-ico="camera"></i><span>拍照</span></button>
+      </nav>
+      <div id="running" class="glass" hidden>
+        <button id="play" aria-label="暂停导览"><i data-ico="pause"></i></button>
+        <div class="runline"><span id="runName">自动导览</span><span id="timing">00:00 / 01:45</span><div id="track"><span></span></div></div>
+        <button id="exitTour" aria-label="结束导览" title="结束导览"><i data-ico="close"></i></button>
+      </div>
+      <div id="walking" class="glass" hidden>
+        <button id="pauseWalk" aria-label="暂停步行"><i data-ico="pause"></i></button>
+        <button id="walkMap" title="在地图查看路线"><i data-ico="route"></i><span id="walkName"></span><b id="remain"></b><span id="walkTrack"><i></i></span></button>
+        <button id="rate" title="切换步速">2×</button>
+        <button id="exitWalk" title="结束路线" aria-label="结束路线"><i data-ico="close"></i></button>
+      </div>
+    </div>
+    <div id="radar">
+      <button class="unstyled" id="mini" title="校园地图 M" aria-label="打开校园地图">
+        <canvas width="256" height="256"></canvas>
+      </button>
+      <button class="unstyled glass" id="compass" title="将视角朝北 N" aria-label="将视角朝北">N</button>
+      <div class="rise" hidden>
+        <button class="glass circle" data-altitude="1" title="升高 E" aria-label="升高"><i data-ico="up"></i></button>
+        <button class="glass circle" data-altitude="-1" title="降低 Q" aria-label="降低"><i data-ico="down"></i></button>
+      </div>
+    </div>
+    <div id="stick"><span></span></div>
+    <section id="picker" class="glass panel" aria-labelledby="mapTitle" role="dialog" aria-modal="true" hidden>
+      <div class="panel-title"><b id="mapTitle">校园地图</b><span>选择地点直达，或沿路步行</span><button class="unstyled" data-close aria-label="收起地图"><i data-ico="close"></i></button></div>
+      <div id="mapLayout">
+        <div id="mapFrame">
+          <canvas id="chart" aria-label="北向上校园地图，可拖动、缩放，点击地图选择目的地" tabindex="0"></canvas>
+          <div id="north"><b>N</b><i data-ico="needle"></i></div>
+          <div id="scale"></div>
+          <div id="zoom">
+            <button title="定位当前位置" aria-label="定位当前位置" data-zoom="loc"><i data-ico="locate"></i></button>
+            <button title="放大地图" aria-label="放大地图" data-zoom="more"><i data-ico="plus"></i></button>
+            <button title="缩小地图" aria-label="缩小地图" data-zoom="less"><i data-ico="minus"></i></button>
+            <button title="全图" aria-label="显示全图" data-zoom="fit"><i data-ico="fit"></i></button>
+          </div>
+          <div id="chosen" class="glass" hidden>
+            <b id="choice">选定位置</b>
+            <button id="instant">直达</button>
+            <button id="navigate"><i data-ico="walk"></i>徒步</button>
+            <button id="unpick" aria-label="取消选择"><i data-ico="close"></i></button>
+          </div>
+          <a target="_blank" rel="noopener" class="attribution" href="https://www.openstreetmap.org/copyright">© OpenStreetMap 贡献者</a>
+        </div>
+        <div id="catalogue">
+          <div id="filters"><button data-zone="-1" aria-pressed="true">全部</button><button data-zone="0" aria-pressed="false">文理学部</button><button data-zone="1" aria-pressed="false">信息学部</button><button data-zone="2" aria-pressed="false">路线</button></div>
+          <div id="cards"></div>
+          <div id="trails" hidden></div>
+          <section id="itinerary" hidden aria-live="polite">
+            <div id="profile"></div>
+            <button id="depart"><i data-ico="walk"></i><span>从起点出发</span></button>
+          </section>
+        </div>
+      </div>
+    </section>
+    <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a>
+  </div>
+  <div id="cuts"></div>
+  <button id="restore" class="glass circle" title="显示界面" aria-label="显示界面" hidden><i data-ico="eye"></i></button>
+  <div id="toast" role="status"></div>
+  <div id="veil"></div>
+  <div id="popup" hidden>
+    <article class="panel glass" role="dialog" aria-modal="true" aria-labelledby="title">
+      <div class="panel-title"><b id="title">漫游指南</b><button data-close class="unstyled" aria-label="关闭"><i data-ico="close"></i></button></div>
+      <div id="body"></div>
+    </article>
+  </div>
+  <div id="loading">
+    <svg><use href="#crest"/></svg><b>珞珈漫游</b><small>WUHAN UNIVERSITY</small>
+    <span class="loadbar"><span id="bar"></span></span><div id="loadlabel">加载校园与山林</div>
+  </div>
+</body>
+</html>
