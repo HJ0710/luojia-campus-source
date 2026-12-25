@@ -65,12 +65,13 @@ h1{font:500 clamp(31px,2.78vw,49px)/1.24 var(--serif);letter-spacing:.12em;margi
 #latin{font-size:10px;color:#fff;letter-spacing:.295em;margin-top:8px;font-weight:400}
 #controls{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--foot) + 4px)}
 #dock,#running{padding:6px;display:flex;align-items:center;gap:4px;border-radius:36px;background:rgba(19,32,38,.62);border-color:#ffffff4f;box-shadow:0 7px 30px #04152024}
+#dock button[hidden]+div{display:none}
+#dock #bike[aria-pressed=true]{background:#ffe2af;color:#193438}
 #dock>div{width:1px;height:18px;background:#ffffff35;margin:0 1px}
 #dock button,#running button{height:44px;padding:0 17px;border-radius:25px;font-size:14px;letter-spacing:.035em}
 #dock button:first-child{padding-left:18px}
 #dock button:hover,#running button:hover,#dock button[aria-expanded=true]{background:#ffffff21}
 #dock button[aria-pressed=true],#audio[aria-pressed=true]{color:#ffe2af}
-#perspective[hidden]+div{display:none}
 #guide svg{fill:#fff;width:16px;stroke-width:1.65}
 #hint{position:absolute;bottom:calc(100% + 16px);width:100%;text-align:center;font-weight:400;letter-spacing:.065em;text-shadow:0 1px 5px #0009;white-space:nowrap;font-size:12px;transition:opacity .52s}
 #hint span{display:inline-flex;align-items:center}
@@ -242,6 +243,10 @@ h1{font:500 clamp(31px,2.78vw,49px)/1.24 var(--serif);letter-spacing:.12em;margi
  #cards{gap:9px}
  .place{font-size:12px}
 }
+@media(min-width:936px) and (max-width:1170px){
+  #dock:has(#bike:not([hidden])) button{padding:0 9px}
+  #dock:has(#bike:not([hidden])) :is(#guide,#places,#perspective) svg{display:none}
+}
 @media (max-width:935px){
  .caption{bottom:calc(var(--foot) + 99px)}
  #picker{height:min(785px,93dvh);width:95vw;padding:16px}
@@ -363,8 +368,14 @@ body.rotated{
 .wide #dock button,.wide #dock button:first-child{height:37px;gap:5px;font-size:12px;padding:0 7px}
 .wide #dock button svg{width:16px;height:16px}
 .wide #dock #shot span,.wide #dock #perspective svg{display:none}
+.wide #dock #bike svg{display:none}
+@media(max-width:740px){
+  #dock #bike svg{display:none}
+  #dock:has(#bike:not([hidden])) :is(#guide,#places) svg{display:none}
+}
 @media(max-width:390px){
   #dock #guide svg,#dock #places svg{display:none}
+  #dock:has(#bike:not([hidden])) button{padding:0 4px;font-size:11px}
 }
 .wide #mini{width:61px}
 .wide #radar{bottom:24px;right:18px}

@@ -23,6 +23,12 @@ node docs/handoff.mjs
 
 ## 工作断点
 
+**2026-12-25 · 主干道电动车，feature/campus-player，起点 8d13941。** 源码与本地构建已更新，公开站点未变。默认九一二操场禁骑。用校园地图直达环山北路，按 B 或点「骑电动车」。[街道](src/streets.js) 按标线道路名、支路标志和宽度索引主干道，[导航](src/navigation.js) 仅放行沥青路面并排除台阶、操场、桥面和碰撞区。[角色](src/player.js) 负责车模与坐姿，[移动](src/visitor.js) 按最长 18 厘米的子步判断边界，越界前下车。点地面步行、路线、导览、传送和俯瞰不继承骑行。
+
+已通过 `npm run build`、`node scripts/guiyuan-check.mjs` 和 5288 开发站上的 [骑行测试](tests/riding.mjs)（Chrome 桌面与触屏模拟，含横屏）。本机 `shots/ride/` 保留环山北路 before / after 及 side 对照、follow、touch、landscape 和 offline 截图。单文件断网专项实测从操场经地图前往环山北路，骑行和下车通过，HTTP 请求和页面错误均为零。未跑全量回归。下一步在实体手机上从地图直达环山北路，连续转向至路边，确认自动下车及横屏操作。
+
+### 既往发布记录
+
 **2026-12-15 · 首轮公网版本已上线；公网验收记录正在并入正式交付。** 本地验收所据的私有源码提交为 `bfaf772`，远端 `main` 已核实一致。公开站点已在独立仓库部署；应用内容提交 `b2a6f418` 的 Pages build 为 `built`，实际 URL 返回 200，脚本哈希与发布索引一致。公开仓库保留 `tour/`、`.nojekyll`，两个源树在发布前均干净。
 
 | 当前证据 | 结果与边界 |

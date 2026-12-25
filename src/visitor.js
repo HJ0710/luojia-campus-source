@@ -48,27 +48,64 @@ export function visitor(camera,canvas,world,events){
   let yaw=0,pitch=0,zoom=49,targetFov=49,flying=true,active=0,moved=false;
   let tour=null,way=null,bob=0,velocity=v(0,0,0),navTime=0,infoTime=0,speedRate=2;
   let savedGround=null,agl=70,thirdPerson=true,heading=0,boom=Infinity;
+  let ride=null,bikeAvailable=false;
   // Navigation always owns the eye point, even when the lens trails behind.
   const stick={x:0,y:0},held=new Set(),p=v(0,0,0);
   const nav=buildNav(world),ray=new T.Raycaster();
   world.router=nav;
   const H=world.elevation;
   const up=v(0,1,0),desired=v(0,0,0);
+  function syncBike(){
+    const available=!flying&&!tour&&!way&&!!world.ridable(p.x,p.z);
+    if(available!==bikeAvailable){
+      bikeAvailable=available;
+      events.bike(available,!!ride)
+    }
+  }
+  function dismount(){
+    if(!ride)return;
+    ride=null;velocity.set(0,0,0);
+    events.bike(bikeAvailable,false)
+  }
+  function toggleBike(){
+    if(ride){
+      dismount();events.toast('已下车')
+    }else{
+      syncBike();
+      if(!bikeAvailable){
+        events.toast(tour||way?'请先结束导览或步行路线':'请先走到主干道上，如环山北路');
+        return
+      }
+      velocity.set(0,0,0);heading=yaw;
+      ride={speed:0,distance:0,slope:0};
+      events.acting();events.bike(true,true);
+      events.toast(matchMedia('(pointer:coarse)').matches?'推摇杆骑行，左右转向':'W 前进 · S 刹车或倒车 · A / D 转向')
+    }
+    updateCamera()
+  }
   function updateCamera(dt=0,pace=0){
+    syncBike();
     let tilt=pitch,fov=zoom;
     camera.position.copy(p);
     if(flying||tour){
       world.player.hide();
       boom=Infinity
     }else{
-      const foot=H(p.x,p.z);
+      let foot=H(p.x,p.z);
+      const facing=thirdPerson?heading:yaw;
+      if(ride){
+        const x=.55*sin(facing),z=.55*cos(facing);
+        const front=H(p.x-x,p.z-z),rear=H(p.x+x,p.z+z);
+        ride.slope=atan2(front-rear,1.1);
+        foot=(front+rear)/2
+      }
       let first=!thirdPerson;
       if(thirdPerson){
         // The shoulder pivot sits above the chest. Pitch orbits the pivot,
         // leaving room below the shoes for the touch controls.
         tilt=clamp(pitch-.19,-1.19,.26);
         fov=clamp(zoom,40,82);
-        const range=clamp(4.6+(55-fov)*.04,3.15,5.2);
+        const range=clamp(4.6+(55-fov)*.04,3.15,5.2)+(ride ? .46:0);
         const offset=.37*min(1,camera.aspect);
         const dx=sin(yaw)*cos(tilt)+offset*cos(yaw)/range;
         const dz=cos(yaw)*cos(tilt)-offset*sin(yaw)/range;
@@ -87,11 +124,13 @@ export function visitor(camera,canvas,world,events){
       }else boom=Infinity;
       if(first){
         // Head hidden, body and feet still visible when looking down.
-        camera.position.y+=.015*sin(bob)*min(1,pace/2);
+        if(ride)camera.position.y=foot+1.57;
+        else camera.position.y+=.015*sin(bob)*min(1,pace/2);
         camera.position.x-=sin(yaw)*.115;
         camera.position.z-=cos(yaw)*.115
       }
-      world.player.update(p,foot,first?yaw:heading,pace,dt,first)
+      world.player.update(p,foot,first?yaw:heading,pace,dt,first,ride);
+      if(ride)ride.distance=0
     }
     camera.rotation.set(tilt,yaw,0,'YXZ');
     if(abs(camera.fov-fov)>.001){camera.fov=fov;camera.updateProjectionMatrix()}
@@ -115,6 +154,7 @@ export function visitor(camera,canvas,world,events){
     if(i!==active||force){active=i;events.locate(i,flying)}
   }
   function pose(i,walk=false){
+    dismount();
     const a=views[i],loc=walk?a.walk:a.at;
     flying=!walk&&a.air;
     if(flying){p.fromArray(loc);agl=p.y-H(p.x,p.z)}
@@ -129,7 +169,7 @@ export function visitor(camera,canvas,world,events){
     label(i,true);orientToward(a.aim,walk?55:a.fov);events.move?.(true)
   }
   function stopWay(){
-    if(way){way=null;events.route(null)}
+    if(way){way=null;events.route(null);syncBike()}
   }
   function stopTour(){
     if(!tour)return;
@@ -147,6 +187,7 @@ export function visitor(camera,canvas,world,events){
     pose(i,walk);events.move?.(true)
   }
   function takeFlight(){
+    dismount();
     const atView=!moved;interrupt();resetInput();
     if(!flying){
       savedGround={x:p.x,z:p.z,yaw,pitch,fov:zoom};
@@ -168,7 +209,7 @@ export function visitor(camera,canvas,world,events){
   }
   function toggleTour(){
     if(tour){tour.paused=!tour.paused;events.tour(tour);return}
-    stopWay();resetInput();savedGround=null;
+    dismount();stopWay();resetInput();savedGround=null;
     tour={t:0,duration,paused:false};events.tour(tour);events.acting();reel(0)
   }
   function reel(dt){
@@ -194,7 +235,7 @@ export function visitor(camera,canvas,world,events){
     const pos=nav.nearest(x,z,53,true);
     if(!pos){events.toast('附近没有适合步行的路面');return false}
     interrupt();resetInput();savedGround=null;
-    flying=false;p.set(pos.x,H(pos.x,pos.z)+EYE,pos.z);
+    dismount();flying=false;p.set(pos.x,H(pos.x,pos.z)+EYE,pos.z);
     yaw=heading=yaw0??yaw;boom=Infinity;pitch=.02;zoom=targetFov=58;
     locate();label(active,true);updateCamera();events.move?.(true);return true
   }
@@ -216,6 +257,7 @@ export function visitor(camera,canvas,world,events){
   function follow(trail){
     if(!trail?.pts?.length)return false;
     interrupt();resetInput();savedGround=null;
+    dismount();
     const a=trail.pts[0],b=trail.pts.find(b=>Math.hypot(b.x-a.x,b.z-a.z)>2)??trail.pts[1];
     flying=false;p.set(a.x,H(a.x,a.z)+EYE,a.z);
     label(trail.start,true);
@@ -224,10 +266,11 @@ export function visitor(camera,canvas,world,events){
     return startWalk(trail.pts,trail.title,trail.end,true,trail)
   }
   function startWalk(pts,title,index,follow,trail=null){
+    dismount();
     const end=pts.at(-1);
     const dist=[0];for(let i=1;i<pts.length;i++)dist.push(dist[i-1]+hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z));
     way={pts,dist,trail,length:dist.at(-1),done:0,step:0,title,index,follow,paused:false,rate:trail?.lap?1:follow?speedRate:1};
-    events.point(v(end.x,H(end.x,end.z),end.z));events.route(way);return true
+    events.point(v(end.x,H(end.x,end.z),end.z));events.route(way);updateCamera();return true
   }
   function walkPoint(t){
     let k=way.step;
@@ -292,6 +335,7 @@ export function visitor(camera,canvas,world,events){
   function resetInput(){
     releaseMouse();
     held.clear();velocity.set(0,0,0);
+    if(ride)ride.speed=0;
     if(pointer&&canvas.hasPointerCapture(pointer.id))canvas.releasePointerCapture(pointer.id);
     if(joyId!=null&&joy.hasPointerCapture(joyId))joy.releasePointerCapture(joyId);
     endLook();endTilt();
@@ -359,6 +403,50 @@ export function visitor(camera,canvas,world,events){
     if(!world.walkable(x,z))return false;
     return abs(H(x,z)-oldY)<.59
   }
+  function rideStep(dt,steer,throttle,rapid){
+    yaw-=clamp(steer,-1,1)*dt*1.85;
+    // Drag to look around while parked. Turn toward the camera when setting off.
+    const target=clamp(throttle,-1,1);
+    const speed=target*(target<0?2:rapid?10:7);
+    const braking=speed*ride.speed<0||abs(speed)<abs(ride.speed);
+    const change=dt*(braking?16:7);
+    ride.speed+=clamp(speed-ride.speed,-change,change);
+    if(!thirdPerson)heading=yaw;
+    else if(steer||ride.speed)heading+=difference(heading,yaw)*(1-exp(-dt*12));
+    const distance=ride.speed*dt,n=max(1,Math.ceil(abs(distance)/.18));
+    for(let i=0;i<n&&distance;i++){
+      const x=p.x-sin(heading)*distance/n,z=p.z-cos(heading)*distance/n;
+      if(!world.ridable(x,z)||abs(H(x,z)-H(p.x,p.z))>.12){
+        dismount();events.toast('前方禁止骑行，已自动下车');break
+      }
+      p.x=x;p.z=z;ride.distance+=distance/n
+    }
+  }
+  function moveStep(dt,ax,az,rapid){
+    // A comfortable campus walking pace, with Shift reserved for the run.
+    const speed=flying?(rapid?109:41):(rapid?5.1:2.25);
+    desired.set(ax,0,az);if(desired.length()>1)desired.normalize();desired.applyAxisAngle(up,yaw).multiplyScalar(speed);
+    velocity.lerp(desired,1-exp(-dt*13.9));
+    if(velocity.lengthSq()<.0001)velocity.set(0,0,0);
+    const dx=velocity.x*dt,dz=velocity.z*dt;
+    if(flying){
+      p.x=clamp(p.x+dx,LIMITS[0],LIMITS[2]);p.z=clamp(p.z+dz,LIMITS[1],LIMITS[3]);
+      const vertical=(held.has('KeyQ')?-1:0)+(held.has('KeyE')?1:0);
+      if(vertical)agl=clamp(agl+vertical*dt*(rapid?64:26),5.7,358);
+      if(moved){
+        const floor=H(p.x,p.z);
+        p.y=max(floor+4.75,mix(p.y,floor+agl,1-exp(-dt*5.6)))
+      }
+    }else if(moved){
+      const n=max(1,Math.ceil(hypot(dx,dz)/.225));
+      for(let i=0;i<n;i++){
+        const oldY=H(p.x,p.z),x=p.x+dx/n,z=p.z+dz/n;
+        if(canStep(x,z,oldY)){p.x=x;p.z=z}
+        else if(canStep(x,p.z,oldY))p.x=x;
+        else if(canStep(p.x,z,oldY))p.z=z
+      }
+    }
+  }
   function step(dt){
     if(events.isModal())return;
     const startX=p.x,startZ=p.z,wasTour=!!tour;
@@ -367,31 +455,11 @@ export function visitor(camera,canvas,world,events){
     else if(way)walkStep(dt);
     else{
       const rapid=axisKeys('ShiftLeft','ShiftRight')||(!flying&&hypot(stick.x,stick.y)>.96);
-      // A comfortable campus walking pace, with Shift reserved for the run.
-      const speed=flying?(rapid?109:41):(rapid?5.1:2.25);
       const ax=stick.x+axisKeys('KeyD','ArrowRight')-axisKeys('KeyA','ArrowLeft');
       const az=stick.y+axisKeys('KeyS','ArrowDown')-axisKeys('KeyW','ArrowUp');
-      desired.set(ax,0,az);if(desired.length()>1)desired.normalize();desired.applyAxisAngle(up,yaw).multiplyScalar(speed);
-      velocity.lerp(desired,1-exp(-dt*13.9));
-      if(velocity.lengthSq()<.0001)velocity.set(0,0,0);
-      const dx=velocity.x*dt,dz=velocity.z*dt;
-      if(flying){
-        p.x=clamp(p.x+dx,LIMITS[0],LIMITS[2]);p.z=clamp(p.z+dz,LIMITS[1],LIMITS[3]);
-        const vertical=(held.has('KeyQ')?-1:0)+(held.has('KeyE')?1:0);
-        if(vertical)agl=clamp(agl+vertical*dt*(rapid?64:26),5.7,358);
-        if(moved){
-          const floor=H(p.x,p.z);
-          p.y=max(floor+4.75,mix(p.y,floor+agl,1-exp(-dt*5.6)))
-        }
-      }else if(moved){
-        const n=max(1,Math.ceil(hypot(dx,dz)/.225));
-        for(let i=0;i<n;i++){
-          const oldY=H(p.x,p.z),x=p.x+dx/n,z=p.z+dz/n;
-          if(canStep(x,z,oldY)){p.x=x;p.z=z}
-          else if(canStep(x,p.z,oldY))p.x=x;
-          else if(canStep(p.x,z,oldY))p.z=z
-        }
-
+      if(ride)rideStep(dt,ax,-az,rapid);
+      else moveStep(dt,ax,az,rapid);
+      if(!flying&&moved){
         const foot=H(p.x,p.z);
         const height=foot+EYE;
         p.y=clamp(mix(p.y,height,1-exp(-dt*23)),foot+EYE-.105,foot+EYE+.105)
@@ -401,7 +469,7 @@ export function visitor(camera,canvas,world,events){
     if(navTime<=0){events.move?.(false);if(way)events.route(way);navTime=.122}
     const dx=p.x-startX,dz=p.z-startZ;
     const pace=dt&&!flying&&!wasTour?hypot(dx,dz)/dt:0;
-    if(pace>.03){
+    if(!ride&&pace>.03){
       heading+=difference(heading,atan2(-dx,-dz))*(1-exp(-dt*16));
       bob+=min(pace,5)*dt*3.1
     }
@@ -411,7 +479,7 @@ export function visitor(camera,canvas,world,events){
   const initial=byKey[query.get('view')]??0;
   visit(initial,!query.has('view'));
   events.view(thirdPerson);
-  return {visit,step,toggleView,stopTour,toggleTour,resetInput,teleport,walkTo,stopWay,takeFlight,nav,pose,
+  return {visit,step,toggleView,toggleBike,get riding(){return !!ride},stopTour,toggleTour,resetInput,teleport,walkTo,stopWay,takeFlight,nav,pose,
     get position(){return p},get thirdPerson(){return thirdPerson},
     follow,get touring(){return tour},get index(){return active},get aerial(){return flying},get yaw(){return yaw},
     get pitch(){return pitch},get route(){return way},get duration(){return duration},
@@ -419,7 +487,7 @@ export function visitor(camera,canvas,world,events){
     toggleRoute(){if(way){way.paused=!way.paused;events.route(way)}},
     cycleRate(){if(way){way.rate=way.rate===1?2:way.rate===2?4:1;if(!way.trail?.lap)speedRate=way.rate;events.route(way)}},
     raise(k){if(flying){agl=clamp(agl+k,5.7,358);moved=true}},
-    resize(){if(!moved&&!tour)pose(active,!flying);else updateCamera()},
+    resize(){if(!moved&&!tour&&!ride)pose(active,!flying);else updateCamera()},
     focusNorth(){interrupt();yaw=0;pitch=flying?-.69:.062;updateCamera()}
   }
 }

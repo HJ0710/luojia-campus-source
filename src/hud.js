@@ -2,7 +2,7 @@ import dataGuide from '../DATA.md?raw';
 import credits from '../REFERENCES.md?raw';
 import {zipSync,strToU8} from 'fflate';
 import {localPoint} from './coordinates.js';
-import {createElement,Smartphone,Sun,Sunset,Volume2,VolumeX,Maximize,Minimize,CircleHelp,ChevronDown,MapPin,Camera,Map as MapIcon,Play,Pause,Drone,Info,Check,X,Eye,Footprints,Route,LocateFixed,Plus,Minus,Navigation,Scan,ChevronUp,UserRound,Gauge} from 'lucide';
+import {createElement,Smartphone,Sun,Sunset,Volume2,VolumeX,Maximize,Minimize,CircleHelp,ChevronDown,MapPin,Camera,Map as MapIcon,Play,Pause,Drone,Info,Check,X,Eye,Footprints,Route,LocateFixed,Plus,Minus,Navigation,Scan,ChevronUp,UserRound,Gauge,Bike} from 'lucide';
 import {views,visitor} from './visitor.js';
 import {charts} from './map.js';
 import {trails,composeTrail,trailMarkup} from './trails.js';
@@ -10,7 +10,7 @@ import {lite,switchDetail} from './quality.js';
 import {ambience} from './acoustics.js';
 
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const icons={phone:Smartphone,sun:Sun,sunset:Sunset,volume:Volume2,mute:VolumeX,expand:Maximize,minimize:Minimize,help:CircleHelp,down:ChevronDown,pin:MapPin,camera:Camera,map:MapIcon,play:Play,pause:Pause,orbit:Drone,info:Info,check:Check,close:X,eye:Eye,walk:Footprints,route:Route,locate:LocateFixed,plus:Plus,minus:Minus,needle:Navigation,fit:Scan,up:ChevronUp,person:UserRound,gauge:Gauge};
+const icons={phone:Smartphone,sun:Sun,sunset:Sunset,volume:Volume2,mute:VolumeX,expand:Maximize,minimize:Minimize,help:CircleHelp,down:ChevronDown,pin:MapPin,camera:Camera,map:MapIcon,play:Play,pause:Pause,orbit:Drone,info:Info,check:Check,close:X,eye:Eye,walk:Footprints,route:Route,locate:LocateFixed,plus:Plus,minus:Minus,needle:Navigation,fit:Scan,up:ChevronUp,person:UserRound,gauge:Gauge,bike:Bike};
 const icon=name=>createElement(icons[name],{'aria-hidden':'true'});
 const swap=(sel,id)=>$(sel+' svg').replaceWith(icon(id));
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -58,6 +58,8 @@ export function mount(camera,canvas,solids,app){
   function help(){
     modal('漫游指南',`
       <div class="tiprow"><span>移动</span><b>W A S D　或　方向键</b></div>
+      <div class="tiprow"><span>主干道骑电动车 / 下车</span><b>B</b></div>
+      <small>到环山北路等主干道，点「骑电动车」上车。W 前进，A / D 转向，S 刹车，按住可倒车。手机推摇杆控制。离开主干道或开始步行导航时会自动下车。</small>
       <div class="tiprow"><span>加快脚步</span><b>按住 Shift</b></div>
       <div class="tiprow"><span>环顾四周</span><b>拖动鼠标或滑动屏幕</b></div>
       <div class="tiprow"><span>第一人称与第三人称</span><b>V</b></div>
@@ -197,6 +199,7 @@ export function mount(camera,canvas,solids,app){
     if(e.code==='KeyP')shot();
     if(e.code==='KeyG')control.takeFlight();
     if(e.code==='KeyN')control.focusNorth();
+    if(e.code==='KeyB')control.toggleBike();
     if(e.code==='KeyV')control.toggleView();
     if(e.code==='KeyR')go(0);
     if(e.code==='Space'){e.preventDefault();if(control.route)control.toggleRoute();else guide()}
@@ -293,6 +296,12 @@ export function mount(camera,canvas,solids,app){
     row.append(b,foot);$('#cards').appendChild(row)
   });
   control=visitor(camera,canvas,solids,{
+    bike(available,on){
+      const label=on?'下车':'骑电动车';
+      $('#bike').hidden=!available;
+      pressed('#bike',on);$('#bike span').textContent=label;
+      set('#bike','aria-label',label);set('#bike','title',label+' B')
+    },
     locate,view,move:f=>maps?.redraw(f),route,
     fade:amount=>{$('#cuts').style.opacity=prefersReduced?'0':String(amount)},
     progress,tour,acting:()=>toggleClass('acted',true),point:app.point,isModal:()=>!popup.hidden||!picker.hidden,
@@ -358,6 +367,7 @@ export function mount(camera,canvas,solids,app){
   $$('.rise button').forEach(b=>b.onclick=()=>control.raise(17*Number(b.dataset.altitude)));
   $('#detail').onclick=changeMode;pressed('#detail',lite);
   $('#guide').onclick=guide;$('#play').onclick=guide;$('#exitTour').onclick=()=>control.stopTour();
+  $('#bike').onclick=()=>control.toggleBike();
   $('#perspective').onclick=()=>control.toggleView();
   $('#shot').onclick=shot;$('#flight').onclick=()=>control.takeFlight();
   $('#compass').onclick=()=>{dismiss();control.focusNorth()};$('#restore').onclick=hideHud;

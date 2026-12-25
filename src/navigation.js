@@ -1,7 +1,7 @@
 import {pavilionFootings,PAVILION,terrace} from './campus/xinghu-park.js';
 import {TEACHING,schoolBlocks,teachingDeck} from './campus/teaching.js';
 import {registerBridges} from './campus/crossings.js';
-import {registerBikes} from './streets.js';
+import {registerBikes,makeRoadTest} from './streets.js';
 import {registerSports} from './sports.js';
 import {GATE,LIMITS,uvToWorld} from './geo.js';
 import {plazaBlocks} from './plaza.js';
@@ -50,15 +50,19 @@ function surfaceSystem(world){
     for(const test of extra){const t=test(x,z);if(t!=null)return t}
     return h
   }
-  function walkable(x,z,padding=.21){
+  function walkable(x,z,padding=.21,roadOnly=false){
     if(x<domain[0]||x>domain[2]||z<domain[1]||z>domain[3])return false;
     let override=false;
     for(const a of areas){
       const dx=x-a.x,dz=z-a.z;if(abs(dx)>a.reach||abs(dz)>a.reach)continue;
       const u=dx*a.c-dz*a.s,w=dx*a.s+dz*a.c;
       for(const r of a.blocks)if(u>r[0]-padding&&u<r[1]+padding&&w>r[2]-padding&&w<r[3]+padding)return false;
-      if(a.test&&a.test(u,w)!=null)override=true
+      if(a.test&&a.test(u,w)!=null){
+        if(roadOnly)return false; // Staircases, terraces and running tracks.
+        override=true
+      }
     }
+    if(roadOnly)return world.nav.at(x,z)>0&&!extra.some(test=>test(x,z)!=null);
     return override||world.nav.at(x,z)>0||extra.some(test=>test(x,z)!=null)
   }
   function pick(origin,dir){
@@ -78,7 +82,14 @@ function surfaceSystem(world){
     }
     return null
   }
-  Object.assign(world,{areas,place,patch,elevation,walkable,pick})
+  const onRoad=makeRoadTest(world.atlas.roads),surface={};
+  function ridable(x,z){
+    if(!onRoad(x,z))return false;
+    surface.name=null;
+    world.ground(x,z,surface);
+    return surface.name==='asphalt'&&walkable(x,z,.4,true)
+  }
+  Object.assign(world,{areas,place,patch,elevation,walkable,ridable,pick})
 }
 // The entire campus remains navigable without building any Three.js meshes.
 // The spatial scheduler owns visual resources independently of these layers.

@@ -4,6 +4,34 @@ import {GATE,uvToWorld,orient} from './geo.js';
 import {makeCycleRack} from './campus/mobility.js';
 const {hypot,abs,min,max,sin,cos,floor,PI}=Math;
 const mainNames=new Set(['自强大道','求是大道','学府路','汉林西路','学府东路','桂园一路','行政路','星湖路','文体路','科技路','人文路','求是一路','求是二路','桂园路','珞珈山路','茶港路','环山北路','环山南路','东湖南路','弘毅大道','松园中路','八一路','珞喻路','玉兰路','樱花大道']);
+const mainRoad=(name,width,minor)=>!minor&&width>=4.65&&mainNames.has(name);
+
+// Index the same carriageways used for road markings. Short segments share
+// cells at intersections, so turning never requires snapping to a new road.
+export function makeRoadTest(roads){
+  const cells=new Map(),cell=x=>floor(x/32),key=(i,j)=>i+256*j;
+  for(const [,name,width,minor,,points] of roads){
+    if(!mainRoad(name,width,minor))continue;
+    const r=width/2-.8; // Keep the wheels inside the road even when turning.
+    for(let k=2;k<points.length;k+=2){
+      const x=points[k-2],z=points[k-1],u=points[k],w=points[k+1];
+      const dx=u-x,dz=w-z,len2=dx*dx+dz*dz;
+      if(!len2)continue;
+      const segment={x,z,dx,dz,len2,r2:r*r};
+      for(let i=cell(min(x,u)-r);i<=cell(max(x,u)+r);i++){
+        for(let j=cell(min(z,w)-r);j<=cell(max(z,w)+r);j++){
+          const id=key(i,j);
+          if(!cells.has(id))cells.set(id,[]);
+          cells.get(id).push(segment)
+        }
+      }
+    }
+  }
+  return (x,z)=>cells.get(key(cell(x),cell(z)))?.some(s=>{
+    const u=x-s.x,w=z-s.z,t=max(0,min(1,(u*s.dx+w*s.dz)/s.len2));
+    return (u-t*s.dx)**2+(w-t*s.dz)**2<=s.r2
+  })??false
+}
 function among(a,b,k){return a+(b-a)*k}
 function measured(list){
   const p=[];let arc=0;
@@ -53,7 +81,7 @@ function roadPaint(scene,world){
     }
   }
   for(const [id,name,width,minor,one,list] of atlas.roads){
-    if(minor||!name||width<4.65||!mainNames.has(name))continue;
+    if(!mainRoad(name,width,minor))continue;
     const {arc,axis}=measured(list);
     if(arc<13)continue;
     const inter=atlas.junctions.filter(([x,z])=>abs(x-list[0])<arc+10&&abs(z-list[1])<arc+10);
