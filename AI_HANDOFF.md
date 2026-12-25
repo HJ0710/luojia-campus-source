@@ -23,6 +23,10 @@ node docs/handoff.mjs
 
 ## 工作断点
 
+**2026-12-25 · HJ0710 个人体验站。** [首页](https://hj0710.github.io/luojia-campus-source/) 和 [环山北路](https://hj0710.github.io/luojia-campus-source/?view=hillroad) 只对应 `origin` 的 `HJ0710/luojia-campus-source`。原作者的 `upstream` 和独立站点不参与。源码 `9f00769` 的干净构建首次经 `gh-pages` 提交 `6e20492` 发布，公网 HTML、JS 字节匹配，Chrome 试骑、下车、返回操场通过。网络慢时曾有地形请求超时，重试成功。
+
+个人站改用 [Campus preview](.github/workflows/campus-pages.yml) 自动部署。推送到 `feature/campus-player` 即触发，GitHub Actions 仅上传构建后的 `dist/`。发布后按提交号查看 [运行记录](https://github.com/HJ0710/luojia-campus-source/actions)，核验首页及环山北路上车。首次静态分支保留为回退版本。下文原作者的历史发布流程不适用于个人站。
+
 **2026-12-25 · 主干道电动车，feature/campus-player，起点 8d13941。** 源码与本地构建已更新，公开站点未变。默认九一二操场禁骑。用校园地图直达环山北路，按 B 或点「骑电动车」。[街道](src/streets.js) 按标线道路名、支路标志和宽度索引主干道，[导航](src/navigation.js) 仅放行沥青路面并排除台阶、操场、桥面和碰撞区。[角色](src/player.js) 负责车模与坐姿，[移动](src/visitor.js) 按最长 18 厘米的子步判断边界，越界前下车。点地面步行、路线、导览、传送和俯瞰不继承骑行。
 
 已通过 `npm run build`、`node scripts/guiyuan-check.mjs` 和 5288 开发站上的 [骑行测试](tests/riding.mjs)（Chrome 桌面与触屏模拟，含横屏）。本机 `shots/ride/` 保留环山北路 before / after 及 side 对照、follow、touch、landscape 和 offline 截图。单文件断网专项实测从操场经地图前往环山北路，骑行和下车通过，HTTP 请求和页面错误均为零。未跑全量回归。下一步在实体手机上从地图直达环山北路，连续转向至路边，确认自动下车及横屏操作。
