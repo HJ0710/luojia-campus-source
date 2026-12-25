@@ -25,11 +25,13 @@
 
 ## 公网体验
 
-公开演示站点和导览视频单独发布。查看本次春季更新请优先打开本地预览或随附的离线 HTML。
+[**打开 HJ0710 体验版**](https://hj0710.github.io/luojia-campus-source/) · [手机横屏](https://hj0710.github.io/luojia-campus-source/?landscape=1&mode=balanced) · [环山北路试骑](https://hj0710.github.io/luojia-campus-source/?view=hillroad)
 
-- [打开标准画质漫游](https://lucyio02-dev.github.io/luojia-campus/?mode=balanced) 或用 [手机横屏入口](https://lucyio02-dev.github.io/luojia-campus/?landscape=1&mode=balanced) 直接横屏进入。
-- 手机竖屏时，点右上角「横屏」，将手机顶部转向左侧。浏览器不能自动旋转时，网页会在屏幕内旋转画面和控件。点击「退出横屏」即可恢复跟随设备方向。横竖切换期间，自动导览会继续播放。
-- [观看 1080p 自动导览](https://lucyio02-dev.github.io/luojia-campus/tour/)。播放页中的「横屏播放」可在竖屏锁定时使用，视频独立加载。
+本体验版基于 [Lucyio02-dev 的珞珈漫游](https://github.com/Lucyio02-dev/luojia-campus-source)，新增第三人称角色和电动车骑行。线上版本由 [feature/campus-player 分支](https://github.com/HJ0710/luojia-campus-source/tree/feature/campus-player) 自动发布。
+
+- **骑电动车**　进入环山北路，点「骑电动车」或按 B 上车。电脑用 W 前进、A / D 转向、S 刹车，手机用摇杆控制。仅主干道可骑行，到达禁骑边界会自动下车。
+- **手机横屏**　竖屏时点右上角「横屏」，将手机顶部转向左侧。点「退出横屏」即可恢复。
+- **自动导览**　进入漫游后，点底部「自动导览」即可沿途游览校园。
 
 ## 打开方式
 
